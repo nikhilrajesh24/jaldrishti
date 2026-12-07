@@ -603,14 +603,20 @@ with tabs[2]:
             st.stop()
         observed_daily = daily.asfreq("D")
         missing_before_fill = int(observed_daily.isna().sum())
-        y = observed_daily.interpolate(limit=3, limit_area="inside").dropna()
-        missing_after_fill = int(observed_daily.isna().sum() - y.isna().sum())
+        # Fill only gaps up to three days. Never drop a long internal gap and then
+        # pretend the observations on either side were consecutive: train on the
+        # latest uninterrupted daily segment instead.
+        filled = observed_daily.interpolate(limit=3, limit_area="inside")
+        missing_after_fill = int(observed_daily.isna().sum() - filled.isna().sum())
+        last_long_gap = np.flatnonzero(filled.isna().to_numpy())
+        segment_start = int(last_long_gap[-1] + 1) if len(last_long_gap) else 0
+        y = filled.iloc[segment_start:].dropna()
         horizon = st.select_slider("Forecast horizon", options=[7,14], value=7,
                                    format_func=lambda x: f"{x} days")
         model_group = st.selectbox("Model family", list(MODEL_GROUPS.keys()))
         model_name = st.selectbox("Forecasting model", MODEL_GROUPS[model_group])
         st.caption(f"Training series: {len(y):,} daily values in MCM · {y.index.min().date()} to {y.index.max().date()}")
-        st.caption(f"Daily preparation: {len(daily):,} observed dates; {missing_before_fill:,} missing calendar days before filling; only gaps of up to 3 consecutive days are interpolated.")
+        st.caption(f"Daily preparation: {len(daily):,} observed dates; {missing_before_fill:,} missing calendar days; {missing_after_fill:,} short-gap days interpolated. Forecasting uses the latest uninterrupted daily segment ({len(y):,} days).")
         if len(y) < 180:
             st.warning("Insufficient history for a dependable comparison. At least 180 usable daily observations are required; forecasts are disabled below this threshold.")
         if missing_before_fill / max(len(observed_daily), 1) > 0.10:
