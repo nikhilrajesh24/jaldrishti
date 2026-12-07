@@ -30,7 +30,7 @@ jobs:
       - name: Check Python syntax
         run: python -m py_compile app.py pipeline/*.py
       - name: Install app and ingestion-test dependencies
-        run: grep -v '^torch' requirements.txt | python -m pip install -r /dev/stdin beautifulsoup4 openpyxl
+        run: grep -Ev '^(torch|xgboost|statsmodels)' requirements.txt | python -m pip install -r /dev/stdin beautifulsoup4 openpyxl
       - name: Run ingestion unit tests
         run: python -m unittest discover -s tests -v
       - name: Build coverage audit from current snapshot
