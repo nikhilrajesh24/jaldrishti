@@ -1,7 +1,8 @@
 name: Probe CWC RSMS public access
 
 on:
-  pull_request:
+  push:
+    branches: [experiment/cwc-rsms-access]
     paths:
       - 'pipeline/probe_cwc_rsms.py'
       - '.github/workflows/probe-cwc-rsms.yml'
