@@ -193,16 +193,37 @@ def forecast_recurrent_nn(y, horizon, architecture="LSTM"):
             return self.output(self.dropout(seq[:, -1, :]))
 
     net = SequenceNet(architecture)
-    optimizer = torch.optim.Adam(net.parameters(), lr=0.008, weight_decay=1e-5)
+    optimizer = torch.optim.Adam(net.parameters(), lr=0.008, weight_decay=1e-4)
     loss_fn = nn.MSELoss()
-    net.train()
-    epochs = 35
-    for _ in range(epochs):
+    split=max(1,int(len(X_t)*0.85))
+    X_train,y_train=X_t[:split],y_t[:split]
+    X_val,y_val=X_t[split:],y_t[split:]
+    if len(X_val)==0:
+        X_val,y_val=X_train[-1:],y_train[-1:]
+    best_state=None
+    best_val=float("inf")
+    patience=10
+    stale=0
+    for _ in range(100):
+        net.train()
         optimizer.zero_grad()
-        loss = loss_fn(net(X_t), y_t)
+        loss=loss_fn(net(X_train),y_train)
         loss.backward()
-        torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0)
+        torch.nn.utils.clip_grad_norm_(net.parameters(),1.0)
         optimizer.step()
+        net.eval()
+        with torch.no_grad():
+            val_loss=float(loss_fn(net(X_val),y_val).item())
+        if val_loss < best_val-1e-6:
+            best_val=val_loss
+            best_state={k:v.detach().clone() for k,v in net.state_dict().items()}
+            stale=0
+        else:
+            stale+=1
+        if stale>=patience:
+            break
+    if best_state is not None:
+        net.load_state_dict(best_state)
 
     net.eval()
     history = list(z.astype(float))
@@ -225,12 +246,27 @@ def forecast_gru(y, horizon):
     return forecast_recurrent_nn(y, horizon, "GRU")
 
 
+def forecast_naive(y, horizon):
+    return np.repeat(float(y.iloc[-1]), horizon)
+
+
+def forecast_seasonal_naive(y, horizon):
+    period = ACTIVE_SEASONAL_PERIOD
+    if len(y) < 2 * period:
+        raise ValueError(f"Seasonal naïve requires at least {2 * period} observations.")
+    pattern = np.asarray(y.iloc[-period:], dtype=float)
+    return np.resize(pattern, horizon)
+
+
 MODEL_GROUPS = {
+    "Baseline": ["Naïve", "Seasonal naïve"],
     "Statistical": ["Holt damped trend", "SARIMA (annual seasonality when supported)"],
     "Machine learning": ["Random Forest", "XGBoost"],
     "Deep learning": ["LSTM", "GRU"],
 }
 MODEL_FUNCTIONS = {
+    "Naïve": forecast_naive,
+    "Seasonal naïve": forecast_seasonal_naive,
     "Holt damped trend": forecast_ets,
     "SARIMA (annual seasonality when supported)": forecast_sarima,
     "Random Forest": forecast_rf,
@@ -242,62 +278,104 @@ MODEL_FUNCTIONS = {
 
 def model_minimums(frequency):
     return {
-        "weekly":{"Statistical":26,"Machine learning":52,"Deep learning":104},
-        "monthly":{"Statistical":18,"Machine learning":36,"Deep learning":60},
+        "weekly":{"Baseline":2,"Statistical":26,"Machine learning":52,"Deep learning":104},
+        "monthly":{"Baseline":2,"Statistical":18,"Machine learning":36,"Deep learning":60},
     }[frequency]
 
 
-def run_backtest(y,horizon,n_splits=3,frequency="monthly"):
-    """Evaluate eligible models on identical chronological test windows."""
+def _score(actual, predicted):
+    actual=np.asarray(actual,dtype=float)
+    predicted=np.asarray(predicted,dtype=float)
+    mae=float(mean_absolute_error(actual,predicted))
+    rmse=float(np.sqrt(mean_squared_error(actual,predicted)))
+    denom=np.maximum((np.abs(actual)+np.abs(predicted))/2,1e-6)
+    smape=float(np.mean(np.abs(actual-predicted)/denom)*100)
+    return mae,rmse,smape
+
+
+def run_backtest(y,horizon,n_splits=4,frequency="monthly"):
+    """Expanding-window validation plus a final 20% rolling-origin test.
+
+    The final test segment is never used to choose model settings. During the
+    final segment, observed values are revealed between forecast blocks, as in
+    a real rolling-origin evaluation.
+    """
     rows=[]
+    y=y.astype(float).sort_index()
     minimums=model_minimums(frequency)
     category_for={name:group for group,names in MODEL_GROUPS.items() for name in names}
     lookback=min(21,max(4,len(y)//5))
-    category_train_minimums={
-        "Statistical":max(8,horizon+5),
-        "Machine learning":max(max(ACTIVE_LAGS)+20,horizon+8),
-        "Deep learning":max(lookback+20,horizon+8),
+    train_min={
+        "Baseline":max(2,horizon+2),
+        "Statistical":max(12,horizon+8),
+        "Machine learning":max(max(ACTIVE_LAGS)+25,horizon+12),
+        "Deep learning":max(lookback+25,horizon+12),
     }
-    eligible_categories={category for category,required in minimums.items() if len(y)>=required}
-    # Use one shared set of forecast origins for every eligible model family.
-    min_train=max([category_train_minimums[c] for c in eligible_categories],default=8)
-    last_origin=len(y)-horizon
+    test_size=max(int(np.ceil(len(y)*0.20)),int(horizon))
+    development=y.iloc[:-test_size]
+    final_test=y.iloc[-test_size:]
+    eligible_categories={c for c,n in minimums.items() if len(development)>=n}
+    min_train=max([train_min[c] for c in eligible_categories],default=8)
+    last_origin=len(development)-horizon
     origins=(sorted(set(np.linspace(min_train,last_origin,
-             num=min(n_splits,last_origin-min_train+1),dtype=int)))
-             if last_origin>min_train else [])
+             num=min(n_splits,max(0,last_origin-min_train+1)),dtype=int)))
+             if last_origin>=min_train else [])
+
     for model_name,fn in MODEL_FUNCTIONS.items():
-        category=category_for.get(model_name,"Other")
+        category=category_for[model_name]
         required=minimums[category]
-        if len(y)<required:
-            rows.append({"Approach":category,"Model":model_name,"Status":f"Not eligible: needs {required} periods",
-                         "Test windows":0,"Failed windows":0,"Test points":0,"MAE":np.nan,"RMSE":np.nan,"sMAPE (%)":np.nan})
-            continue
+        base={"Approach":category,"Model":model_name,"Validation windows":0,
+              "Test points":0,"Validation RMSE":np.nan,"Test RMSE":np.nan,
+              "MAE":np.nan,"sMAPE (%)":np.nan}
+        if len(development)<required:
+            base["Status"]=f"Not eligible: development period needs {required} observations"
+            rows.append(base); continue
         if not origins:
-            rows.append({"Approach":category,"Model":model_name,"Status":"Insufficient holdout history",
-                         "Test windows":0,"Failed windows":0,"Test points":0,"MAE":np.nan,"RMSE":np.nan,"sMAPE (%)":np.nan})
-            continue
-        actual_all,pred_all,failures=[],[],0
+            base["Status"]="Insufficient history for separate validation and test periods"
+            rows.append(base); continue
+
+        val_actual,val_pred=[],[]
+        val_failed=False
         for origin in origins:
             train=y.iloc[:origin]
-            actual=y.iloc[origin:origin+horizon].to_numpy(dtype=float)
+            actual=development.iloc[origin:origin+horizon].to_numpy(dtype=float)
             try:
                 pred=np.asarray(fn(train,horizon),dtype=float)
-                if len(pred)!=horizon or not np.isfinite(pred).all(): raise ValueError("Invalid model predictions")
-                actual_all.extend(actual.tolist()); pred_all.extend(pred.tolist())
+                if len(pred)!=len(actual) or not np.isfinite(pred).all():
+                    raise ValueError("Invalid validation predictions")
+                val_actual.extend(actual.tolist()); val_pred.extend(pred.tolist())
             except Exception:
-                failures+=1
-        if failures==0 and len(actual_all)==len(origins)*horizon:
-            actual_arr,pred_arr=np.asarray(actual_all),np.asarray(pred_all)
-            mae=mean_absolute_error(actual_arr,pred_arr)
-            rmse=float(np.sqrt(mean_squared_error(actual_arr,pred_arr)))
-            denom=np.maximum((np.abs(actual_arr)+np.abs(pred_arr))/2,1e-6)
-            smape=float(np.mean(np.abs(actual_arr-pred_arr)/denom)*100)
-            rows.append({"Approach":category,"Model":model_name,"Status":"Evaluated","Test windows":len(origins),
-                         "Failed windows":0,"Test points":len(actual_all),"MAE":mae,"RMSE":rmse,"sMAPE (%)":smape})
-        else:
-            rows.append({"Approach":category,"Model":model_name,"Status":"Failed on one or more test windows",
-                         "Test windows":0,"Failed windows":failures,"Test points":0,"MAE":np.nan,"RMSE":np.nan,"sMAPE (%)":np.nan})
-    return pd.DataFrame(rows).sort_values("RMSE",na_position="last")
+                val_failed=True
+                break
+        if val_failed or not val_actual:
+            base["Status"]="Validation failed"
+            rows.append(base); continue
+
+        test_actual,test_pred=[],[]
+        history=development.copy()
+        failed=False
+        for start in range(0,len(final_test),int(horizon)):
+            actual=final_test.iloc[start:start+int(horizon)].to_numpy(dtype=float)
+            try:
+                pred=np.asarray(fn(history,len(actual)),dtype=float)
+                if len(pred)!=len(actual) or not np.isfinite(pred).all():
+                    raise ValueError("Invalid final-test predictions")
+                test_actual.extend(actual.tolist()); test_pred.extend(pred.tolist())
+                history=pd.concat([history,final_test.iloc[start:start+len(actual)]])
+            except Exception:
+                failed=True
+                break
+        if failed or not test_actual:
+            base["Status"]="Final test failed"
+            rows.append(base); continue
+
+        _,val_rmse,_=_score(val_actual,val_pred)
+        mae,test_rmse,smape=_score(test_actual,test_pred)
+        base.update({"Status":"Evaluated","Validation windows":len(origins),
+                     "Test points":len(test_actual),"Validation RMSE":val_rmse,
+                     "Test RMSE":test_rmse,"MAE":mae,"sMAPE (%)":smape})
+        rows.append(base)
+    return pd.DataFrame(rows).sort_values("Test RMSE",na_position="last")
 
 
 def run_forecast(y, horizon, model_name):
