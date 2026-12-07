@@ -94,7 +94,7 @@ def canonicalise_state_column(frame: pd.DataFrame) -> pd.Series:
     source_keys = (source + " " + resource).drop_duplicates()
     hint_map = {key: state_from_title(key) for key in source_keys}
     hints = (source + " " + resource).map(hint_map).fillna("")
-    invalid = canonical.str.lower().isin({"", "nan", "none", "null", "reservoir", "not specified", "unknown"}) | canonical.str.fullmatch(r"\\d+")
+    invalid = canonical.str.lower().isin({"", "nan", "none", "null", "reservoir", "not specified", "unknown"}) | canonical.str.fullmatch(r"\d+")
     canonical = canonical.where(~invalid, hints.where(hints.ne(""), "Not specified"))
     return canonical
 
