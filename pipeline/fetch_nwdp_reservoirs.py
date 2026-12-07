@@ -17,7 +17,7 @@ from bs4 import BeautifulSoup
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"data"; DATA.mkdir(exist_ok=True)
-OUT=DATA/"india_reservoir_observations.csv"
+OUT=DATA/"india_reservoir_observations.csv.gz"
 STATUS=DATA/"nwdp_refresh_status.json"
 BASE="https://nwdp.nwic.gov.in"
 HEAD={"User-Agent":"JalDrishti/1.0 (academic public-data research)"}
@@ -134,10 +134,10 @@ def main():
         raise RuntimeError(status["message"])
     fresh=pd.concat(records,ignore_index=True)
     if OUT.exists():
-        old=pd.read_csv(OUT,low_memory=False)
+        old=pd.read_csv(OUT,low_memory=False,compression="gzip")
         combined=pd.concat([old,fresh],ignore_index=True).drop_duplicates(["date","reservoir","state","metric","unit","source_dataset"],keep="last")
     else: combined=fresh
-    combined.to_csv(OUT,index=False)
+    combined.to_csv(OUT,index=False,compression="gzip")
     status={"status":"success","retrieved_at_utc":datetime.now(timezone.utc).isoformat(),
       "catalogue_datasets_discovered":len(datasets),"datasets_loaded":successful,
       "records_this_run":len(fresh),"records_retained":len(combined),
