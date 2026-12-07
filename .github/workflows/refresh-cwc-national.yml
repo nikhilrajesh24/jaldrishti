@@ -1,0 +1,39 @@
+name: Refresh official CWC national reservoir bulletin
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 3 * * 4" # Thursday 09:00 IST; CWC bulletin is weekly, not real-time
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cwc-national-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install ingestion dependencies
+        run: python -m pip install --upgrade pip requests pandas beautifulsoup4 pdfplumber
+      - name: Fetch latest official CWC bulletin
+        run: python pipeline/fetch_cwc_national.py
+      - name: Commit refreshed source snapshot
+        run: |
+          if [[ -f data/national_reservoir_weekly.csv ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/national_reservoir_weekly.csv data/refresh_status.json
+            git diff --cached --quiet || git commit -m "Refresh official CWC national reservoir bulletin"
+            git push
+          fi
