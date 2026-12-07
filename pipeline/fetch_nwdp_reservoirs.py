@@ -60,6 +60,15 @@ def state_from_title(title: str) -> str:
     for state in STATE_NAMES:
         if re.search(r"\b" + re.escape(state) + r"\b", title, re.I):
             return state
+    # Some CWC NWDP resource filenames use short state tokens rather than names.
+    token_map = {
+        "od": "Odisha", "mp": "Madhya Pradesh", "ap": "Andhra Pradesh",
+        "ka": "Karnataka", "wb": "West Bengal", "uk": "Uttarakhand",
+    }
+    text = str(title).lower()
+    for token, state in token_map.items():
+        if re.search(r"[_\-/]" + token + r"[_\-/]", text):
+            return state
     return ""
 
 
@@ -320,8 +329,9 @@ def main():
             loaded, errors = 0, []
             for resource, resource_label in candidates[:10]:
                 try:
+                    resource_state_hint = state_from_title(title + " " + label + " " + resource_label + " " + resource) or state_hint
                     raw = read_resource(resource)
-                    clean = standardise(raw, title, resource, state_hint)
+                    clean = standardise(raw, title, resource, resource_state_hint)
                     if not clean.empty:
                         records.append(clean)
                         loaded += len(clean)
