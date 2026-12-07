@@ -77,13 +77,15 @@ def summarise(group: pd.DataFrame) -> dict:
     daily = group.sort_values("date").groupby(group["date"].dt.floor("D"))["value"].last()
     start, end = daily.index.min(), daily.index.max()
     calendar_days = max((end - start).days + 1, 1)
+    gap_days = daily.index.to_series().diff().dt.days.max()
+    largest_gap_days = 0 if pd.isna(gap_days) else int(gap_days)
     row = {
         "observations": int(len(daily)),
         "first_date": start.date().isoformat(),
         "last_date": end.date().isoformat(),
         "calendar_span_days": int(calendar_days),
         "daily_density_pct": round(100 * len(daily) / calendar_days, 2),
-        "largest_gap_days": int(daily.index.to_series().diff().dt.days.max() or 0),
+        "largest_gap_days": largest_gap_days,
         "frequencies": {},
     }
     s = daily.copy()
