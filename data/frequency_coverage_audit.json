@@ -37,6 +37,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 705,
+      "latest_observation_age_days": 1093,
       "first_date": "2011-01-07",
       "last_date": "2023-12-10",
       "calendar_span_days": 4721,
@@ -46,6 +47,9 @@
         "daily": {
           "nonempty_periods": 705,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 30,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2011-01-07",
           "last_period": "2023-12-10"
@@ -53,6 +57,9 @@
         "weekly": {
           "nonempty_periods": 232,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 4,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2011-01-09",
           "last_period": "2023-12-10"
@@ -60,6 +67,9 @@
         "monthly": {
           "nonempty_periods": 156,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2011-01-31",
           "last_period": "2023-12-31"
@@ -67,6 +77,9 @@
         "yearly": {
           "nonempty_periods": 13,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2011-12-31",
           "last_period": "2023-12-31"
@@ -82,6 +95,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 464,
+      "latest_observation_age_days": 1093,
       "first_date": "2015-01-08",
       "last_date": "2023-12-10",
       "calendar_span_days": 3259,
@@ -91,6 +105,9 @@
         "daily": {
           "nonempty_periods": 464,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 28,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2015-01-08",
           "last_period": "2023-12-10"
@@ -98,6 +115,9 @@
         "weekly": {
           "nonempty_periods": 158,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 4,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2015-01-11",
           "last_period": "2023-12-10"
@@ -105,6 +125,9 @@
         "monthly": {
           "nonempty_periods": 108,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2015-01-31",
           "last_period": "2023-12-31"
@@ -112,6 +135,9 @@
         "yearly": {
           "nonempty_periods": 9,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2015-12-31",
           "last_period": "2023-12-31"
@@ -127,6 +153,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 5058,
+      "latest_observation_age_days": 1093,
       "first_date": "1986-01-01",
       "last_date": "2023-12-10",
       "calendar_span_days": 13858,
@@ -136,6 +163,9 @@
         "daily": {
           "nonempty_periods": 5058,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 28,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "1986-01-01",
           "last_period": "2023-12-10"
@@ -143,6 +173,9 @@
         "weekly": {
           "nonempty_periods": 1119,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 4,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "1986-01-05",
           "last_period": "2023-12-10"
@@ -150,6 +183,9 @@
         "monthly": {
           "nonempty_periods": 456,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "1986-01-31",
           "last_period": "2023-12-31"
@@ -157,6 +193,9 @@
         "yearly": {
           "nonempty_periods": 38,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "1986-12-31",
           "last_period": "2023-12-31"
@@ -172,6 +211,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 295,
+      "latest_observation_age_days": 1093,
       "first_date": "2019-01-06",
       "last_date": "2023-12-10",
       "calendar_span_days": 1800,
@@ -181,6 +221,9 @@
         "daily": {
           "nonempty_periods": 295,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 27,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2019-01-06",
           "last_period": "2023-12-10"
@@ -188,6 +231,9 @@
         "weekly": {
           "nonempty_periods": 93,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 3,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2019-01-06",
           "last_period": "2023-12-10"
@@ -195,6 +241,9 @@
         "monthly": {
           "nonempty_periods": 60,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2019-01-31",
           "last_period": "2023-12-31"
@@ -202,6 +251,9 @@
         "yearly": {
           "nonempty_periods": 5,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2019-12-31",
           "last_period": "2023-12-31"
@@ -217,6 +269,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 609,
+      "latest_observation_age_days": 1093,
       "first_date": "2011-01-07",
       "last_date": "2023-12-10",
       "calendar_span_days": 4721,
@@ -226,6 +279,9 @@
         "daily": {
           "nonempty_periods": 609,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 392,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2011-01-07",
           "last_period": "2023-12-10"
@@ -233,6 +289,9 @@
         "weekly": {
           "nonempty_periods": 198,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 55,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2011-01-09",
           "last_period": "2023-12-10"
@@ -240,6 +299,9 @@
         "monthly": {
           "nonempty_periods": 132,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 12,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2011-01-31",
           "last_period": "2023-12-31"
@@ -247,6 +309,9 @@
         "yearly": {
           "nonempty_periods": 11,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 1,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2011-12-31",
           "last_period": "2023-12-31"
@@ -262,6 +327,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 455,
+      "latest_observation_age_days": 1093,
       "first_date": "2016-01-07",
       "last_date": "2023-12-10",
       "calendar_span_days": 2895,
@@ -271,6 +337,9 @@
         "daily": {
           "nonempty_periods": 455,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 27,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2016-01-07",
           "last_period": "2023-12-10"
@@ -278,6 +347,9 @@
         "weekly": {
           "nonempty_periods": 144,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 3,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2016-01-10",
           "last_period": "2023-12-10"
@@ -285,6 +357,9 @@
         "monthly": {
           "nonempty_periods": 96,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2016-01-31",
           "last_period": "2023-12-31"
@@ -292,6 +367,9 @@
         "yearly": {
           "nonempty_periods": 8,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2016-12-31",
           "last_period": "2023-12-31"
@@ -307,6 +385,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 721,
+      "latest_observation_age_days": 1093,
       "first_date": "2011-01-07",
       "last_date": "2023-12-10",
       "calendar_span_days": 4721,
@@ -316,6 +395,9 @@
         "daily": {
           "nonempty_periods": 721,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 31,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2011-01-07",
           "last_period": "2023-12-10"
@@ -323,6 +405,9 @@
         "weekly": {
           "nonempty_periods": 235,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 4,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2011-01-09",
           "last_period": "2023-12-10"
@@ -330,6 +415,9 @@
         "monthly": {
           "nonempty_periods": 156,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2011-01-31",
           "last_period": "2023-12-31"
@@ -337,6 +425,9 @@
         "yearly": {
           "nonempty_periods": 13,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2011-12-31",
           "last_period": "2023-12-31"
@@ -352,6 +443,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 659,
+      "latest_observation_age_days": 2,
       "first_date": "1970-01-01",
       "last_date": "2026-12-05",
       "calendar_span_days": 20793,
@@ -361,6 +453,9 @@
         "daily": {
           "nonempty_periods": 659,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 17689,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "1970-01-01",
           "last_period": "2026-12-05"
@@ -368,6 +463,9 @@
         "weekly": {
           "nonempty_periods": 212,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 2526,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "1970-01-04",
           "last_period": "2026-12-06"
@@ -375,6 +473,9 @@
         "monthly": {
           "nonempty_periods": 98,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 580,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "1970-01-31",
           "last_period": "2026-12-31"
@@ -382,6 +483,9 @@
         "yearly": {
           "nonempty_periods": 9,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 48,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "1970-12-31",
           "last_period": "2026-12-31"
@@ -397,6 +501,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 1,
+      "latest_observation_age_days": 2620,
       "first_date": "2019-10-05",
       "last_date": "2019-10-05",
       "calendar_span_days": 1,
@@ -406,6 +511,9 @@
         "daily": {
           "nonempty_periods": 1,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2019-10-05",
           "last_period": "2019-10-05"
@@ -413,6 +521,9 @@
         "weekly": {
           "nonempty_periods": 1,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2019-10-06",
           "last_period": "2019-10-06"
@@ -420,6 +531,9 @@
         "monthly": {
           "nonempty_periods": 1,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2019-10-31",
           "last_period": "2019-10-31"
@@ -427,6 +541,9 @@
         "yearly": {
           "nonempty_periods": 1,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2019-12-31",
           "last_period": "2019-12-31"
@@ -442,6 +559,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 843,
+      "latest_observation_age_days": 2,
       "first_date": "1970-02-12",
       "last_date": "2026-12-05",
       "calendar_span_days": 20751,
@@ -451,6 +569,9 @@
         "daily": {
           "nonempty_periods": 843,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 17599,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "1970-02-12",
           "last_period": "2026-12-05"
@@ -458,6 +579,9 @@
         "weekly": {
           "nonempty_periods": 220,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 2513,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "1970-02-15",
           "last_period": "2026-12-06"
@@ -465,6 +589,9 @@
         "monthly": {
           "nonempty_periods": 98,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 577,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "1970-02-28",
           "last_period": "2026-12-31"
@@ -472,6 +599,9 @@
         "yearly": {
           "nonempty_periods": 9,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 48,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "1970-12-31",
           "last_period": "2026-12-31"
@@ -487,6 +617,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 82,
+      "latest_observation_age_days": 1827,
       "first_date": "2019-01-09",
       "last_date": "2021-12-06",
       "calendar_span_days": 1063,
@@ -496,6 +627,9 @@
         "daily": {
           "nonempty_periods": 82,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 60,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2019-01-09",
           "last_period": "2021-12-06"
@@ -503,6 +637,9 @@
         "weekly": {
           "nonempty_periods": 52,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 8,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2019-01-13",
           "last_period": "2021-12-12"
@@ -510,6 +647,9 @@
         "monthly": {
           "nonempty_periods": 35,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 1,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2019-01-31",
           "last_period": "2021-12-31"
@@ -517,6 +657,9 @@
         "yearly": {
           "nonempty_periods": 3,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2019-12-31",
           "last_period": "2021-12-31"
@@ -532,6 +675,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 17,
+      "latest_observation_age_days": 1457,
       "first_date": "2022-01-10",
       "last_date": "2022-12-11",
       "calendar_span_days": 336,
@@ -541,6 +685,9 @@
         "daily": {
           "nonempty_periods": 17,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 31,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2022-01-10",
           "last_period": "2022-12-11"
@@ -548,6 +695,9 @@
         "weekly": {
           "nonempty_periods": 13,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 4,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2022-01-16",
           "last_period": "2022-12-11"
@@ -555,6 +705,9 @@
         "monthly": {
           "nonempty_periods": 12,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2022-01-31",
           "last_period": "2022-12-31"
@@ -562,6 +715,9 @@
         "yearly": {
           "nonempty_periods": 1,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2022-12-31",
           "last_period": "2022-12-31"
@@ -577,6 +733,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 90,
+      "latest_observation_age_days": 943,
       "first_date": "2019-01-12",
       "last_date": "2024-05-08",
       "calendar_span_days": 1944,
@@ -586,6 +743,9 @@
         "daily": {
           "nonempty_periods": 90,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 486,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2019-01-12",
           "last_period": "2024-05-08"
@@ -593,6 +753,9 @@
         "weekly": {
           "nonempty_periods": 62,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 69,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2019-01-13",
           "last_period": "2024-05-12"
@@ -600,6 +763,9 @@
         "monthly": {
           "nonempty_periods": 44,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 15,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2019-01-31",
           "last_period": "2024-05-31"
@@ -607,6 +773,9 @@
         "yearly": {
           "nonempty_periods": 5,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 1,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2019-12-31",
           "last_period": "2024-12-31"
@@ -622,6 +791,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 671,
+      "latest_observation_age_days": 1093,
       "first_date": "2011-01-07",
       "last_date": "2023-12-10",
       "calendar_span_days": 4721,
@@ -631,6 +801,9 @@
         "daily": {
           "nonempty_periods": 671,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 392,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2011-01-07",
           "last_period": "2023-12-10"
@@ -638,6 +811,9 @@
         "weekly": {
           "nonempty_periods": 217,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 55,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2011-01-09",
           "last_period": "2023-12-10"
@@ -645,6 +821,9 @@
         "monthly": {
           "nonempty_periods": 144,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 12,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2011-01-31",
           "last_period": "2023-12-31"
@@ -652,6 +831,9 @@
         "yearly": {
           "nonempty_periods": 12,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 1,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2011-12-31",
           "last_period": "2023-12-31"
@@ -667,6 +849,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 723,
+      "latest_observation_age_days": 1093,
       "first_date": "2011-01-07",
       "last_date": "2023-12-10",
       "calendar_span_days": 4721,
@@ -676,6 +859,9 @@
         "daily": {
           "nonempty_periods": 723,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 29,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2011-01-07",
           "last_period": "2023-12-10"
@@ -683,6 +869,9 @@
         "weekly": {
           "nonempty_periods": 237,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 3,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2011-01-09",
           "last_period": "2023-12-10"
@@ -690,6 +879,9 @@
         "monthly": {
           "nonempty_periods": 156,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2011-01-31",
           "last_period": "2023-12-31"
@@ -697,6 +889,9 @@
         "yearly": {
           "nonempty_periods": 13,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2011-12-31",
           "last_period": "2023-12-31"
@@ -712,6 +907,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 674,
+      "latest_observation_age_days": 1093,
       "first_date": "2011-01-07",
       "last_date": "2023-12-10",
       "calendar_span_days": 4721,
@@ -721,6 +917,9 @@
         "daily": {
           "nonempty_periods": 674,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 392,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2011-01-07",
           "last_period": "2023-12-10"
@@ -728,6 +927,9 @@
         "weekly": {
           "nonempty_periods": 217,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 55,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2011-01-09",
           "last_period": "2023-12-10"
@@ -735,6 +937,9 @@
         "monthly": {
           "nonempty_periods": 144,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 12,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2011-01-31",
           "last_period": "2023-12-31"
@@ -742,6 +947,9 @@
         "yearly": {
           "nonempty_periods": 12,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 1,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2011-12-31",
           "last_period": "2023-12-31"
@@ -757,6 +965,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 12,
+      "latest_observation_age_days": 1827,
       "first_date": "2021-01-06",
       "last_date": "2021-12-06",
       "calendar_span_days": 335,
@@ -766,6 +975,9 @@
         "daily": {
           "nonempty_periods": 12,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 30,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2021-01-06",
           "last_period": "2021-12-06"
@@ -773,6 +985,9 @@
         "weekly": {
           "nonempty_periods": 12,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 4,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2021-01-10",
           "last_period": "2021-12-12"
@@ -780,6 +995,9 @@
         "monthly": {
           "nonempty_periods": 12,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2021-01-31",
           "last_period": "2021-12-31"
@@ -787,6 +1005,9 @@
         "yearly": {
           "nonempty_periods": 1,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2021-12-31",
           "last_period": "2021-12-31"
@@ -802,6 +1023,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 2558,
+      "latest_observation_age_days": -1,
       "first_date": "2006-01-01",
       "last_date": "2026-12-08",
       "calendar_span_days": 7647,
@@ -811,6 +1033,9 @@
         "daily": {
           "nonempty_periods": 2558,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 385,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2006-01-01",
           "last_period": "2026-12-08"
@@ -818,6 +1043,9 @@
         "weekly": {
           "nonempty_periods": 578,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 54,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2006-01-01",
           "last_period": "2026-12-13"
@@ -825,6 +1053,9 @@
         "monthly": {
           "nonempty_periods": 240,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 12,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2006-01-31",
           "last_period": "2026-12-31"
@@ -832,6 +1063,9 @@
         "yearly": {
           "nonempty_periods": 20,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 1,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2006-12-31",
           "last_period": "2026-12-31"
@@ -847,6 +1081,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 2522,
+      "latest_observation_age_days": 728,
       "first_date": "2006-01-01",
       "last_date": "2024-12-09",
       "calendar_span_days": 6918,
@@ -856,6 +1091,9 @@
         "daily": {
           "nonempty_periods": 2522,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 22,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2006-01-01",
           "last_period": "2024-12-09"
@@ -863,6 +1101,9 @@
         "weekly": {
           "nonempty_periods": 578,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 3,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2006-01-01",
           "last_period": "2024-12-15"
@@ -870,6 +1111,9 @@
         "monthly": {
           "nonempty_periods": 228,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2006-01-31",
           "last_period": "2024-12-31"
@@ -877,6 +1121,9 @@
         "yearly": {
           "nonempty_periods": 19,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2006-12-31",
           "last_period": "2024-12-31"
@@ -892,6 +1139,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 2563,
+      "latest_observation_age_days": -1,
       "first_date": "2006-01-01",
       "last_date": "2026-12-08",
       "calendar_span_days": 7647,
@@ -901,6 +1149,9 @@
         "daily": {
           "nonempty_periods": 2563,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 395,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2006-01-01",
           "last_period": "2026-12-08"
@@ -908,6 +1159,9 @@
         "weekly": {
           "nonempty_periods": 577,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 56,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2006-01-01",
           "last_period": "2026-12-13"
@@ -915,6 +1169,9 @@
         "monthly": {
           "nonempty_periods": 240,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 12,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2006-01-31",
           "last_period": "2026-12-31"
@@ -922,6 +1179,9 @@
         "yearly": {
           "nonempty_periods": 20,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 1,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2006-12-31",
           "last_period": "2026-12-31"
@@ -937,6 +1197,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 2746,
+      "latest_observation_age_days": 1,
       "first_date": "2006-01-01",
       "last_date": "2026-12-06",
       "calendar_span_days": 7645,
@@ -946,6 +1207,9 @@
         "daily": {
           "nonempty_periods": 2746,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 33,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2006-01-01",
           "last_period": "2026-12-06"
@@ -953,6 +1217,9 @@
         "weekly": {
           "nonempty_periods": 614,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 4,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2006-01-01",
           "last_period": "2026-12-06"
@@ -960,6 +1227,9 @@
         "monthly": {
           "nonempty_periods": 252,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2006-01-31",
           "last_period": "2026-12-31"
@@ -967,6 +1237,9 @@
         "yearly": {
           "nonempty_periods": 21,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2006-12-31",
           "last_period": "2026-12-31"
@@ -982,6 +1255,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 2688,
+      "latest_observation_age_days": 726,
       "first_date": "2006-01-01",
       "last_date": "2024-12-11",
       "calendar_span_days": 6920,
@@ -991,6 +1265,9 @@
         "daily": {
           "nonempty_periods": 2688,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 20,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2006-01-01",
           "last_period": "2024-12-11"
@@ -998,6 +1275,9 @@
         "weekly": {
           "nonempty_periods": 585,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 2,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2006-01-01",
           "last_period": "2024-12-15"
@@ -1005,6 +1285,9 @@
         "monthly": {
           "nonempty_periods": 228,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2006-01-31",
           "last_period": "2024-12-31"
@@ -1012,6 +1295,9 @@
         "yearly": {
           "nonempty_periods": 19,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2006-12-31",
           "last_period": "2024-12-31"
@@ -1027,6 +1313,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 2613,
+      "latest_observation_age_days": 369,
       "first_date": "2006-01-01",
       "last_date": "2025-12-03",
       "calendar_span_days": 7277,
@@ -1036,6 +1323,9 @@
         "daily": {
           "nonempty_periods": 2613,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 30,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2006-01-01",
           "last_period": "2025-12-03"
@@ -1043,6 +1333,9 @@
         "weekly": {
           "nonempty_periods": 592,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 4,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2006-01-01",
           "last_period": "2025-12-07"
@@ -1050,6 +1343,9 @@
         "monthly": {
           "nonempty_periods": 240,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2006-01-31",
           "last_period": "2025-12-31"
@@ -1057,6 +1353,9 @@
         "yearly": {
           "nonempty_periods": 20,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2006-12-31",
           "last_period": "2025-12-31"
@@ -1072,6 +1371,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 2676,
+      "latest_observation_age_days": 5,
       "first_date": "2006-01-01",
       "last_date": "2026-12-02",
       "calendar_span_days": 7641,
@@ -1081,6 +1381,9 @@
         "daily": {
           "nonempty_periods": 2676,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 387,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2006-01-01",
           "last_period": "2026-12-02"
@@ -1088,6 +1391,9 @@
         "weekly": {
           "nonempty_periods": 597,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 54,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2006-01-01",
           "last_period": "2026-12-06"
@@ -1095,6 +1401,9 @@
         "monthly": {
           "nonempty_periods": 240,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 12,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2006-01-31",
           "last_period": "2026-12-31"
@@ -1102,6 +1411,9 @@
         "yearly": {
           "nonempty_periods": 20,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 1,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2006-12-31",
           "last_period": "2026-12-31"
@@ -1117,6 +1429,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 2614,
+      "latest_observation_age_days": -4,
       "first_date": "2006-01-01",
       "last_date": "2026-12-11",
       "calendar_span_days": 7650,
@@ -1126,6 +1439,9 @@
         "daily": {
           "nonempty_periods": 2614,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 370,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2006-01-01",
           "last_period": "2026-12-11"
@@ -1133,6 +1449,9 @@
         "weekly": {
           "nonempty_periods": 587,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 52,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2006-01-01",
           "last_period": "2026-12-13"
@@ -1140,6 +1459,9 @@
         "monthly": {
           "nonempty_periods": 233,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 11,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2006-01-31",
           "last_period": "2026-12-31"
@@ -1147,6 +1469,9 @@
         "yearly": {
           "nonempty_periods": 21,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2006-12-31",
           "last_period": "2026-12-31"
@@ -1162,6 +1487,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 2686,
+      "latest_observation_age_days": 5,
       "first_date": "2006-01-01",
       "last_date": "2026-12-02",
       "calendar_span_days": 7641,
@@ -1171,6 +1497,9 @@
         "daily": {
           "nonempty_periods": 2686,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 30,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2006-01-01",
           "last_period": "2026-12-02"
@@ -1178,6 +1507,9 @@
         "weekly": {
           "nonempty_periods": 609,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 4,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2006-01-01",
           "last_period": "2026-12-06"
@@ -1185,6 +1517,9 @@
         "monthly": {
           "nonempty_periods": 252,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2006-01-31",
           "last_period": "2026-12-31"
@@ -1192,6 +1527,9 @@
         "yearly": {
           "nonempty_periods": 21,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2006-12-31",
           "last_period": "2026-12-31"
@@ -1207,6 +1545,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 2712,
+      "latest_observation_age_days": 370,
       "first_date": "2006-01-01",
       "last_date": "2025-12-02",
       "calendar_span_days": 7276,
@@ -1216,6 +1555,9 @@
         "daily": {
           "nonempty_periods": 2712,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 29,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2006-01-01",
           "last_period": "2025-12-02"
@@ -1223,6 +1565,9 @@
         "weekly": {
           "nonempty_periods": 598,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 4,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2006-01-01",
           "last_period": "2025-12-07"
@@ -1230,6 +1575,9 @@
         "monthly": {
           "nonempty_periods": 240,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2006-01-31",
           "last_period": "2025-12-31"
@@ -1237,6 +1585,9 @@
         "yearly": {
           "nonempty_periods": 20,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2006-12-31",
           "last_period": "2025-12-31"
@@ -1252,6 +1603,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 2763,
+      "latest_observation_age_days": -1,
       "first_date": "2006-01-01",
       "last_date": "2026-12-08",
       "calendar_span_days": 7647,
@@ -1261,6 +1613,9 @@
         "daily": {
           "nonempty_periods": 2763,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 28,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2006-01-01",
           "last_period": "2026-12-08"
@@ -1268,6 +1623,9 @@
         "weekly": {
           "nonempty_periods": 614,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 4,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2006-01-01",
           "last_period": "2026-12-13"
@@ -1275,6 +1633,9 @@
         "monthly": {
           "nonempty_periods": 252,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2006-01-31",
           "last_period": "2026-12-31"
@@ -1282,6 +1643,9 @@
         "yearly": {
           "nonempty_periods": 21,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2006-12-31",
           "last_period": "2026-12-31"
@@ -1297,6 +1661,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 2736,
+      "latest_observation_age_days": 5,
       "first_date": "2006-01-01",
       "last_date": "2026-12-02",
       "calendar_span_days": 7641,
@@ -1306,6 +1671,9 @@
         "daily": {
           "nonempty_periods": 2736,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 30,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2006-01-01",
           "last_period": "2026-12-02"
@@ -1313,6 +1681,9 @@
         "weekly": {
           "nonempty_periods": 609,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 4,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2006-01-01",
           "last_period": "2026-12-06"
@@ -1320,6 +1691,9 @@
         "monthly": {
           "nonempty_periods": 252,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2006-01-31",
           "last_period": "2026-12-31"
@@ -1327,6 +1701,9 @@
         "yearly": {
           "nonempty_periods": 21,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2006-12-31",
           "last_period": "2026-12-31"
@@ -1342,6 +1719,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 2748,
+      "latest_observation_age_days": -2,
       "first_date": "2006-01-01",
       "last_date": "2026-12-09",
       "calendar_span_days": 7648,
@@ -1351,6 +1729,9 @@
         "daily": {
           "nonempty_periods": 2748,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 28,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2006-01-01",
           "last_period": "2026-12-09"
@@ -1358,6 +1739,9 @@
         "weekly": {
           "nonempty_periods": 615,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 4,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2006-01-01",
           "last_period": "2026-12-13"
@@ -1365,6 +1749,9 @@
         "monthly": {
           "nonempty_periods": 252,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2006-01-31",
           "last_period": "2026-12-31"
@@ -1372,6 +1759,9 @@
         "yearly": {
           "nonempty_periods": 21,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2006-12-31",
           "last_period": "2026-12-31"
@@ -1387,6 +1777,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 2664,
+      "latest_observation_age_days": 370,
       "first_date": "2006-01-01",
       "last_date": "2025-12-02",
       "calendar_span_days": 7276,
@@ -1396,6 +1787,9 @@
         "daily": {
           "nonempty_periods": 2664,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 29,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2006-01-01",
           "last_period": "2025-12-02"
@@ -1403,6 +1797,9 @@
         "weekly": {
           "nonempty_periods": 591,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 4,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2006-01-01",
           "last_period": "2025-12-07"
@@ -1410,6 +1807,9 @@
         "monthly": {
           "nonempty_periods": 240,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2006-01-31",
           "last_period": "2025-12-31"
@@ -1417,6 +1817,9 @@
         "yearly": {
           "nonempty_periods": 20,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2006-12-31",
           "last_period": "2025-12-31"
@@ -1432,6 +1835,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 2124,
+      "latest_observation_age_days": 2186,
       "first_date": "2006-01-01",
       "last_date": "2020-12-12",
       "calendar_span_days": 5460,
@@ -1441,6 +1845,9 @@
         "daily": {
           "nonempty_periods": 2124,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 19,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2006-01-01",
           "last_period": "2020-12-12"
@@ -1448,6 +1855,9 @@
         "weekly": {
           "nonempty_periods": 464,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 2,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2006-01-01",
           "last_period": "2020-12-13"
@@ -1455,6 +1865,9 @@
         "monthly": {
           "nonempty_periods": 180,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2006-01-31",
           "last_period": "2020-12-31"
@@ -1462,6 +1875,9 @@
         "yearly": {
           "nonempty_periods": 15,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2006-12-31",
           "last_period": "2020-12-31"
@@ -1477,6 +1893,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 2518,
+      "latest_observation_age_days": 5,
       "first_date": "2006-01-01",
       "last_date": "2026-12-02",
       "calendar_span_days": 7641,
@@ -1486,6 +1903,9 @@
         "daily": {
           "nonempty_periods": 2518,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 387,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2006-01-01",
           "last_period": "2026-12-02"
@@ -1493,6 +1913,9 @@
         "weekly": {
           "nonempty_periods": 579,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 54,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2006-01-01",
           "last_period": "2026-12-06"
@@ -1500,6 +1923,9 @@
         "monthly": {
           "nonempty_periods": 240,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 12,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2006-01-31",
           "last_period": "2026-12-31"
@@ -1507,6 +1933,9 @@
         "yearly": {
           "nonempty_periods": 20,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 1,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2006-12-31",
           "last_period": "2026-12-31"
@@ -1522,6 +1951,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 2472,
+      "latest_observation_age_days": 370,
       "first_date": "2007-01-07",
       "last_date": "2025-12-02",
       "calendar_span_days": 6905,
@@ -1531,6 +1961,9 @@
         "daily": {
           "nonempty_periods": 2472,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 29,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2007-01-07",
           "last_period": "2025-12-02"
@@ -1538,6 +1971,9 @@
         "weekly": {
           "nonempty_periods": 557,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 4,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2007-01-07",
           "last_period": "2025-12-07"
@@ -1545,6 +1981,9 @@
         "monthly": {
           "nonempty_periods": 228,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2007-01-31",
           "last_period": "2025-12-31"
@@ -1552,6 +1991,9 @@
         "yearly": {
           "nonempty_periods": 19,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2007-12-31",
           "last_period": "2025-12-31"
@@ -1567,6 +2009,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 1,
+      "latest_observation_age_days": 2775,
       "first_date": "2019-05-03",
       "last_date": "2019-05-03",
       "calendar_span_days": 1,
@@ -1576,6 +2019,9 @@
         "daily": {
           "nonempty_periods": 1,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2019-05-03",
           "last_period": "2019-05-03"
@@ -1583,6 +2029,9 @@
         "weekly": {
           "nonempty_periods": 1,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2019-05-05",
           "last_period": "2019-05-05"
@@ -1590,6 +2039,9 @@
         "monthly": {
           "nonempty_periods": 1,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2019-05-31",
           "last_period": "2019-05-31"
@@ -1597,6 +2049,9 @@
         "yearly": {
           "nonempty_periods": 1,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2019-12-31",
           "last_period": "2019-12-31"
@@ -1612,6 +2067,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 2700,
+      "latest_observation_age_days": 370,
       "first_date": "2006-01-01",
       "last_date": "2025-12-02",
       "calendar_span_days": 7276,
@@ -1621,6 +2077,9 @@
         "daily": {
           "nonempty_periods": 2700,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 29,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2006-01-01",
           "last_period": "2025-12-02"
@@ -1628,6 +2087,9 @@
         "weekly": {
           "nonempty_periods": 598,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 4,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2006-01-01",
           "last_period": "2025-12-07"
@@ -1635,6 +2097,9 @@
         "monthly": {
           "nonempty_periods": 240,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2006-01-31",
           "last_period": "2025-12-31"
@@ -1642,6 +2107,9 @@
         "yearly": {
           "nonempty_periods": 20,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2006-12-31",
           "last_period": "2025-12-31"
@@ -1657,6 +2125,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 924,
+      "latest_observation_age_days": 2,
       "first_date": "2017-01-12",
       "last_date": "2026-12-05",
       "calendar_span_days": 3615,
@@ -1666,6 +2135,9 @@
         "daily": {
           "nonempty_periods": 924,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 33,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2017-01-12",
           "last_period": "2026-12-05"
@@ -1673,6 +2145,9 @@
         "weekly": {
           "nonempty_periods": 234,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 4,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2017-01-15",
           "last_period": "2026-12-06"
@@ -1680,6 +2155,9 @@
         "monthly": {
           "nonempty_periods": 120,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2017-01-31",
           "last_period": "2026-12-31"
@@ -1687,6 +2165,9 @@
         "yearly": {
           "nonempty_periods": 10,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2017-12-31",
           "last_period": "2026-12-31"
@@ -1702,6 +2183,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 1032,
+      "latest_observation_age_days": 736,
       "first_date": "2016-01-04",
       "last_date": "2024-12-01",
       "calendar_span_days": 3255,
@@ -1711,6 +2193,9 @@
         "daily": {
           "nonempty_periods": 1032,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 30,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2016-01-04",
           "last_period": "2024-12-01"
@@ -1718,6 +2203,9 @@
         "weekly": {
           "nonempty_periods": 244,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 4,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2016-01-10",
           "last_period": "2024-12-01"
@@ -1725,6 +2213,9 @@
         "monthly": {
           "nonempty_periods": 108,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2016-01-31",
           "last_period": "2024-12-31"
@@ -1732,6 +2223,9 @@
         "yearly": {
           "nonempty_periods": 9,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2016-12-31",
           "last_period": "2024-12-31"
@@ -1747,6 +2241,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 2544,
+      "latest_observation_age_days": 3282,
       "first_date": "1990-01-01",
       "last_date": "2017-12-12",
       "calendar_span_days": 10208,
@@ -1756,6 +2251,9 @@
         "daily": {
           "nonempty_periods": 2544,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 2214,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "1990-01-01",
           "last_period": "2017-12-12"
@@ -1763,6 +2261,9 @@
         "weekly": {
           "nonempty_periods": 548,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 315,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "1990-01-07",
           "last_period": "2017-12-17"
@@ -1770,6 +2271,9 @@
         "monthly": {
           "nonempty_periods": 216,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 72,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "1990-01-31",
           "last_period": "2017-12-31"
@@ -1777,6 +2281,9 @@
         "yearly": {
           "nonempty_periods": 18,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 6,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "1990-12-31",
           "last_period": "2017-12-31"
@@ -1792,6 +2299,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 2400,
+      "latest_observation_age_days": 3647,
       "first_date": "1990-01-01",
       "last_date": "2016-12-12",
       "calendar_span_days": 9843,
@@ -1801,6 +2309,9 @@
         "daily": {
           "nonempty_periods": 2400,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 2214,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "1990-01-01",
           "last_period": "2016-12-12"
@@ -1808,6 +2319,9 @@
         "weekly": {
           "nonempty_periods": 517,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 315,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "1990-01-07",
           "last_period": "2016-12-18"
@@ -1815,6 +2329,9 @@
         "monthly": {
           "nonempty_periods": 204,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 72,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "1990-01-31",
           "last_period": "2016-12-31"
@@ -1822,6 +2339,9 @@
         "yearly": {
           "nonempty_periods": 17,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 6,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "1990-12-31",
           "last_period": "2016-12-31"
@@ -1837,6 +2357,7 @@
       "metric": "level",
       "unit": "not specified",
       "observations": 21,
+      "latest_observation_age_days": 1995,
       "first_date": "2021-06-01",
       "last_date": "2021-06-21",
       "calendar_span_days": 21,
@@ -1846,6 +2367,9 @@
         "daily": {
           "nonempty_periods": 21,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2021-06-01",
           "last_period": "2021-06-21"
@@ -1853,6 +2377,9 @@
         "weekly": {
           "nonempty_periods": 4,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2021-06-06",
           "last_period": "2021-06-27"
@@ -1860,6 +2387,9 @@
         "monthly": {
           "nonempty_periods": 1,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2021-06-30",
           "last_period": "2021-06-30"
@@ -1867,6 +2397,9 @@
         "yearly": {
           "nonempty_periods": 1,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2021-12-31",
           "last_period": "2021-12-31"
@@ -1882,6 +2415,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 944,
+      "latest_observation_age_days": -3,
       "first_date": "2019-01-07",
       "last_date": "2026-12-10",
       "calendar_span_days": 2895,
@@ -1891,6 +2425,9 @@
         "daily": {
           "nonempty_periods": 944,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 29,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2019-01-07",
           "last_period": "2026-12-10"
@@ -1898,6 +2435,9 @@
         "weekly": {
           "nonempty_periods": 220,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 4,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2019-01-13",
           "last_period": "2026-12-13"
@@ -1905,6 +2445,9 @@
         "monthly": {
           "nonempty_periods": 96,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2019-01-31",
           "last_period": "2026-12-31"
@@ -1912,6 +2455,9 @@
         "yearly": {
           "nonempty_periods": 8,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2019-12-31",
           "last_period": "2026-12-31"
@@ -1927,6 +2473,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 448,
+      "latest_observation_age_days": -3,
       "first_date": "2023-01-04",
       "last_date": "2026-12-10",
       "calendar_span_days": 1437,
@@ -1936,6 +2483,9 @@
         "daily": {
           "nonempty_periods": 448,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 23,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2023-01-04",
           "last_period": "2026-12-10"
@@ -1943,6 +2493,9 @@
         "weekly": {
           "nonempty_periods": 112,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 3,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2023-01-08",
           "last_period": "2026-12-13"
@@ -1950,6 +2503,9 @@
         "monthly": {
           "nonempty_periods": 48,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2023-01-31",
           "last_period": "2026-12-31"
@@ -1957,6 +2513,9 @@
         "yearly": {
           "nonempty_periods": 4,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2023-12-31",
           "last_period": "2026-12-31"
@@ -1972,6 +2531,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 2435,
+      "latest_observation_age_days": -4,
       "first_date": "2006-08-06",
       "last_date": "2026-12-11",
       "calendar_span_days": 7433,
@@ -1981,6 +2541,9 @@
         "daily": {
           "nonempty_periods": 2435,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 233,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2006-08-06",
           "last_period": "2026-12-11"
@@ -1988,6 +2551,9 @@
         "weekly": {
           "nonempty_periods": 572,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 32,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2006-08-06",
           "last_period": "2026-12-13"
@@ -1995,6 +2561,9 @@
         "monthly": {
           "nonempty_periods": 236,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 7,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2006-08-31",
           "last_period": "2026-12-31"
@@ -2002,6 +2571,9 @@
         "yearly": {
           "nonempty_periods": 21,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2006-12-31",
           "last_period": "2026-12-31"
@@ -2017,6 +2589,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 201,
+      "latest_observation_age_days": -3,
       "first_date": "2025-01-07",
       "last_date": "2026-12-10",
       "calendar_span_days": 703,
@@ -2026,6 +2599,9 @@
         "daily": {
           "nonempty_periods": 201,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 25,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2025-01-07",
           "last_period": "2026-12-10"
@@ -2033,6 +2609,9 @@
         "weekly": {
           "nonempty_periods": 49,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 3,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2025-01-12",
           "last_period": "2026-12-13"
@@ -2040,6 +2619,9 @@
         "monthly": {
           "nonempty_periods": 24,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2025-01-31",
           "last_period": "2026-12-31"
@@ -2047,6 +2629,9 @@
         "yearly": {
           "nonempty_periods": 2,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2025-12-31",
           "last_period": "2026-12-31"
@@ -2062,6 +2647,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 1115,
+      "latest_observation_age_days": -4,
       "first_date": "2018-01-12",
       "last_date": "2026-12-11",
       "calendar_span_days": 3256,
@@ -2071,6 +2657,9 @@
         "daily": {
           "nonempty_periods": 1115,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 30,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2018-01-12",
           "last_period": "2026-12-11"
@@ -2078,6 +2667,9 @@
         "weekly": {
           "nonempty_periods": 254,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 4,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2018-01-14",
           "last_period": "2026-12-13"
@@ -2085,6 +2677,9 @@
         "monthly": {
           "nonempty_periods": 108,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2018-01-31",
           "last_period": "2026-12-31"
@@ -2092,6 +2687,9 @@
         "yearly": {
           "nonempty_periods": 9,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2018-12-31",
           "last_period": "2026-12-31"
@@ -2107,6 +2705,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 1115,
+      "latest_observation_age_days": -4,
       "first_date": "2018-01-12",
       "last_date": "2026-12-11",
       "calendar_span_days": 3256,
@@ -2116,6 +2715,9 @@
         "daily": {
           "nonempty_periods": 1115,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 30,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2018-01-12",
           "last_period": "2026-12-11"
@@ -2123,6 +2725,9 @@
         "weekly": {
           "nonempty_periods": 254,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 4,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2018-01-14",
           "last_period": "2026-12-13"
@@ -2130,6 +2735,9 @@
         "monthly": {
           "nonempty_periods": 108,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2018-01-31",
           "last_period": "2026-12-31"
@@ -2137,6 +2745,9 @@
         "yearly": {
           "nonempty_periods": 9,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2018-12-31",
           "last_period": "2026-12-31"
@@ -2152,6 +2763,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 2696,
+      "latest_observation_age_days": -4,
       "first_date": "2006-01-06",
       "last_date": "2026-12-11",
       "calendar_span_days": 7645,
@@ -2161,6 +2773,9 @@
         "daily": {
           "nonempty_periods": 2696,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 29,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2006-01-06",
           "last_period": "2026-12-11"
@@ -2168,6 +2783,9 @@
         "weekly": {
           "nonempty_periods": 618,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 4,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2006-01-08",
           "last_period": "2026-12-13"
@@ -2175,6 +2793,9 @@
         "monthly": {
           "nonempty_periods": 252,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2006-01-31",
           "last_period": "2026-12-31"
@@ -2182,6 +2803,9 @@
         "yearly": {
           "nonempty_periods": 21,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2006-12-31",
           "last_period": "2026-12-31"
@@ -2197,6 +2821,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 460,
+      "latest_observation_age_days": -3,
       "first_date": "2018-01-10",
       "last_date": "2026-12-10",
       "calendar_span_days": 3257,
@@ -2206,6 +2831,9 @@
         "daily": {
           "nonempty_periods": 460,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 1123,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2018-01-10",
           "last_period": "2026-12-10"
@@ -2213,6 +2841,9 @@
         "weekly": {
           "nonempty_periods": 128,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 160,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2018-01-14",
           "last_period": "2026-12-13"
@@ -2220,6 +2851,9 @@
         "monthly": {
           "nonempty_periods": 70,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 36,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2018-01-31",
           "last_period": "2026-12-31"
@@ -2227,6 +2861,9 @@
         "yearly": {
           "nonempty_periods": 6,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 3,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2018-12-31",
           "last_period": "2026-12-31"
@@ -2242,6 +2879,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 33,
+      "latest_observation_age_days": -4,
       "first_date": "2026-01-10",
       "last_date": "2026-12-11",
       "calendar_span_days": 336,
@@ -2251,6 +2889,9 @@
         "daily": {
           "nonempty_periods": 33,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 29,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2026-01-10",
           "last_period": "2026-12-11"
@@ -2258,6 +2899,9 @@
         "weekly": {
           "nonempty_periods": 14,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 4,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2026-01-11",
           "last_period": "2026-12-13"
@@ -2265,6 +2909,9 @@
         "monthly": {
           "nonempty_periods": 12,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2026-01-31",
           "last_period": "2026-12-31"
@@ -2272,6 +2919,9 @@
         "yearly": {
           "nonempty_periods": 1,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2026-12-31",
           "last_period": "2026-12-31"
@@ -2287,6 +2937,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 1115,
+      "latest_observation_age_days": -4,
       "first_date": "2018-01-12",
       "last_date": "2026-12-11",
       "calendar_span_days": 3256,
@@ -2296,6 +2947,9 @@
         "daily": {
           "nonempty_periods": 1115,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 30,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2018-01-12",
           "last_period": "2026-12-11"
@@ -2303,6 +2957,9 @@
         "weekly": {
           "nonempty_periods": 254,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 4,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2018-01-14",
           "last_period": "2026-12-13"
@@ -2310,6 +2967,9 @@
         "monthly": {
           "nonempty_periods": 108,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2018-01-31",
           "last_period": "2026-12-31"
@@ -2317,6 +2977,9 @@
         "yearly": {
           "nonempty_periods": 9,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2018-12-31",
           "last_period": "2026-12-31"
@@ -2332,6 +2995,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 1115,
+      "latest_observation_age_days": -4,
       "first_date": "2018-01-12",
       "last_date": "2026-12-11",
       "calendar_span_days": 3256,
@@ -2341,6 +3005,9 @@
         "daily": {
           "nonempty_periods": 1115,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 30,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2018-01-12",
           "last_period": "2026-12-11"
@@ -2348,6 +3015,9 @@
         "weekly": {
           "nonempty_periods": 254,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 4,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2018-01-14",
           "last_period": "2026-12-13"
@@ -2355,6 +3025,9 @@
         "monthly": {
           "nonempty_periods": 108,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2018-01-31",
           "last_period": "2026-12-31"
@@ -2362,6 +3035,9 @@
         "yearly": {
           "nonempty_periods": 9,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2018-12-31",
           "last_period": "2026-12-31"
@@ -2377,6 +3053,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 1115,
+      "latest_observation_age_days": -4,
       "first_date": "2018-01-12",
       "last_date": "2026-12-11",
       "calendar_span_days": 3256,
@@ -2386,6 +3063,9 @@
         "daily": {
           "nonempty_periods": 1115,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 30,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2018-01-12",
           "last_period": "2026-12-11"
@@ -2393,6 +3073,9 @@
         "weekly": {
           "nonempty_periods": 254,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 4,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2018-01-14",
           "last_period": "2026-12-13"
@@ -2400,6 +3083,9 @@
         "monthly": {
           "nonempty_periods": 108,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2018-01-31",
           "last_period": "2026-12-31"
@@ -2407,6 +3093,9 @@
         "yearly": {
           "nonempty_periods": 9,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2018-12-31",
           "last_period": "2026-12-31"
@@ -2422,6 +3111,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 13,
+      "latest_observation_age_days": 1827,
       "first_date": "2021-01-06",
       "last_date": "2021-12-06",
       "calendar_span_days": 335,
@@ -2431,6 +3121,9 @@
         "daily": {
           "nonempty_periods": 13,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 30,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2021-01-06",
           "last_period": "2021-12-06"
@@ -2438,6 +3131,9 @@
         "weekly": {
           "nonempty_periods": 12,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 4,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2021-01-10",
           "last_period": "2021-12-12"
@@ -2445,6 +3141,9 @@
         "monthly": {
           "nonempty_periods": 12,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2021-01-31",
           "last_period": "2021-12-31"
@@ -2452,6 +3151,9 @@
         "yearly": {
           "nonempty_periods": 1,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2021-12-31",
           "last_period": "2021-12-31"
@@ -2467,6 +3169,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 333,
+      "latest_observation_age_days": 362,
       "first_date": "2023-01-06",
       "last_date": "2025-12-10",
       "calendar_span_days": 1070,
@@ -2476,6 +3179,9 @@
         "daily": {
           "nonempty_periods": 333,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 24,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2023-01-06",
           "last_period": "2025-12-10"
@@ -2483,6 +3189,9 @@
         "weekly": {
           "nonempty_periods": 79,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 3,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2023-01-08",
           "last_period": "2025-12-14"
@@ -2490,6 +3199,9 @@
         "monthly": {
           "nonempty_periods": 36,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2023-01-31",
           "last_period": "2025-12-31"
@@ -2497,6 +3209,9 @@
         "yearly": {
           "nonempty_periods": 3,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2023-12-31",
           "last_period": "2025-12-31"
@@ -2512,6 +3227,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 5318,
+      "latest_observation_age_days": -4,
       "first_date": "1990-01-01",
       "last_date": "2026-12-11",
       "calendar_span_days": 13494,
@@ -2521,6 +3237,9 @@
         "daily": {
           "nonempty_periods": 5318,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 20,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "1990-01-01",
           "last_period": "2026-12-11"
@@ -2528,6 +3247,9 @@
         "weekly": {
           "nonempty_periods": 1140,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 2,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "1990-01-07",
           "last_period": "2026-12-13"
@@ -2535,6 +3257,9 @@
         "monthly": {
           "nonempty_periods": 444,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "1990-01-31",
           "last_period": "2026-12-31"
@@ -2542,6 +3267,9 @@
         "yearly": {
           "nonempty_periods": 37,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "1990-12-31",
           "last_period": "2026-12-31"
@@ -2557,6 +3285,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 1114,
+      "latest_observation_age_days": -4,
       "first_date": "2018-01-12",
       "last_date": "2026-12-11",
       "calendar_span_days": 3256,
@@ -2566,6 +3295,9 @@
         "daily": {
           "nonempty_periods": 1114,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 30,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2018-01-12",
           "last_period": "2026-12-11"
@@ -2573,6 +3305,9 @@
         "weekly": {
           "nonempty_periods": 254,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 4,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2018-01-14",
           "last_period": "2026-12-13"
@@ -2580,6 +3315,9 @@
         "monthly": {
           "nonempty_periods": 108,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2018-01-31",
           "last_period": "2026-12-31"
@@ -2587,6 +3325,9 @@
         "yearly": {
           "nonempty_periods": 9,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2018-12-31",
           "last_period": "2026-12-31"
@@ -2602,6 +3343,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 5319,
+      "latest_observation_age_days": -4,
       "first_date": "1990-01-01",
       "last_date": "2026-12-11",
       "calendar_span_days": 13494,
@@ -2611,6 +3353,9 @@
         "daily": {
           "nonempty_periods": 5319,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 20,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "1990-01-01",
           "last_period": "2026-12-11"
@@ -2618,6 +3363,9 @@
         "weekly": {
           "nonempty_periods": 1140,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 2,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "1990-01-07",
           "last_period": "2026-12-13"
@@ -2625,6 +3373,9 @@
         "monthly": {
           "nonempty_periods": 444,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "1990-01-31",
           "last_period": "2026-12-31"
@@ -2632,6 +3383,9 @@
         "yearly": {
           "nonempty_periods": 37,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "1990-12-31",
           "last_period": "2026-12-31"
@@ -2647,6 +3401,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 2690,
+      "latest_observation_age_days": -4,
       "first_date": "2006-01-06",
       "last_date": "2026-12-11",
       "calendar_span_days": 7645,
@@ -2656,6 +3411,9 @@
         "daily": {
           "nonempty_periods": 2690,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 29,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2006-01-06",
           "last_period": "2026-12-11"
@@ -2663,6 +3421,9 @@
         "weekly": {
           "nonempty_periods": 618,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 4,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2006-01-08",
           "last_period": "2026-12-13"
@@ -2670,6 +3431,9 @@
         "monthly": {
           "nonempty_periods": 252,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2006-01-31",
           "last_period": "2026-12-31"
@@ -2677,6 +3441,9 @@
         "yearly": {
           "nonempty_periods": 21,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2006-12-31",
           "last_period": "2026-12-31"
@@ -2692,6 +3459,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 5322,
+      "latest_observation_age_days": -4,
       "first_date": "1990-01-01",
       "last_date": "2026-12-11",
       "calendar_span_days": 13494,
@@ -2701,6 +3469,9 @@
         "daily": {
           "nonempty_periods": 5322,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 20,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "1990-01-01",
           "last_period": "2026-12-11"
@@ -2708,6 +3479,9 @@
         "weekly": {
           "nonempty_periods": 1140,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 2,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "1990-01-07",
           "last_period": "2026-12-13"
@@ -2715,6 +3489,9 @@
         "monthly": {
           "nonempty_periods": 444,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "1990-01-31",
           "last_period": "2026-12-31"
@@ -2722,6 +3499,9 @@
         "yearly": {
           "nonempty_periods": 37,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "1990-12-31",
           "last_period": "2026-12-31"
@@ -2737,6 +3517,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 5315,
+      "latest_observation_age_days": -4,
       "first_date": "1990-01-01",
       "last_date": "2026-12-11",
       "calendar_span_days": 13494,
@@ -2746,6 +3527,9 @@
         "daily": {
           "nonempty_periods": 5315,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 20,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "1990-01-01",
           "last_period": "2026-12-11"
@@ -2753,6 +3537,9 @@
         "weekly": {
           "nonempty_periods": 1140,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 2,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "1990-01-07",
           "last_period": "2026-12-13"
@@ -2760,6 +3547,9 @@
         "monthly": {
           "nonempty_periods": 444,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "1990-01-31",
           "last_period": "2026-12-31"
@@ -2767,6 +3557,9 @@
         "yearly": {
           "nonempty_periods": 37,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "1990-12-31",
           "last_period": "2026-12-31"
@@ -2782,6 +3575,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 333,
+      "latest_observation_age_days": 362,
       "first_date": "2023-01-06",
       "last_date": "2025-12-10",
       "calendar_span_days": 1070,
@@ -2791,6 +3585,9 @@
         "daily": {
           "nonempty_periods": 333,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 24,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2023-01-06",
           "last_period": "2025-12-10"
@@ -2798,6 +3595,9 @@
         "weekly": {
           "nonempty_periods": 79,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 3,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2023-01-08",
           "last_period": "2025-12-14"
@@ -2805,6 +3605,9 @@
         "monthly": {
           "nonempty_periods": 36,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2023-01-31",
           "last_period": "2025-12-31"
@@ -2812,6 +3615,9 @@
         "yearly": {
           "nonempty_periods": 3,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2023-12-31",
           "last_period": "2025-12-31"
@@ -2827,6 +3633,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 1115,
+      "latest_observation_age_days": -4,
       "first_date": "2018-01-12",
       "last_date": "2026-12-11",
       "calendar_span_days": 3256,
@@ -2836,6 +3643,9 @@
         "daily": {
           "nonempty_periods": 1115,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 30,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2018-01-12",
           "last_period": "2026-12-11"
@@ -2843,6 +3653,9 @@
         "weekly": {
           "nonempty_periods": 254,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 4,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2018-01-14",
           "last_period": "2026-12-13"
@@ -2850,6 +3663,9 @@
         "monthly": {
           "nonempty_periods": 108,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2018-01-31",
           "last_period": "2026-12-31"
@@ -2857,6 +3673,9 @@
         "yearly": {
           "nonempty_periods": 9,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2018-12-31",
           "last_period": "2026-12-31"
@@ -2872,6 +3691,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 333,
+      "latest_observation_age_days": 362,
       "first_date": "2023-01-06",
       "last_date": "2025-12-10",
       "calendar_span_days": 1070,
@@ -2881,6 +3701,9 @@
         "daily": {
           "nonempty_periods": 333,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 24,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2023-01-06",
           "last_period": "2025-12-10"
@@ -2888,6 +3711,9 @@
         "weekly": {
           "nonempty_periods": 79,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 3,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2023-01-08",
           "last_period": "2025-12-14"
@@ -2895,6 +3721,9 @@
         "monthly": {
           "nonempty_periods": 36,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2023-01-31",
           "last_period": "2025-12-31"
@@ -2902,6 +3731,9 @@
         "yearly": {
           "nonempty_periods": 3,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2023-12-31",
           "last_period": "2025-12-31"
@@ -2917,6 +3749,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 1114,
+      "latest_observation_age_days": -4,
       "first_date": "2018-01-12",
       "last_date": "2026-12-11",
       "calendar_span_days": 3256,
@@ -2926,6 +3759,9 @@
         "daily": {
           "nonempty_periods": 1114,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 30,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2018-01-12",
           "last_period": "2026-12-11"
@@ -2933,6 +3769,9 @@
         "weekly": {
           "nonempty_periods": 254,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 4,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2018-01-14",
           "last_period": "2026-12-13"
@@ -2940,6 +3779,9 @@
         "monthly": {
           "nonempty_periods": 108,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2018-01-31",
           "last_period": "2026-12-31"
@@ -2947,6 +3789,9 @@
         "yearly": {
           "nonempty_periods": 9,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2018-12-31",
           "last_period": "2026-12-31"
@@ -2962,6 +3807,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 2691,
+      "latest_observation_age_days": -4,
       "first_date": "2006-01-06",
       "last_date": "2026-12-11",
       "calendar_span_days": 7645,
@@ -2971,6 +3817,9 @@
         "daily": {
           "nonempty_periods": 2691,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 29,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2006-01-06",
           "last_period": "2026-12-11"
@@ -2978,6 +3827,9 @@
         "weekly": {
           "nonempty_periods": 617,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 4,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2006-01-08",
           "last_period": "2026-12-13"
@@ -2985,6 +3837,9 @@
         "monthly": {
           "nonempty_periods": 252,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2006-01-31",
           "last_period": "2026-12-31"
@@ -2992,6 +3847,9 @@
         "yearly": {
           "nonempty_periods": 21,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2006-12-31",
           "last_period": "2026-12-31"
@@ -3007,6 +3865,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 333,
+      "latest_observation_age_days": 362,
       "first_date": "2023-01-06",
       "last_date": "2025-12-10",
       "calendar_span_days": 1070,
@@ -3016,6 +3875,9 @@
         "daily": {
           "nonempty_periods": 333,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 24,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2023-01-06",
           "last_period": "2025-12-10"
@@ -3023,6 +3885,9 @@
         "weekly": {
           "nonempty_periods": 79,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 3,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2023-01-08",
           "last_period": "2025-12-14"
@@ -3030,6 +3895,9 @@
         "monthly": {
           "nonempty_periods": 36,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2023-01-31",
           "last_period": "2025-12-31"
@@ -3037,6 +3905,9 @@
         "yearly": {
           "nonempty_periods": 3,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2023-12-31",
           "last_period": "2025-12-31"
@@ -3052,6 +3923,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 64,
+      "latest_observation_age_days": -3,
       "first_date": "2026-01-06",
       "last_date": "2026-12-10",
       "calendar_span_days": 339,
@@ -3061,6 +3933,9 @@
         "daily": {
           "nonempty_periods": 64,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 26,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2026-01-06",
           "last_period": "2026-12-10"
@@ -3068,6 +3943,9 @@
         "weekly": {
           "nonempty_periods": 19,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 3,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2026-01-11",
           "last_period": "2026-12-13"
@@ -3075,6 +3953,9 @@
         "monthly": {
           "nonempty_periods": 12,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2026-01-31",
           "last_period": "2026-12-31"
@@ -3082,6 +3963,9 @@
         "yearly": {
           "nonempty_periods": 1,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2026-12-31",
           "last_period": "2026-12-31"
@@ -3097,6 +3981,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 460,
+      "latest_observation_age_days": -3,
       "first_date": "2018-01-10",
       "last_date": "2026-12-10",
       "calendar_span_days": 3257,
@@ -3106,6 +3991,9 @@
         "daily": {
           "nonempty_periods": 460,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 1123,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2018-01-10",
           "last_period": "2026-12-10"
@@ -3113,6 +4001,9 @@
         "weekly": {
           "nonempty_periods": 128,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 160,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2018-01-14",
           "last_period": "2026-12-13"
@@ -3120,6 +4011,9 @@
         "monthly": {
           "nonempty_periods": 70,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 36,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2018-01-31",
           "last_period": "2026-12-31"
@@ -3127,6 +4021,9 @@
         "yearly": {
           "nonempty_periods": 6,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 3,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2018-12-31",
           "last_period": "2026-12-31"
@@ -3142,6 +4039,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 34,
+      "latest_observation_age_days": -4,
       "first_date": "2026-01-10",
       "last_date": "2026-12-11",
       "calendar_span_days": 336,
@@ -3151,6 +4049,9 @@
         "daily": {
           "nonempty_periods": 34,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 28,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2026-01-10",
           "last_period": "2026-12-11"
@@ -3158,6 +4059,9 @@
         "weekly": {
           "nonempty_periods": 14,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 4,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2026-01-11",
           "last_period": "2026-12-13"
@@ -3165,6 +4069,9 @@
         "monthly": {
           "nonempty_periods": 12,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2026-01-31",
           "last_period": "2026-12-31"
@@ -3172,6 +4079,9 @@
         "yearly": {
           "nonempty_periods": 1,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2026-12-31",
           "last_period": "2026-12-31"
@@ -3187,6 +4097,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 1115,
+      "latest_observation_age_days": -4,
       "first_date": "2018-01-12",
       "last_date": "2026-12-11",
       "calendar_span_days": 3256,
@@ -3196,6 +4107,9 @@
         "daily": {
           "nonempty_periods": 1115,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 30,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2018-01-12",
           "last_period": "2026-12-11"
@@ -3203,6 +4117,9 @@
         "weekly": {
           "nonempty_periods": 254,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 4,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2018-01-14",
           "last_period": "2026-12-13"
@@ -3210,6 +4127,9 @@
         "monthly": {
           "nonempty_periods": 108,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2018-01-31",
           "last_period": "2026-12-31"
@@ -3217,6 +4137,9 @@
         "yearly": {
           "nonempty_periods": 9,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2018-12-31",
           "last_period": "2026-12-31"
@@ -3232,6 +4155,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 333,
+      "latest_observation_age_days": 362,
       "first_date": "2023-01-06",
       "last_date": "2025-12-10",
       "calendar_span_days": 1070,
@@ -3241,6 +4165,9 @@
         "daily": {
           "nonempty_periods": 333,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 24,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2023-01-06",
           "last_period": "2025-12-10"
@@ -3248,6 +4175,9 @@
         "weekly": {
           "nonempty_periods": 79,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 3,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2023-01-08",
           "last_period": "2025-12-14"
@@ -3255,6 +4185,9 @@
         "monthly": {
           "nonempty_periods": 36,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2023-01-31",
           "last_period": "2025-12-31"
@@ -3262,6 +4195,9 @@
         "yearly": {
           "nonempty_periods": 3,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2023-12-31",
           "last_period": "2025-12-31"
@@ -3277,6 +4213,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 333,
+      "latest_observation_age_days": 362,
       "first_date": "2023-01-06",
       "last_date": "2025-12-10",
       "calendar_span_days": 1070,
@@ -3286,6 +4223,9 @@
         "daily": {
           "nonempty_periods": 333,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 24,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2023-01-06",
           "last_period": "2025-12-10"
@@ -3293,6 +4233,9 @@
         "weekly": {
           "nonempty_periods": 79,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 3,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2023-01-08",
           "last_period": "2025-12-14"
@@ -3300,6 +4243,9 @@
         "monthly": {
           "nonempty_periods": 36,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2023-01-31",
           "last_period": "2025-12-31"
@@ -3307,6 +4253,9 @@
         "yearly": {
           "nonempty_periods": 3,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2023-12-31",
           "last_period": "2025-12-31"
@@ -3322,6 +4271,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 333,
+      "latest_observation_age_days": 362,
       "first_date": "2023-01-06",
       "last_date": "2025-12-10",
       "calendar_span_days": 1070,
@@ -3331,6 +4281,9 @@
         "daily": {
           "nonempty_periods": 333,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 24,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2023-01-06",
           "last_period": "2025-12-10"
@@ -3338,6 +4291,9 @@
         "weekly": {
           "nonempty_periods": 79,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 3,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2023-01-08",
           "last_period": "2025-12-14"
@@ -3345,6 +4301,9 @@
         "monthly": {
           "nonempty_periods": 36,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2023-01-31",
           "last_period": "2025-12-31"
@@ -3352,6 +4311,9 @@
         "yearly": {
           "nonempty_periods": 3,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2023-12-31",
           "last_period": "2025-12-31"
@@ -3367,6 +4329,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 2691,
+      "latest_observation_age_days": -4,
       "first_date": "2006-01-06",
       "last_date": "2026-12-11",
       "calendar_span_days": 7645,
@@ -3376,6 +4339,9 @@
         "daily": {
           "nonempty_periods": 2691,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 29,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2006-01-06",
           "last_period": "2026-12-11"
@@ -3383,6 +4349,9 @@
         "weekly": {
           "nonempty_periods": 618,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 4,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2006-01-08",
           "last_period": "2026-12-13"
@@ -3390,6 +4359,9 @@
         "monthly": {
           "nonempty_periods": 252,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2006-01-31",
           "last_period": "2026-12-31"
@@ -3397,6 +4369,9 @@
         "yearly": {
           "nonempty_periods": 21,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2006-12-31",
           "last_period": "2026-12-31"
@@ -3412,6 +4387,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 1114,
+      "latest_observation_age_days": -4,
       "first_date": "2018-01-12",
       "last_date": "2026-12-11",
       "calendar_span_days": 3256,
@@ -3421,6 +4397,9 @@
         "daily": {
           "nonempty_periods": 1114,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 30,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2018-01-12",
           "last_period": "2026-12-11"
@@ -3428,6 +4407,9 @@
         "weekly": {
           "nonempty_periods": 254,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 4,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2018-01-14",
           "last_period": "2026-12-13"
@@ -3435,6 +4417,9 @@
         "monthly": {
           "nonempty_periods": 108,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2018-01-31",
           "last_period": "2026-12-31"
@@ -3442,6 +4427,9 @@
         "yearly": {
           "nonempty_periods": 9,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2018-12-31",
           "last_period": "2026-12-31"
@@ -3457,6 +4445,7 @@
       "metric": "level",
       "unit": "metres",
       "observations": 735,
+      "latest_observation_age_days": -4,
       "first_date": "2021-01-08",
       "last_date": "2026-12-11",
       "calendar_span_days": 2164,
@@ -3466,6 +4455,9 @@
         "daily": {
           "nonempty_periods": 735,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 28,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2021-01-08",
           "last_period": "2026-12-11"
@@ -3473,6 +4465,9 @@
         "weekly": {
           "nonempty_periods": 171,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 3,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2021-01-10",
           "last_period": "2026-12-13"
@@ -3480,6 +4475,9 @@
         "monthly": {
           "nonempty_periods": 72,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2021-01-31",
           "last_period": "2026-12-31"
@@ -3487,6 +4485,9 @@
         "yearly": {
           "nonempty_periods": 6,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2021-12-31",
           "last_period": "2026-12-31"
@@ -3502,6 +4503,7 @@
       "metric": "storage",
       "unit": "MCM",
       "observations": 144,
+      "latest_observation_age_days": 5839,
       "first_date": "2010-01-01",
       "last_date": "2010-12-12",
       "calendar_span_days": 346,
@@ -3511,6 +4513,9 @@
         "daily": {
           "nonempty_periods": 144,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 19,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2010-01-01",
           "last_period": "2010-12-12"
@@ -3518,6 +4523,9 @@
         "weekly": {
           "nonempty_periods": 30,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 2,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2010-01-03",
           "last_period": "2010-12-12"
@@ -3525,6 +4533,9 @@
         "monthly": {
           "nonempty_periods": 12,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2010-01-31",
           "last_period": "2010-12-31"
@@ -3532,6 +4543,9 @@
         "yearly": {
           "nonempty_periods": 1,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2010-12-31",
           "last_period": "2010-12-31"
@@ -3547,6 +4561,7 @@
       "metric": "storage",
       "unit": "MCM",
       "observations": 2490,
+      "latest_observation_age_days": 728,
       "first_date": "2006-01-01",
       "last_date": "2024-12-09",
       "calendar_span_days": 6918,
@@ -3556,6 +4571,9 @@
         "daily": {
           "nonempty_periods": 2490,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 26,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2006-01-01",
           "last_period": "2024-12-09"
@@ -3563,6 +4581,9 @@
         "weekly": {
           "nonempty_periods": 568,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 3,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2006-01-01",
           "last_period": "2024-12-15"
@@ -3570,6 +4591,9 @@
         "monthly": {
           "nonempty_periods": 228,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2006-01-31",
           "last_period": "2024-12-31"
@@ -3577,6 +4601,9 @@
         "yearly": {
           "nonempty_periods": 19,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2006-12-31",
           "last_period": "2024-12-31"
@@ -3592,6 +4619,7 @@
       "metric": "storage",
       "unit": "MCM",
       "observations": 2831,
+      "latest_observation_age_days": -1,
       "first_date": "2006-01-01",
       "last_date": "2026-12-08",
       "calendar_span_days": 7647,
@@ -3601,6 +4629,9 @@
         "daily": {
           "nonempty_periods": 2831,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 28,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2006-01-01",
           "last_period": "2026-12-08"
@@ -3608,6 +4639,9 @@
         "weekly": {
           "nonempty_periods": 625,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 4,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2006-01-01",
           "last_period": "2026-12-13"
@@ -3615,6 +4649,9 @@
         "monthly": {
           "nonempty_periods": 252,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2006-01-31",
           "last_period": "2026-12-31"
@@ -3622,6 +4659,9 @@
         "yearly": {
           "nonempty_periods": 21,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2006-12-31",
           "last_period": "2026-12-31"
@@ -3637,6 +4677,7 @@
       "metric": "storage",
       "unit": "MCM",
       "observations": 2747,
+      "latest_observation_age_days": 1,
       "first_date": "2006-01-01",
       "last_date": "2026-12-06",
       "calendar_span_days": 7645,
@@ -3646,6 +4687,9 @@
         "daily": {
           "nonempty_periods": 2747,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 33,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2006-01-01",
           "last_period": "2026-12-06"
@@ -3653,6 +4697,9 @@
         "weekly": {
           "nonempty_periods": 614,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 4,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2006-01-01",
           "last_period": "2026-12-06"
@@ -3660,6 +4707,9 @@
         "monthly": {
           "nonempty_periods": 252,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2006-01-31",
           "last_period": "2026-12-31"
@@ -3667,6 +4717,9 @@
         "yearly": {
           "nonempty_periods": 21,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2006-12-31",
           "last_period": "2026-12-31"
@@ -3682,6 +4735,7 @@
       "metric": "storage",
       "unit": "MCM",
       "observations": 2688,
+      "latest_observation_age_days": 726,
       "first_date": "2006-01-01",
       "last_date": "2024-12-11",
       "calendar_span_days": 6920,
@@ -3691,6 +4745,9 @@
         "daily": {
           "nonempty_periods": 2688,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 20,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2006-01-01",
           "last_period": "2024-12-11"
@@ -3698,6 +4755,9 @@
         "weekly": {
           "nonempty_periods": 585,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 2,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2006-01-01",
           "last_period": "2024-12-15"
@@ -3705,6 +4765,9 @@
         "monthly": {
           "nonempty_periods": 228,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2006-01-31",
           "last_period": "2024-12-31"
@@ -3712,6 +4775,9 @@
         "yearly": {
           "nonempty_periods": 19,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2006-12-31",
           "last_period": "2024-12-31"
@@ -3727,6 +4793,7 @@
       "metric": "storage",
       "unit": "MCM",
       "observations": 2601,
+      "latest_observation_age_days": 728,
       "first_date": "2006-01-01",
       "last_date": "2024-12-09",
       "calendar_span_days": 6918,
@@ -3736,6 +4803,9 @@
         "daily": {
           "nonempty_periods": 2601,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 22,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2006-01-01",
           "last_period": "2024-12-09"
@@ -3743,6 +4813,9 @@
         "weekly": {
           "nonempty_periods": 580,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 3,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2006-01-01",
           "last_period": "2024-12-15"
@@ -3750,6 +4823,9 @@
         "monthly": {
           "nonempty_periods": 228,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2006-01-31",
           "last_period": "2024-12-31"
@@ -3757,6 +4833,9 @@
         "yearly": {
           "nonempty_periods": 19,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2006-12-31",
           "last_period": "2024-12-31"
@@ -3772,6 +4851,7 @@
       "metric": "storage",
       "unit": "MCM",
       "observations": 2675,
+      "latest_observation_age_days": 5,
       "first_date": "2006-01-01",
       "last_date": "2026-12-02",
       "calendar_span_days": 7641,
@@ -3781,6 +4861,9 @@
         "daily": {
           "nonempty_periods": 2675,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 387,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2006-01-01",
           "last_period": "2026-12-02"
@@ -3788,6 +4871,9 @@
         "weekly": {
           "nonempty_periods": 597,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 54,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2006-01-01",
           "last_period": "2026-12-06"
@@ -3795,6 +4881,9 @@
         "monthly": {
           "nonempty_periods": 240,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 12,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2006-01-31",
           "last_period": "2026-12-31"
@@ -3802,6 +4891,9 @@
         "yearly": {
           "nonempty_periods": 20,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 1,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2006-12-31",
           "last_period": "2026-12-31"
@@ -3817,6 +4909,7 @@
       "metric": "storage",
       "unit": "MCM",
       "observations": 2618,
+      "latest_observation_age_days": 367,
       "first_date": "2006-01-01",
       "last_date": "2025-12-05",
       "calendar_span_days": 7279,
@@ -3826,6 +4919,9 @@
         "daily": {
           "nonempty_periods": 2618,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 269,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2006-01-01",
           "last_period": "2025-12-05"
@@ -3833,6 +4929,9 @@
         "weekly": {
           "nonempty_periods": 587,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 37,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2006-01-01",
           "last_period": "2025-12-07"
@@ -3840,6 +4939,9 @@
         "monthly": {
           "nonempty_periods": 232,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 8,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2006-01-31",
           "last_period": "2025-12-31"
@@ -3847,6 +4949,9 @@
         "yearly": {
           "nonempty_periods": 20,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2006-12-31",
           "last_period": "2025-12-31"
@@ -3862,6 +4967,7 @@
       "metric": "storage",
       "unit": "MCM",
       "observations": 2687,
+      "latest_observation_age_days": 5,
       "first_date": "2006-01-01",
       "last_date": "2026-12-02",
       "calendar_span_days": 7641,
@@ -3871,6 +4977,9 @@
         "daily": {
           "nonempty_periods": 2687,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 30,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2006-01-01",
           "last_period": "2026-12-02"
@@ -3878,6 +4987,9 @@
         "weekly": {
           "nonempty_periods": 609,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 4,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2006-01-01",
           "last_period": "2026-12-06"
@@ -3885,6 +4997,9 @@
         "monthly": {
           "nonempty_periods": 252,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2006-01-31",
           "last_period": "2026-12-31"
@@ -3892,6 +5007,9 @@
         "yearly": {
           "nonempty_periods": 21,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2006-12-31",
           "last_period": "2026-12-31"
@@ -3907,6 +5025,7 @@
       "metric": "storage",
       "unit": "MCM",
       "observations": 2604,
+      "latest_observation_age_days": 370,
       "first_date": "2006-01-01",
       "last_date": "2025-12-02",
       "calendar_span_days": 7276,
@@ -3916,6 +5035,9 @@
         "daily": {
           "nonempty_periods": 2604,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 384,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2006-01-01",
           "last_period": "2025-12-02"
@@ -3923,6 +5045,9 @@
         "weekly": {
           "nonempty_periods": 567,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 54,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2006-01-01",
           "last_period": "2025-12-07"
@@ -3930,6 +5055,9 @@
         "monthly": {
           "nonempty_periods": 228,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 12,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2006-01-31",
           "last_period": "2025-12-31"
@@ -3937,6 +5065,9 @@
         "yearly": {
           "nonempty_periods": 19,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 1,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2006-12-31",
           "last_period": "2025-12-31"
@@ -3952,6 +5083,7 @@
       "metric": "storage",
       "unit": "MCM",
       "observations": 2743,
+      "latest_observation_age_days": -1,
       "first_date": "2006-01-01",
       "last_date": "2026-12-08",
       "calendar_span_days": 7647,
@@ -3961,6 +5093,9 @@
         "daily": {
           "nonempty_periods": 2743,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 28,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2006-01-01",
           "last_period": "2026-12-08"
@@ -3968,6 +5103,9 @@
         "weekly": {
           "nonempty_periods": 614,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 4,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2006-01-01",
           "last_period": "2026-12-13"
@@ -3975,6 +5113,9 @@
         "monthly": {
           "nonempty_periods": 252,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2006-01-31",
           "last_period": "2026-12-31"
@@ -3982,6 +5123,9 @@
         "yearly": {
           "nonempty_periods": 21,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2006-12-31",
           "last_period": "2026-12-31"
@@ -3997,6 +5141,7 @@
       "metric": "storage",
       "unit": "MCM",
       "observations": 2665,
+      "latest_observation_age_days": 6,
       "first_date": "2006-01-06",
       "last_date": "2026-12-01",
       "calendar_span_days": 7635,
@@ -4006,6 +5151,9 @@
         "daily": {
           "nonempty_periods": 2665,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 30,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2006-01-06",
           "last_period": "2026-12-01"
@@ -4013,6 +5161,9 @@
         "weekly": {
           "nonempty_periods": 596,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 4,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2006-01-08",
           "last_period": "2026-12-06"
@@ -4020,6 +5171,9 @@
         "monthly": {
           "nonempty_periods": 252,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2006-01-31",
           "last_period": "2026-12-31"
@@ -4027,6 +5181,9 @@
         "yearly": {
           "nonempty_periods": 21,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2006-12-31",
           "last_period": "2026-12-31"
@@ -4042,6 +5199,7 @@
       "metric": "storage",
       "unit": "MCM",
       "observations": 2750,
+      "latest_observation_age_days": -2,
       "first_date": "2006-01-01",
       "last_date": "2026-12-09",
       "calendar_span_days": 7648,
@@ -4051,6 +5209,9 @@
         "daily": {
           "nonempty_periods": 2750,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 28,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2006-01-01",
           "last_period": "2026-12-09"
@@ -4058,6 +5219,9 @@
         "weekly": {
           "nonempty_periods": 615,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 4,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2006-01-01",
           "last_period": "2026-12-13"
@@ -4065,6 +5229,9 @@
         "monthly": {
           "nonempty_periods": 252,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2006-01-31",
           "last_period": "2026-12-31"
@@ -4072,6 +5239,9 @@
         "yearly": {
           "nonempty_periods": 21,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2006-12-31",
           "last_period": "2026-12-31"
@@ -4087,6 +5257,7 @@
       "metric": "storage",
       "unit": "MCM",
       "observations": 2664,
+      "latest_observation_age_days": 370,
       "first_date": "2006-01-01",
       "last_date": "2025-12-02",
       "calendar_span_days": 7276,
@@ -4096,6 +5267,9 @@
         "daily": {
           "nonempty_periods": 2664,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 29,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2006-01-01",
           "last_period": "2025-12-02"
@@ -4103,6 +5277,9 @@
         "weekly": {
           "nonempty_periods": 593,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 4,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2006-01-01",
           "last_period": "2025-12-07"
@@ -4110,6 +5287,9 @@
         "monthly": {
           "nonempty_periods": 240,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2006-01-31",
           "last_period": "2025-12-31"
@@ -4117,6 +5297,9 @@
         "yearly": {
           "nonempty_periods": 20,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2006-12-31",
           "last_period": "2025-12-31"
@@ -4132,6 +5315,7 @@
       "metric": "storage",
       "unit": "MCM",
       "observations": 2699,
+      "latest_observation_age_days": 6,
       "first_date": "2006-01-01",
       "last_date": "2026-12-01",
       "calendar_span_days": 7640,
@@ -4141,6 +5325,9 @@
         "daily": {
           "nonempty_periods": 2699,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 30,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2006-01-01",
           "last_period": "2026-12-01"
@@ -4148,6 +5335,9 @@
         "weekly": {
           "nonempty_periods": 610,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 4,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2006-01-01",
           "last_period": "2026-12-06"
@@ -4155,6 +5345,9 @@
         "monthly": {
           "nonempty_periods": 252,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2006-01-31",
           "last_period": "2026-12-31"
@@ -4162,6 +5355,9 @@
         "yearly": {
           "nonempty_periods": 21,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2006-12-31",
           "last_period": "2026-12-31"
@@ -4177,6 +5373,7 @@
       "metric": "storage",
       "unit": "MCM",
       "observations": 890,
+      "latest_observation_age_days": 2,
       "first_date": "2017-01-12",
       "last_date": "2026-12-05",
       "calendar_span_days": 3615,
@@ -4186,6 +5383,9 @@
         "daily": {
           "nonempty_periods": 890,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 338,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2017-01-12",
           "last_period": "2026-12-05"
@@ -4193,6 +5393,9 @@
         "weekly": {
           "nonempty_periods": 222,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 47,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2017-01-15",
           "last_period": "2026-12-06"
@@ -4200,6 +5403,9 @@
         "monthly": {
           "nonempty_periods": 110,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 10,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2017-01-31",
           "last_period": "2026-12-31"
@@ -4207,6 +5413,9 @@
         "yearly": {
           "nonempty_periods": 10,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2017-12-31",
           "last_period": "2026-12-31"
@@ -4222,6 +5431,7 @@
       "metric": "storage",
       "unit": "MCM",
       "observations": 1044,
+      "latest_observation_age_days": 736,
       "first_date": "2016-01-04",
       "last_date": "2024-12-01",
       "calendar_span_days": 3255,
@@ -4231,6 +5441,9 @@
         "daily": {
           "nonempty_periods": 1044,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 30,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2016-01-04",
           "last_period": "2024-12-01"
@@ -4238,6 +5451,9 @@
         "weekly": {
           "nonempty_periods": 254,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 4,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2016-01-10",
           "last_period": "2024-12-01"
@@ -4245,6 +5461,9 @@
         "monthly": {
           "nonempty_periods": 108,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2016-01-31",
           "last_period": "2024-12-31"
@@ -4252,6 +5471,9 @@
         "yearly": {
           "nonempty_periods": 9,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2016-12-31",
           "last_period": "2024-12-31"
@@ -4267,6 +5489,7 @@
       "metric": "storage",
       "unit": "not specified",
       "observations": 364,
+      "latest_observation_age_days": 5821,
       "first_date": "2010-01-01",
       "last_date": "2010-12-30",
       "calendar_span_days": 364,
@@ -4276,6 +5499,9 @@
         "daily": {
           "nonempty_periods": 364,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 14,
           "minimum_periods_for_baseline": 180,
           "first_period": "2010-01-01",
           "last_period": "2010-12-30"
@@ -4283,6 +5509,9 @@
         "weekly": {
           "nonempty_periods": 53,
           "eligible_for_baseline_models": true,
+          "coverage_quality_pass": true,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 3,
           "minimum_periods_for_baseline": 52,
           "first_period": "2010-01-03",
           "last_period": "2011-01-02"
@@ -4290,6 +5519,9 @@
         "monthly": {
           "nonempty_periods": 12,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 2,
           "minimum_periods_for_baseline": 24,
           "first_period": "2010-01-31",
           "last_period": "2010-12-31"
@@ -4297,6 +5529,9 @@
         "yearly": {
           "nonempty_periods": 1,
           "eligible_for_baseline_models": false,
+          "coverage_quality_pass": false,
+          "max_missing_periods_between_observations": 0,
+          "max_allowed_missing_periods": 1,
           "minimum_periods_for_baseline": 8,
           "first_period": "2010-12-31",
           "last_period": "2010-12-31"
