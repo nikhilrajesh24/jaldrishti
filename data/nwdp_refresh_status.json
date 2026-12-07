@@ -1,18 +1,24 @@
 {
   "status": "success",
-  "retrieved_at_utc": "2026-12-07T12:57:31.419552+00:00",
+  "retrieved_at_utc": "2026-12-07T14:05:01.216061+00:00",
   "catalogue_datasets_discovered": 72,
   "datasets_loaded": 9,
   "records_this_run": 397516,
   "records_retained": 1192548,
-  "reservoir_series": 93,
-  "storage_series_total": 17,
-  "storage_series_eligible_180_days": 4,
+  "reservoir_series": 184,
+  "storage_series_total": 34,
+  "storage_series_eligible_180_days": 8,
   "storage_series_eligible_share_pct": 23.5,
   "storage_series_quality": [
     {
       "reservoir": "ARNIOR",
       "state": "28",
+      "usable_daily_observations": 92,
+      "eligible_180_days": false
+    },
+    {
+      "reservoir": "ARNIOR",
+      "state": "Andhra Pradesh",
       "usable_daily_observations": 92,
       "eligible_180_days": false
     },
@@ -23,8 +29,20 @@
       "eligible_180_days": false
     },
     {
+      "reservoir": "BAHUDA",
+      "state": "Andhra Pradesh",
+      "usable_daily_observations": 146,
+      "eligible_180_days": false
+    },
+    {
       "reservoir": "BHAIRAVANITIPPA PROJECT",
       "state": "28",
+      "usable_daily_observations": 16,
+      "eligible_180_days": false
+    },
+    {
+      "reservoir": "BHAIRAVANITIPPA PROJECT",
+      "state": "Andhra Pradesh",
       "usable_daily_observations": 16,
       "eligible_180_days": false
     },
@@ -35,8 +53,20 @@
       "eligible_180_days": true
     },
     {
+      "reservoir": "CHENNARAJASWAMY GUDI",
+      "state": "Andhra Pradesh",
+      "usable_daily_observations": 4018,
+      "eligible_180_days": true
+    },
+    {
       "reservoir": "KALANGI",
       "state": "28",
+      "usable_daily_observations": 30,
+      "eligible_180_days": false
+    },
+    {
+      "reservoir": "KALANGI",
+      "state": "Andhra Pradesh",
       "usable_daily_observations": 30,
       "eligible_180_days": false
     },
@@ -47,8 +77,20 @@
       "eligible_180_days": false
     },
     {
+      "reservoir": "KALYANI DAM",
+      "state": "Andhra Pradesh",
+      "usable_daily_observations": 44,
+      "eligible_180_days": false
+    },
+    {
       "reservoir": "KRISHNAPURAM.",
       "state": "28",
+      "usable_daily_observations": 14,
+      "eligible_180_days": false
+    },
+    {
+      "reservoir": "KRISHNAPURAM.",
+      "state": "Andhra Pradesh",
       "usable_daily_observations": 14,
       "eligible_180_days": false
     },
@@ -59,8 +101,20 @@
       "eligible_180_days": false
     },
     {
+      "reservoir": "MALLI MADUGU.",
+      "state": "Andhra Pradesh",
+      "usable_daily_observations": 59,
+      "eligible_180_days": false
+    },
+    {
       "reservoir": "MID PENNAR",
       "state": "28",
+      "usable_daily_observations": 59,
+      "eligible_180_days": false
+    },
+    {
+      "reservoir": "MID PENNAR",
+      "state": "Andhra Pradesh",
       "usable_daily_observations": 59,
       "eligible_180_days": false
     },
@@ -71,8 +125,20 @@
       "eligible_180_days": false
     },
     {
+      "reservoir": "PEDDERU",
+      "state": "Andhra Pradesh",
+      "usable_daily_observations": 145,
+      "eligible_180_days": false
+    },
+    {
       "reservoir": "PENNAR KUMUDVATHY",
       "state": "28",
+      "usable_daily_observations": 32,
+      "eligible_180_days": false
+    },
+    {
+      "reservoir": "PENNAR KUMUDVATHY",
+      "state": "Andhra Pradesh",
       "usable_daily_observations": 32,
       "eligible_180_days": false
     },
@@ -83,8 +149,20 @@
       "eligible_180_days": true
     },
     {
+      "reservoir": "RENGALI",
+      "state": "Odisha",
+      "usable_daily_observations": 364,
+      "eligible_180_days": true
+    },
+    {
       "reservoir": "SRI SAILAM PROJECT",
       "state": "28",
+      "usable_daily_observations": 183,
+      "eligible_180_days": true
+    },
+    {
+      "reservoir": "SRI SAILAM PROJECT",
+      "state": "Andhra Pradesh",
       "usable_daily_observations": 183,
       "eligible_180_days": true
     },
@@ -95,8 +173,20 @@
       "eligible_180_days": false
     },
     {
+      "reservoir": "SUNKESULA",
+      "state": "Andhra Pradesh",
+      "usable_daily_observations": 59,
+      "eligible_180_days": false
+    },
+    {
       "reservoir": "UPPER PENNAR PROJECT",
       "state": "28",
+      "usable_daily_observations": 31,
+      "eligible_180_days": false
+    },
+    {
+      "reservoir": "UPPER PENNAR PROJECT",
+      "state": "Andhra Pradesh",
       "usable_daily_observations": 31,
       "eligible_180_days": false
     },
@@ -107,8 +197,20 @@
       "eligible_180_days": false
     },
     {
+      "reservoir": "YOGIVEMANA RESERVOIR PROJECT",
+      "state": "Andhra Pradesh",
+      "usable_daily_observations": 151,
+      "eligible_180_days": false
+    },
+    {
       "reservoir": "Zurreru Reservoir",
       "state": "28",
+      "usable_daily_observations": 641,
+      "eligible_180_days": true
+    },
+    {
+      "reservoir": "Zurreru Reservoir",
+      "state": "Andhra Pradesh",
       "usable_daily_observations": 641,
       "eligible_180_days": true
     }
