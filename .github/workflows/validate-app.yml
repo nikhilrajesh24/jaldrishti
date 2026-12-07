@@ -1,5 +1,14 @@
 name: Validate JalDrishti app
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'app.py'
+      - 'pipeline/**'
+      - 'tests/**'
+      - 'requirements.txt'
+      - 'runtime.txt'
+      - '.github/workflows/validate-app.yml'
   push:
     branches: [main]
     paths:
@@ -20,8 +29,12 @@ jobs:
           python-version: '3.11'
       - name: Check Python syntax
         run: python -m py_compile app.py pipeline/*.py
-      - name: Install app dependencies
-        run: python -m pip install -r requirements.txt
+      - name: Install app and ingestion-test dependencies
+        run: grep -Ev '^(torch|xgboost|statsmodels)' requirements.txt | python -m pip install -r /dev/stdin beautifulsoup4 openpyxl
+      - name: Run ingestion unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Build coverage audit from current snapshot
+        run: python pipeline/audit_reservoir_coverage.py
       - name: Validate national data snapshot
         run: |
           python - <<'PY'
@@ -37,9 +50,15 @@ jobs:
           required = {"date", "reservoir", "state", "value", "metric", "unit"}
           missing = required - set(frame.columns)
           assert not missing, f"Snapshot is missing columns: {sorted(missing)}"
+          assert set(frame["metric"].dropna().astype(str)).issubset({"storage", "level", "discharge"}), "Unexpected metric label"
           report = json.loads(status.read_text(encoding="utf-8"))
           assert report.get("status") == "success", "Latest national refresh is not successful"
-          print(f"Snapshot schema OK; sample rows={len(frame)}")
+          audit = Path("data/reservoir_coverage_audit.csv")
+          assert audit.exists(), "Reservoir coverage audit is missing"
+          coverage = pd.read_csv(audit)
+          audit_required = {"state", "reservoir", "metric", "first_observation", "last_observation", "observation_count", "latest_observation_age_days"}
+          assert audit_required.issubset(coverage.columns), "Coverage audit schema is incomplete"
+          print(f"Snapshot schema OK; sample rows={len(frame)}; audited series={len(coverage)}")
           PY
       - name: Execute Streamlit app script
         env:
