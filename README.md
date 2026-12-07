@@ -1,40 +1,83 @@
-# JalDrishti — Predictive Water Intelligence for India
+# JalDrishti — Reservoir Forecasting and Water Intelligence
 
-JalDrishti is an academic prototype for reservoir observation, forecasting and water-risk exploration. It uses official Central Water Commission (CWC) data distributed through the National Water Data Portal (NWDP), compares statistical, machine-learning and deep-learning models, and displays short-range weather context.
+JalDrishti is an academic forecasting prototype using Central Water Commission (CWC) reservoir observations distributed through the National Water Data Portal (NWDP). It compares statistical, machine-learning and deep-learning methods for two separate targets: reservoir storage and reservoir water level.
+
+## Why the app now uses multiple frequencies
+
+The original app required 180 usable daily storage observations. That excluded most reservoirs because the source data is irregularly reported and because water-level series were not included in the forecasting selector.
+
+The December 7, 2026 data audit found 95 distinct reservoir/metric series across the national NWDP snapshot and two bundled historical CWC files:
+
+| Measurement | Series |
+|---|---:|
+| Storage | 18 |
+| Water level | 77 |
+| Total | 95 |
+
+The audit applies each series' actual observations to daily, weekly, monthly and yearly bins. For storage and water-level stock measurements, a lower-frequency bin uses the last genuine observation in that period. It does not sum values or manufacture new readings.
+
+### Forecast-ready series after short-gap handling
+
+| Frequency | Storage | Water level | Total |
+|---|---:|---:|---:|
+| Daily | 1 | 0 | 1 |
+| Weekly | 1 | 0 | 1 |
+| Monthly | 14 | 63 | 77 |
+| Yearly | 15 | 50 | 65 |
+
+Monthly is the default because it provides the broadest usable coverage. The user can switch to daily, weekly or yearly. The app shows only reservoirs that meet the minimum statistical-history threshold at the selected frequency and exposes a separate list of reservoirs with insufficient history.
+
+These counts are data-readiness results, not a guarantee of model accuracy. A forecast is always dated from the latest actual observation available for the selected reservoir. The app warns when that observation is more than 90 days old.
+
+The detailed audit is stored in `data/frequency_coverage_audit.json` and can be regenerated with:
+
+```bash
+python pipeline/audit_reservoir_frequencies.py
+```
 
 ## Forecasting models
 
-The Forecast Lab contains six models in three families:
+| Family | Models |
+|---|---|
+| Statistical | Holt damped trend, SARIMA |
+| Machine learning | Random Forest, XGBoost |
+| Deep learning | LSTM, GRU |
 
-| Family | Model | Plain-language description |
-|---|---|---|
-| Statistical | Holt damped trend | Estimates the current level and trend, gradually reducing the trend's influence further into the forecast. |
-| Statistical | SARIMA | Models time-series dependence and seasonal behaviour. Annual seasonality is activated only when at least two years of daily observations are available; shorter series use a non-seasonal ARIMA specification. |
-| Machine learning | Random Forest | Combines decision trees trained on lagged values, rolling statistics and calendar features. |
-| Machine learning | XGBoost | Builds decision trees sequentially, with each new tree correcting errors made by earlier trees. |
-| Deep learning | LSTM | A recurrent neural network that learns sequential patterns from the previous 21 daily observations and predicts the next-day change. |
-| Deep learning | GRU | A more compact recurrent neural network, using a gated memory mechanism to learn sequential patterns. |
+Model minimum history varies by frequency:
 
-All models are evaluated using expanding-window rolling-origin backtesting and MAE, RMSE and sMAPE. LSTM and GRU are experimental when only short historical records are available.
+| Frequency | Statistical | Machine learning | Deep learning |
+|---|---:|---:|---:|
+| Daily | 60 | 90 | 180 |
+| Weekly | 26 | 52 | 104 |
+| Monthly | 18 | 36 | 60 |
+| Yearly | 8 | 25 | 40 |
+
+Models that do not meet their minimum are marked not eligible; they are not forced into the comparison. Backtesting uses chronological expanding windows and the same test horizon for models that are eligible.
+
+### Forecast horizons
+
+- Daily: 7, 14 or 30 days
+- Weekly: 4, 8 or 12 weeks
+- Monthly: 3, 6 or 12 months
+- Yearly: 1, 2 or 3 years
+
+Metrics: MAE, RMSE and sMAPE. Lower RMSE is used for the primary ranking, while MAE, sMAPE, test-window completion and data quality remain visible.
 
 ## Data sources and refresh behaviour
 
-- **Reservoir observations:** CWC CSV resources distributed through NWDP. The app attempts to download the published 2026–2030 CWC Odisha storage and Madhya Pradesh water-level resources at runtime. Successful downloads are merged with the bundled historical CSVs. The live download is cached for six hours; the sidebar button forces a refresh.
-- **Fallback:** If an official CSV cannot be reached, the app continues using the bundled historical CSVs and reports the source failure in the refresh-status table.
-- **Weather:** Open-Meteo forecast API, used for contextual weather outlooks. Weather is not yet an input to the reservoir forecasting models because date-aligned historical weather observations have not yet been assembled.
-
-The NWDP page identifies the CWC dataset as CSV/API data and lists the newer resource files. The CWC national Reservoir Storage Monitoring System (RSMS) publishes a weekly bulletin; this app must not be described as minute-by-minute national telemetry. The current NWDP resources used by this prototype are limited to the listed state datasets and do not constitute full national reservoir coverage.
-
-Sources:
-- https://nwdp.nwic.gov.in/en/dataset/reservoir-water-level-manual-daily-centre-water-commission_cwc
-- https://rsms.cwc.gov.in/frameWork/web/public-dashboard
-- https://open-meteo.com/en/docs
+- **National observations:** the repository's refreshed NWDP national snapshot, with source metadata retained.
+- **Historical CWC samples:** the bundled Odisha reservoir-storage and Madhya Pradesh reservoir-water-level files. These are loaded into the same observation panel rather than being ignored.
+- **Newer NWDP data:** ingestion is handled by the repository's scheduled national refresh workflow. Only resources with recognised date, station and measurement fields are loaded.
+- **CWC national RSMS bulletin:** CWC publishes a separate weekly national bulletin. Its public dashboard/index currently returns HTTP 401 to the GitHub Actions runner, so the current release does not claim to have integrated the national PDF history. This remains a data-ingestion improvement to pursue.
 
 ## Important measurement distinction
 
-- Reservoir storage is measured in million cubic metres (MCM).
-- Reservoir water level is measured in metres.
-- The app does not convert water level into storage. Such conversion requires the reservoir-specific elevation–storage curve.
+- Storage is measured in MCM (million cubic metres); BCM is converted to MCM.
+- Water level is measured in metres.
+- Storage and water level are modelled separately. Water level is never converted to storage without a reservoir-specific elevation-storage curve.
+- Weekly/monthly/yearly forecasts are forecasts at those frequencies; aggregation does not create daily observations.
+- Missing periods are not forward-filled. Only short internal gaps are interpolated, and the app displays the number interpolated.
+- A stale last observation is labelled as stale. A forecast from a 2023 observation is not presented as a current 2026 estimate.
 
 ## Run locally
 
@@ -43,18 +86,17 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-## Deploy free on Streamlit Community Cloud
+## Deploy on Streamlit Community Cloud
 
-1. Push the contents of this folder to the root of a public GitHub repository.
+1. Push the repository to GitHub.
 2. Open https://share.streamlit.io/ and sign in with GitHub.
 3. Select the repository, branch `main`, and main file `app.py`.
-4. Deploy. Streamlit Community Cloud will provide a public `*.streamlit.app` URL.
+4. Deploy.
 
-## Limitations to disclose
+## Limitations
 
-- The current source coverage is limited to the CWC resources listed above and the bundled historical samples; it is not yet an India-wide reservoir panel.
-- CWC's national RSMS bulletin is weekly. NWDP resource refresh timing and the date of the latest actual observation are not necessarily the same.
-- A short daily series cannot reliably learn multi-year monsoon seasonality. Annual SARIMA seasonality is therefore enabled only when enough history exists.
-- Deep-learning forecasts are exploratory until several years of quality-controlled daily observations are available.
-- Weather is contextual only; it is not yet a predictor in the models.
-- The app is an academic prototype, not an official CWC product or operational water-release advisory system.
+- Reservoir coverage depends on which CWC/NWDP resources can be discovered, downloaded and parsed; this is not a census of every Indian reservoir.
+- Some series are old or irregularly reported. The latest observation date must be checked before interpreting a forecast.
+- Deep-learning models are available only when the selected series has sufficient observations; their results remain experimental on short series.
+- Weather is not currently a model input because historical rainfall has not yet been aligned to reservoir observation dates.
+- JalDrishti is an academic prototype, not an official CWC product or an operational dam-release advisory system.
