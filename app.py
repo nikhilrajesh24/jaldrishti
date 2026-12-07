@@ -308,7 +308,7 @@ def prepare_frequency_series(group, frequency):
     observed = group.groupby("date")["value"].last().sort_index()
     observed.index = pd.DatetimeIndex(observed.index)
     periods = observed.resample(config["freq"]).last()
-    filled = periods.interpolate(limit=config["interpolate"], limit_area="inside")
+    filled = periods.interpolate(limit=config["interpolate"], limit_area="inside") if config["interpolate"] > 0 else periods.copy()
     remaining = np.flatnonzero(filled.isna().to_numpy())
     start = int(remaining[-1] + 1) if len(remaining) else 0
     usable = filled.iloc[start:].dropna()
