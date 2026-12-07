@@ -49,13 +49,12 @@ def load_national_snapshot():
         date_col = next((x for x in legacy.columns if "data acquisition time" in x.lower()), None)
         station_col = next((x for x in legacy.columns if x.lower() in {"station","reservoir","reservoir name"}), None)
         value_col = next((x for x in legacy.columns if "storage" in x.lower() or "water level" in x.lower()), None)
-        state_col = next((x for x in legacy.columns if x.lower() == "state"), None)
         if not date_col or not station_col or not value_col: continue
         parts.append(pd.DataFrame({
             "date":pd.to_datetime(legacy[date_col],errors="coerce",dayfirst=True),
             "value":pd.to_numeric(legacy[value_col].astype(str).str.replace(",","",regex=False),errors="coerce"),
             "reservoir":legacy[station_col].astype(str).str.strip(),
-            "state":legacy[state_col].astype(str).str.strip() if state_col else state_name,
+            "state":state_name,
             "metric":metric,"unit":unit,"source_dataset":"Bundled CWC historical observations"
         }))
     weekly_path = "data/national_reservoir_weekly.csv"
