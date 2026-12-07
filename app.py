@@ -251,7 +251,7 @@ def model_minimums(frequency):
 def run_backtest(y,horizon,n_splits=3,frequency="daily"):
     rows=[]
     minimums=model_minimums(frequency)
-    min_train=max(8,int(len(y)*0.55),horizon+8)
+    min_train=max(8,max(ACTIVE_LAGS)+20,int(len(y)*0.55),horizon+8)
     last_origin=len(y)-horizon
     category_for={name:group for group,names in MODEL_GROUPS.items() for name in names}
     for model_name,fn in MODEL_FUNCTIONS.items():
@@ -296,6 +296,18 @@ def run_forecast(y, horizon, model_name):
 
 
 
+def prepare_frequency_series(group, frequency):
+    config = frequency_config[frequency]
+    observed = group.groupby("date")["value"].last().sort_index()
+    observed.index = pd.DatetimeIndex(observed.index)
+    periods = observed.resample(config["freq"]).last()
+    filled = periods.interpolate(limit=config["interpolate"], limit_area="inside")
+    remaining = np.flatnonzero(filled.isna().to_numpy())
+    start = int(remaining[-1] + 1) if len(remaining) else 0
+    usable = filled.iloc[start:].dropna()
+    return usable, observed, int(periods.isna().sum()), int(filled.notna().sum() - periods.notna().sum())
+
+
 data=load_national_snapshot()
 if data.empty:
     st.error("No supported reservoir observations were found in the repository data files.")
@@ -309,31 +321,37 @@ frequency_labels={"daily":"Daily","weekly":"Weekly","monthly":"Monthly","yearly"
 frequency_config={
  "daily":{"freq":"D","seasonal":365,"lags":[1,2,3,7,14,21,30],"windows":[7,14,30],"horizons":[7,14,30],"interpolate":3,"unit":"days"},
  "weekly":{"freq":"W-SUN","seasonal":52,"lags":[1,2,3,4,8,13],"windows":[4,8,13],"horizons":[4,8,12],"interpolate":1,"unit":"weeks"},
- "monthly":{"freq":"ME","seasonal":12,"lags":[1,2,3,6,12],"windows":[3,6,12],"horizons":[3,6,12],"interpolate":1,"unit":"months"},
- "yearly":{"freq":"YE","seasonal":None,"lags":[1,2,3],"windows":[2,3],"horizons":[1,2,3],"interpolate":0,"unit":"years"},
+ "monthly":{"freq":pd.offsets.MonthEnd(),"seasonal":12,"lags":[1,2,3,6,12],"windows":[3,6,12],"horizons":[3,6,12],"interpolate":1,"unit":"months"},
+ "yearly":{"freq":pd.offsets.YearEnd(),"seasonal":None,"lags":[1,2,3],"windows":[2,3],"horizons":[1,2,3],"interpolate":0,"unit":"years"},
 }
 st.subheader("1. Select reservoir and observation frequency")
-left,right=st.columns([2,1])
-with left:
-    choices=sorted((series_data["state"]+" · "+series_data["reservoir"]).drop_duplicates().tolist())
-    selected=st.selectbox("Reservoir",choices)
-with right:
-    frequency=st.selectbox("Observation frequency",list(frequency_labels),index=1,format_func=lambda v:frequency_labels[v])
+frequency=st.selectbox("Observation frequency",list(frequency_labels),index=1,format_func=lambda v:frequency_labels[v])
 ACTIVE_FREQ=frequency_config[frequency]["freq"]
 ACTIVE_SEASONAL_PERIOD=frequency_config[frequency]["seasonal"]
 ACTIVE_LAGS=frequency_config[frequency]["lags"]
 ACTIVE_WINDOWS=frequency_config[frequency]["windows"]
+minimum=model_minimums(frequency)["Statistical"]
+
+eligible_choices=[]
+unavailable=[]
+for (state,reservoir),group in series_data.groupby(["state","reservoir"]):
+    usable,_,_,_=prepare_frequency_series(group,frequency)
+    label=f"{state} · {reservoir}"
+    if len(usable)>=minimum:
+        eligible_choices.append(label)
+    else:
+        unavailable.append({"Reservoir":label,"Usable periods":len(usable),"Required":minimum})
+st.metric("Reservoirs eligible for statistical forecasting",f"{len(eligible_choices)} / {series_data[['state','reservoir']].drop_duplicates().shape[0]}")
+if unavailable:
+    with st.expander(f"View {len(unavailable)} reservoirs with insufficient history"):
+        st.dataframe(pd.DataFrame(unavailable).sort_values("Usable periods",ascending=False),hide_index=True,use_container_width=True)
+if not eligible_choices:
+    st.warning("No reservoirs meet the minimum statistical-history requirement at this frequency. Try a lower frequency or inspect the source data.")
+    st.stop()
+selected=st.selectbox("Reservoir",sorted(eligible_choices))
 state_name,reservoir_name=selected.split(" · ",1)
 raw=series_data[(series_data["state"]==state_name)&(series_data["reservoir"]==reservoir_name)].copy().sort_values("date")
-observed=raw.groupby("date")["value"].last().sort_index()
-observed.index=pd.DatetimeIndex(observed.index)
-period_series=observed.resample(ACTIVE_FREQ).last()
-missing_periods=int(period_series.isna().sum())
-filled=period_series.interpolate(limit=frequency_config[frequency]["interpolate"],limit_area="inside")
-remaining=np.flatnonzero(filled.isna().to_numpy())
-start=int(remaining[-1]+1) if len(remaining) else 0
-y=filled.iloc[start:].dropna()
-interpolated=int(filled.notna().sum()-period_series.notna().sum())
+y,observed,missing_periods,interpolated=prepare_frequency_series(raw,frequency)
 unit="MCM" if metric_choice=="storage" else "metres"
 minimum=model_minimums(frequency)["Statistical"]
 c1,c2,c3,c4=st.columns(4)
