@@ -18,10 +18,10 @@ st.markdown("""
 .hero h1{color:white;margin:0;font-size:2rem}
 .hero p{color:#dce9ec;margin:6px 0 0}
 </style>
-<div class="hero"><h1>JalDrishti</h1><p>Reservoir storage and water-level forecasting across daily, weekly, monthly and annual frequencies</p></div>
+<div class="hero"><h1>JalDrishti</h1><p>Monthly and weekly reservoir storage and water-level forecasting</p></div>
 """,unsafe_allow_html=True)
 
-STATE_CODE_MAP = {"2":"Himachal Pradesh","3":"Punjab","5":"Uttarakhand","6":"Haryana","11":"Sikkim","19":"West Bengal","20":"Jharkhand","21":"Odisha","23":"Madhya Pradesh","24":"Gujarat","27":"Maharashtra","28":"Andhra Pradesh","29":"Karnataka","30":"Goa","32":"Kerala","33":"Tamil Nadu"}
+STATE_CODE_MAP = {"2":"Himachal Pradesh","3":"Punjab","5":"Uttarakhand","6":"Haryana","11":"Sikkim","19":"West Bengal","20":"Jharkhand","21":"Odisha","23":"Madhya Pradesh","24":"Gujarat","27":"Maharashtra","28":"Andhra Pradesh","29":"Karnataka","30":"Goa","32":"Kerala","33":"Tamil Nadu","36":"Telangana"}
 STATE_NAMES = ["Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisgarh","Goa","Gujarat","Haryana","Himachal Pradesh","Jharkhand","Karnataka","Kerala","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal"]
 ACTIVE_FREQ = "D"
 ACTIVE_SEASONAL_PERIOD = 365
@@ -326,25 +326,27 @@ metric_labels={"storage":"Storage (MCM)","level":"Water level (metres)"}
 available_metrics=[m for m in ["storage","level"] if m in data["metric"].unique()]
 metric_choice=st.radio("Forecast variable",available_metrics,horizontal=True,format_func=lambda v:metric_labels[v])
 series_data=data[data["metric"].eq(metric_choice)].copy()
-frequency_labels={"daily":"Daily","weekly":"Weekly","monthly":"Monthly","yearly":"Yearly"}
+frequency_labels={"weekly":"Weekly","monthly":"Monthly"}
 frequency_config={
- "daily":{"freq":"D","seasonal":365,"lags":[1,2,3,7,14,21,30],"windows":[7,14,30],"horizons":[7,14,30],"interpolate":3,"unit":"days"},
  "weekly":{"freq":"W-SUN","seasonal":52,"lags":[1,2,3,4,8,13],"windows":[4,8,13],"horizons":[4,8,12],"interpolate":1,"unit":"weeks"},
  "monthly":{"freq":pd.offsets.MonthEnd(),"seasonal":12,"lags":[1,2,3,6,12],"windows":[3,6,12],"horizons":[3,6,12],"interpolate":1,"unit":"months"},
- "yearly":{"freq":pd.offsets.YearEnd(),"seasonal":None,"lags":[1,2,3],"windows":[2,3],"horizons":[1,2,3],"interpolate":0,"unit":"years"},
 }
+frequency=st.selectbox("Forecast frequency",list(frequency_labels),index=1,format_func=lambda v:frequency_labels[v],key="shared_forecast_frequency")
+ACTIVE_FREQ=frequency_config[frequency]["freq"]
+ACTIVE_SEASONAL_PERIOD=frequency_config[frequency]["seasonal"]
+ACTIVE_LAGS=frequency_config[frequency]["lags"]
+ACTIVE_WINDOWS=frequency_config[frequency]["windows"]
 
 # NATIONAL / STATE STORAGE FORECAST
 st.subheader("India-wide and state-wise storage forecasting")
-st.caption("This panel forecasts the sum of a fixed group of reservoirs with overlapping observations. It is a common-panel estimate, not a claim that every Indian reservoir is covered. Storage is additive; water levels are not.")
+st.caption("This panel forecasts the sum of a fixed group of reservoirs with overlapping observations. It is a common-panel estimate, not an official national/state total. Storage is additive; water levels are not. The same weekly/monthly frequency is used in both panels.")
 agg_data = data[data["metric"].eq("storage")].copy()
 known_states = sorted(s for s in agg_data["state"].dropna().astype(str).unique()
                       if s not in {"Reservoir", "Not specified", "", "nan", "Unknown"})
-geo_options = ["India"] + sorted(set(STATE_NAMES).union(known_states))
+# Include only states with actual storage observations in the loaded dataset.
+geo_options = ["India"] + known_states
 geo = st.selectbox("Forecast geography", geo_options, key="aggregate_geography")
-agg_freq = st.selectbox("Aggregate forecast frequency", list(frequency_labels),
-                        index=2, format_func=lambda v: frequency_labels[v],
-                        key="aggregate_frequency")
+agg_freq = frequency
 agg_cfg = frequency_config[agg_freq]
 agg_minimum = model_minimums(agg_freq)["Statistical"]
 ACTIVE_FREQ = agg_cfg["freq"]
@@ -444,12 +446,7 @@ else:
     )
 st.divider()
 
-st.subheader("1. Select reservoir and observation frequency")
-frequency=st.selectbox("Observation frequency",list(frequency_labels),index=2,format_func=lambda v:frequency_labels[v])
-ACTIVE_FREQ=frequency_config[frequency]["freq"]
-ACTIVE_SEASONAL_PERIOD=frequency_config[frequency]["seasonal"]
-ACTIVE_LAGS=frequency_config[frequency]["lags"]
-ACTIVE_WINDOWS=frequency_config[frequency]["windows"]
+st.subheader("1. Select reservoir")
 minimum=model_minimums(frequency)["Statistical"]
 
 eligible_choices=[]
@@ -557,4 +554,4 @@ else:
             st.error(f"Forecast failed: {exc}")
 
 st.divider()
-st.caption("Sources: CWC reservoir observations distributed through NWDP, including its national snapshot and bundled historical resources. Storage (MCM) and water level (metres) are forecast separately. Lower-frequency values are genuine period-end observations, not synthetic daily data. Forecasts are academic estimates, not operational dam-release advice.")
+st.caption("Sources: CWC and state-agency reservoir observations distributed through NWDP. Storage (MCM) and water level (metres) are forecast separately; discharge records are retained for future analysis but are not treated as storage or forecast targets. Weekly/monthly values are genuine period-end observations, not synthetic daily data. Forecasts are academic estimates, not operational dam-release advice.")
