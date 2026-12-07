@@ -99,9 +99,17 @@ Metrics:
 
 A model is scored only if it completes all assigned test windows. Models with insufficient observations are marked not eligible rather than being forced into the comparison.
 
-## 7. Weather information
+## 7. Experimental rainfall predictor
 
-Weather remains contextual only. Historical rainfall has not yet been aligned consistently to each reservoir's observation dates, so it is not included as a predictor. A future extension could test lagged rainfall totals over the preceding 7, 14 and 30 days.
+A separate validation pipeline tests whether rainfall improves monthly reservoir forecasting over the period where both variables are observed. It uses CWC rainfall resources distributed through NWDP for Madhya Pradesh and Odisha and pairs them with the corresponding bundled CWC reservoir series.
+
+Rainfall is aggregated to daily station totals and then to a state-level mean of station monthly totals. This is an area-level proxy, not catchment rainfall; it must not be described as a physically measured reservoir catchment input. The model uses lagged rainfall only: previous-month rainfall and the previous three months' cumulative rainfall. This avoids using contemporaneous or future rainfall that would not be known at a one-month-ahead forecast origin.
+
+The validation compares two Random Forest specifications on the exact same paired monthly observations:
+1. Baseline: lagged reservoir target, rolling target average and calendar seasonality.
+2. Augmented: the same inputs plus lagged rainfall features.
+
+Evaluation uses expanding-window, one-month-ahead predictions. The smaller overlapping period is intentional: the multivariate comparison is performed only where both target and rainfall observations exist. The rainfall model should be added to the main application only if it improves out-of-sample metrics consistently and the rainfall proxy is considered sufficiently defensible. Until then, the primary application remains a univariate comparison.
 
 ## 8. Data limitations and interpretation
 
