@@ -332,7 +332,7 @@ frequency_config={
  "yearly":{"freq":pd.offsets.YearEnd(),"seasonal":None,"lags":[1,2,3],"windows":[2,3],"horizons":[1,2,3],"interpolate":0,"unit":"years"},
 }
 st.subheader("1. Select reservoir and observation frequency")
-frequency=st.selectbox("Observation frequency",list(frequency_labels),index=1,format_func=lambda v:frequency_labels[v])
+frequency=st.selectbox("Observation frequency",list(frequency_labels),index=2,format_func=lambda v:frequency_labels[v])
 ACTIVE_FREQ=frequency_config[frequency]["freq"]
 ACTIVE_SEASONAL_PERIOD=frequency_config[frequency]["seasonal"]
 ACTIVE_LAGS=frequency_config[frequency]["lags"]
@@ -365,8 +365,11 @@ c1,c2,c3,c4=st.columns(4)
 c1.metric(f"{frequency_labels[frequency]} observations",f"{len(y):,}")
 c2.metric("First usable period",y.index.min().strftime("%d %b %Y") if len(y) else "—")
 c3.metric("Latest actual observation",observed.index.max().strftime("%d %b %Y") if len(observed) else "—")
+age_days = int((pd.Timestamp.now().normalize() - observed.index.max().normalize()).days) if len(observed) else None
 c4.metric("Short gaps interpolated",f"{interpolated:,}")
 st.caption(f"Target: {metric_labels[metric_choice]}. Weekly/monthly/yearly values are the last genuine observation in each period. Empty periods are not forward-filled; only short internal gaps are interpolated.")
+if age_days is not None and age_days > 90:
+    st.warning(f"The latest source observation is {age_days} days old. This is a historical forecast from the last reported date, not a live estimate of current reservoir conditions.")
 if missing_periods/max(len(observed.resample(ACTIVE_FREQ)),1)>0.25:
     st.warning("More than 25% of periods are missing. Interpret forecasts cautiously and inspect the coverage.")
 if len(y)<minimum:
