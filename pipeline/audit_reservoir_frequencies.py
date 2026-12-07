@@ -18,6 +18,7 @@ OUT = DATA / "frequency_coverage_audit.json"
 
 SOURCES = [
     DATA / "india_reservoir_observations.csv.gz",
+    DATA / "national_reservoir_weekly.csv",
     DATA / "reservior_storage_manual_daily_cwc_od_1970_2025.csv",
     DATA / "reservior_water_level_manual_daily_cwc_mp_1970_2025.csv",
 ]
@@ -34,6 +35,29 @@ def load_source(path: Path) -> pd.DataFrame:
         return pd.DataFrame()
     frame = pd.read_csv(path, low_memory=False, compression="gzip" if path.suffix == ".gz" else None)
     lower = {str(c).strip().lower(): c for c in frame.columns}
+
+    # CWC RSMS weekly bulletin provides storage (MCM) and level (metres)
+    # as separate measures in the same reservoir/date row.
+    if {"report_date", "reservoir", "storage_mcm"}.issubset(lower):
+        date_col = lower["report_date"]
+        name_col = lower["reservoir"]
+        state_col = lower.get("state")
+        pieces = []
+        for value_name, metric, unit in [("storage_mcm", "storage", "MCM"), ("water_level_m", "level", "metres")]:
+            if value_name not in lower:
+                continue
+            pieces.append(pd.DataFrame({
+                "date": pd.to_datetime(frame[date_col], errors="coerce", dayfirst=True),
+                "reservoir": frame[name_col].astype(str).str.strip(),
+                "state": frame[state_col].astype(str).str.strip() if state_col else "Not specified",
+                "metric": metric,
+                "unit": unit,
+                "value": pd.to_numeric(frame[lower[value_name]], errors="coerce"),
+                "source_file": path.name,
+            }))
+        if pieces:
+            out = pd.concat(pieces, ignore_index=True).dropna(subset=["date", "value"])
+            return out[out["reservoir"].ne("") & out["reservoir"].ne("nan")]
 
     def pick(*names):
         for name in names:
