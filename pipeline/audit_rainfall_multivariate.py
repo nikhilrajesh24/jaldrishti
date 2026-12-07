@@ -99,12 +99,15 @@ def read_rainfall():
 
 def load_reservoir_targets():
     parts = []
+    snapshot_diagnostics = {"snapshot_present": False, "snapshot_rows": 0, "snapshot_matching_rows": 0, "snapshot_states": [], "snapshot_metrics": []}
     # Include the national NWDP snapshot as well as the bundled long-history
     # files. The earlier experiment only loaded the two bundled files, which
     # reduced the target sample to two reservoir series.
     snapshot = DATA / "india_reservoir_observations.csv.gz"
     if snapshot.exists():
+        snapshot_diagnostics["snapshot_present"] = True
         national = pd.read_csv(snapshot, low_memory=False, compression="gzip")
+        snapshot_diagnostics["snapshot_rows"] = int(len(national))
         required = {"date", "value", "reservoir"}
         if required.issubset(national.columns):
             for col, default in [("metric", "unknown"), ("state", "Not specified")]:
@@ -112,14 +115,17 @@ def load_reservoir_targets():
                     national[col] = default
             national["date"] = pd.to_datetime(national["date"], errors="coerce", dayfirst=True)
             national["value"] = pd.to_numeric(national["value"], errors="coerce")
-            national["state"] = national["state"].astype(str).str.strip()
+            national["state"] = national["state"].astype(str).str.strip().replace({"23": "Madhya Pradesh", "21": "Odisha"})
             national["metric"] = national["metric"].astype(str).str.lower().str.strip()
+            snapshot_diagnostics["snapshot_states"] = sorted(national["state"].dropna().unique().tolist())[:40]
+            snapshot_diagnostics["snapshot_metrics"] = sorted(national["metric"].dropna().unique().tolist())[:40]
             national = national[
                 national["state"].isin(["Madhya Pradesh", "Odisha"])
-                & national["metric"].isin(["storage", "level", "water level"])
+                & national["metric"].str.contains("storage|level", regex=True, na=False)
             ].dropna(subset=["date", "value"])
+            snapshot_diagnostics["snapshot_matching_rows"] = int(len(national))
             if not national.empty:
-                national["metric"] = national["metric"].replace({"water level": "level"})
+                national["metric"] = np.where(national["metric"].str.contains("level"), "level", "storage")
                 parts.append(national[["date", "reservoir", "value", "metric", "state"]])
 
     files = [
@@ -146,7 +152,9 @@ def load_reservoir_targets():
         raise RuntimeError("No national or bundled CWC reservoir observations could be parsed.")
     targets = pd.concat(parts, ignore_index=True)
     # Prefer bundled historical rows where the national snapshot repeats them.
-    return targets.drop_duplicates(["date", "reservoir", "metric", "state"], keep="last")
+    targets = targets.drop_duplicates(["date", "reservoir", "metric", "state"], keep="last")
+    targets.attrs["snapshot_diagnostics"] = snapshot_diagnostics
+    return targets
 
 
 def feature_frame(target, monthly_rain):
@@ -247,6 +255,7 @@ def main():
         "rainfall_rows": int(len(rainfall)),
         "rainfall_states": sorted(rainfall["state"].unique().tolist()),
         "reservoir_series_tested": len(results),
+        "target_snapshot_diagnostics": targets.attrs.get("snapshot_diagnostics", {}),
         "series_with_at_least_36_paired_months": len(evaluated),
         "method": "Monthly one-step-ahead expanding-window comparison; Random Forest baseline versus same model with lagged rainfall features; no contemporaneous/future rainfall leakage.",
         "series_results": results,
