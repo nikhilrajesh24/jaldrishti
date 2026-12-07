@@ -177,8 +177,9 @@ def forecast_recurrent_nn(y, horizon, architecture="LSTM"):
     except ImportError as exc:
         raise RuntimeError("The deep-learning runtime (PyTorch) is not installed. Install requirements.txt and restart the app.") from exc
 
-    if len(y) < 40:
-        raise ValueError("Deep-learning forecasts require at least 40 observations at the selected frequency.")
+    lookback = min(21,max(4,len(y)//5))
+    if len(y) < lookback + 12:
+        raise ValueError("Not enough sequential training windows remain for this deep-learning model.")
 
     torch.manual_seed(42)
     torch.set_num_threads(1)
@@ -186,7 +187,6 @@ def forecast_recurrent_nn(y, horizon, architecture="LSTM"):
     mean = float(np.mean(values))
     scale = float(np.std(values)) or 1.0
     z = (values - mean) / scale
-    lookback = min(21,max(4,len(y)//5))
     X, target = [], []
     for i in range(lookback, len(z)):
         X.append(z[i-lookback:i])
