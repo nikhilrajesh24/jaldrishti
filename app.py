@@ -190,7 +190,7 @@ def forecast_recurrent_nn(y, horizon, architecture="LSTM"):
     X, target = [], []
     for i in range(lookback, len(z)):
         X.append(z[i-lookback:i])
-        # Predict the next-day change; adding it to the latest level makes recursive forecasts more stable.
+        # Predict the next-period change; adding it to the latest level makes recursive forecasts more stable.
         target.append(z[i] - z[i-1])
     X_t = torch.tensor(np.asarray(X), dtype=torch.float32).unsqueeze(-1)
     y_t = torch.tensor(np.asarray(target), dtype=torch.float32).unsqueeze(-1)
