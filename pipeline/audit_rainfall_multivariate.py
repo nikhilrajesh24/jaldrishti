@@ -148,7 +148,7 @@ def score(actual, predicted):
 
 def evaluate_series(group, rainfall_monthly):
     # Last genuine reservoir observation in each month (a stock measure).
-    target = group.set_index("date")["value"].sort_index().resample("ME").last()
+    target = group.set_index("date")["value"].sort_index().resample("M").last()
     target = target.dropna()
     if target.empty:
         return None
