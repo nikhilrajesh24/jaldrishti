@@ -1,0 +1,36 @@
+name: Audit reservoir coverage by observation frequency
+
+on:
+  push:
+    branches:
+      - "audit/**"
+    paths:
+      - "pipeline/audit_reservoir_frequencies.py"
+      - "data/india_reservoir_observations.csv.gz"
+      - "data/reservior_storage_manual_daily_cwc_od_1970_2025.csv"
+      - "data/reservior_water_level_manual_daily_cwc_mp_1970_2025.csv"
+      - ".github/workflows/audit-reservoir-frequencies.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install audit dependencies
+        run: python -m pip install --upgrade pip pandas
+      - name: Run frequency and coverage audit
+        run: python pipeline/audit_reservoir_frequencies.py
+      - name: Upload audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: reservoir-frequency-coverage-audit
+          path: data/frequency_coverage_audit.json
+          if-no-files-found: error

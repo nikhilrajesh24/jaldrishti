@@ -82,6 +82,10 @@ def read_resource(url):
 def standardise(df,dataset,resource,state_hint=""):
     cols={re.sub(r"[^a-z0-9]+"," ",str(c).lower()).strip():c for c in df.columns}
     def col(patterns):
+        # Prefer exact header matches before substring matches. In particular,
+        # "State" must win over "State LGD Code".
+        for p in patterns:
+            if p in cols: return cols[p]
         for p in patterns:
             for k,v in cols.items():
                 if p in k: return v
@@ -93,7 +97,7 @@ def standardise(df,dataset,resource,state_hint=""):
     name=str(val).lower()
     metric="level" if "level" in name else "storage"
     unit="metres" if metric=="level" else "MCM"
-    statecol=col(["state","state name"])
+    statecol=col(["state name","state"])
     timestamp=pd.to_datetime(df[d],errors="coerce",dayfirst=True)
     valnum=pd.to_numeric(df[val].astype(str).str.replace(",","",regex=False),errors="coerce")
     if metric=="storage" and "bcm" in name:
@@ -124,8 +128,8 @@ def main():
             for resource,rlabel in csvs[:8]:
                 try:
                     frame=read_resource(resource)
-                    state_match=re.search(r"\b(Andhra Pradesh|Arunachal Pradesh|Madhya Pradesh|Uttar Pradesh|West Bengal|Tamil Nadu|Himachal Pradesh|Jammu and Kashmir|Jammu & Kashmir|[A-Z][a-z]+)\b",title)
-                    clean=standardise(frame,title,resource,state_match.group(1) if state_match else "")
+                    state_match=re.search(r"\b(Arunachal Pradesh|Himachal Pradesh|Andhra Pradesh|Madhya Pradesh|Uttar Pradesh|Chhattisgarh|Maharashtra|Uttarakhand|West Bengal|Tamil Nadu|Jharkhand|Karnataka|Meghalaya|Rajasthan|Telangana|Nagaland|Gujarat|Haryana|Manipur|Mizoram|Tripura|Kerala|Odisha|Punjab|Sikkim|Assam|Bihar|Goa)\b",title,re.I)
+                    clean=standardise(frame,title,resource,state_match.group(1).title() if state_match else "")
                     if not clean.empty:
                         records.append(clean); ds_count+=len(clean)
                 except Exception as e: errors.append(str(e)[:180])

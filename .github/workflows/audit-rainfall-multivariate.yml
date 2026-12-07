@@ -1,0 +1,37 @@
+name: Audit multivariate reservoir forecasting with CWC rainfall
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "audit/**"
+    paths:
+      - "pipeline/audit_rainfall_multivariate.py"
+      - "data/reservior_storage_manual_daily_cwc_od_1970_2025.csv"
+      - "data/reservior_water_level_manual_daily_cwc_mp_1970_2025.csv"
+      - ".github/workflows/audit-rainfall-multivariate.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  rainfall-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install model dependencies
+        run: python -m pip install --upgrade pip 'pandas>=2.1,<3' numpy requests scikit-learn
+      - name: Download NWDP CWC rainfall and compare models
+        run: python pipeline/audit_rainfall_multivariate.py
+      - name: Upload paired-data audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: cwc-rainfall-multivariate-audit
+          path: |
+            data/rainfall_multivariate_audit.json
+            data/cwc_rainfall_daily.csv.gz
+          if-no-files-found: error

@@ -1,0 +1,39 @@
+name: Validate JalDrishti frequency redesign
+
+on:
+  push:
+    branches:
+      - "audit/**"
+    paths:
+      - "app.py"
+      - "pipeline/**"
+      - ".github/workflows/validate-frequency-redesign.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile application and pipeline
+        run: python -m py_compile app.py pipeline/*.py
+      - name: Install app test dependencies
+        run: python -m pip install streamlit pandas numpy plotly scikit-learn statsmodels xgboost
+      - name: Execute Streamlit app
+        env:
+          STREAMLIT_SERVER_HEADLESS: "true"
+        run: |
+          python - <<'PY'
+          from streamlit.testing.v1 import AppTest
+          app = AppTest.from_file("app.py", default_timeout=180).run()
+          if app.exception:
+              raise AssertionError("\n".join(str(item.message) for item in app.exception))
+          print("App rendered without uncaught exceptions.")
+          PY
