@@ -363,10 +363,10 @@ if st.sidebar.button("Refresh official CWC / NWDP data"):
 # Legacy bundled samples are deliberately not loaded as current observations.
 @st.cache_data(ttl=900, show_spinner=False)
 def load_national_snapshot():
-    path = 'data/india_reservoir_observations.csv'
+    path = 'data/india_reservoir_observations.csv.gz'
     if not os.path.exists(path): return pd.DataFrame()
     try:
-        frame = pd.read_csv(path, low_memory=False)
+        frame = pd.read_csv(path, low_memory=False, compression='gzip')
         frame['date'] = pd.to_datetime(frame['date'], errors='coerce')
         frame['value'] = pd.to_numeric(frame['value'], errors='coerce')
         frame['source'] = frame.get('source_dataset', 'NWDP national catalogue')
