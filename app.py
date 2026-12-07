@@ -21,7 +21,7 @@ st.markdown("""
 <div class="hero"><h1>JalDrishti</h1><p>Reservoir storage and water-level forecasting across daily, weekly, monthly and annual frequencies</p></div>
 """,unsafe_allow_html=True)
 
-STATE_CODE_MAP = {"2":"Himachal Pradesh","19":"West Bengal","20":"Jharkhand","21":"Odisha","23":"Madhya Pradesh","28":"Andhra Pradesh","29":"Karnataka","30":"Goa","32":"Kerala","33":"Tamil Nadu","24":"Gujarat","27":"Maharashtra","3":"Punjab","6":"Haryana"}
+STATE_CODE_MAP = {"2":"Himachal Pradesh","3":"Punjab","5":"Uttarakhand","6":"Haryana","11":"Sikkim","19":"West Bengal","20":"Jharkhand","21":"Odisha","23":"Madhya Pradesh","24":"Gujarat","27":"Maharashtra","28":"Andhra Pradesh","29":"Karnataka","30":"Goa","32":"Kerala","33":"Tamil Nadu"}
 STATE_NAMES = ["Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisgarh","Goa","Gujarat","Haryana","Himachal Pradesh","Jharkhand","Karnataka","Kerala","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal"]
 ACTIVE_FREQ = "D"
 ACTIVE_SEASONAL_PERIOD = 365
