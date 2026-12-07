@@ -1,11 +1,118 @@
 {
   "status": "success",
-  "retrieved_at_utc": "2026-12-07T12:13:45.231963+00:00",
+  "retrieved_at_utc": "2026-12-07T12:57:31.419552+00:00",
   "catalogue_datasets_discovered": 72,
   "datasets_loaded": 9,
-  "records_this_run": 471381,
-  "records_retained": 795032,
+  "records_this_run": 397516,
+  "records_retained": 1192548,
   "reservoir_series": 93,
+  "storage_series_total": 17,
+  "storage_series_eligible_180_days": 4,
+  "storage_series_eligible_share_pct": 23.5,
+  "storage_series_quality": [
+    {
+      "reservoir": "ARNIOR",
+      "state": "28",
+      "usable_daily_observations": 92,
+      "eligible_180_days": false
+    },
+    {
+      "reservoir": "BAHUDA",
+      "state": "28",
+      "usable_daily_observations": 146,
+      "eligible_180_days": false
+    },
+    {
+      "reservoir": "BHAIRAVANITIPPA PROJECT",
+      "state": "28",
+      "usable_daily_observations": 16,
+      "eligible_180_days": false
+    },
+    {
+      "reservoir": "CHENNARAJASWAMY GUDI",
+      "state": "28",
+      "usable_daily_observations": 4018,
+      "eligible_180_days": true
+    },
+    {
+      "reservoir": "KALANGI",
+      "state": "28",
+      "usable_daily_observations": 30,
+      "eligible_180_days": false
+    },
+    {
+      "reservoir": "KALYANI DAM",
+      "state": "28",
+      "usable_daily_observations": 44,
+      "eligible_180_days": false
+    },
+    {
+      "reservoir": "KRISHNAPURAM.",
+      "state": "28",
+      "usable_daily_observations": 14,
+      "eligible_180_days": false
+    },
+    {
+      "reservoir": "MALLI MADUGU.",
+      "state": "28",
+      "usable_daily_observations": 59,
+      "eligible_180_days": false
+    },
+    {
+      "reservoir": "MID PENNAR",
+      "state": "28",
+      "usable_daily_observations": 59,
+      "eligible_180_days": false
+    },
+    {
+      "reservoir": "PEDDERU",
+      "state": "28",
+      "usable_daily_observations": 145,
+      "eligible_180_days": false
+    },
+    {
+      "reservoir": "PENNAR KUMUDVATHY",
+      "state": "28",
+      "usable_daily_observations": 32,
+      "eligible_180_days": false
+    },
+    {
+      "reservoir": "RENGALI",
+      "state": "21",
+      "usable_daily_observations": 364,
+      "eligible_180_days": true
+    },
+    {
+      "reservoir": "SRI SAILAM PROJECT",
+      "state": "28",
+      "usable_daily_observations": 183,
+      "eligible_180_days": true
+    },
+    {
+      "reservoir": "SUNKESULA",
+      "state": "28",
+      "usable_daily_observations": 59,
+      "eligible_180_days": false
+    },
+    {
+      "reservoir": "UPPER PENNAR PROJECT",
+      "state": "28",
+      "usable_daily_observations": 31,
+      "eligible_180_days": false
+    },
+    {
+      "reservoir": "YOGIVEMANA RESERVOIR PROJECT",
+      "state": "28",
+      "usable_daily_observations": 151,
+      "eligible_180_days": false
+    },
+    {
+      "reservoir": "Zurreru Reservoir",
+      "state": "28",
+      "usable_daily_observations": 641,
+      "eligible_180_days": true
+    }
+  ],
   "latest_observation": "2026-12-07",
   "source": "NWDP public dataset catalogue; individual dataset/resource provenance retained",
   "details": [
@@ -104,7 +211,7 @@
       "dataset": "Reservoir  Water Level (Telemetry - Hourly) Bhakra Beas Management Board, Chandigarh - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir-water-level-telemetry-hourly-bhakra-beas-management-board-chandigarh",
       "resources_found": 2,
-      "records_loaded": 56593,
+      "records_loaded": 4344,
       "errors": ""
     },
     {
@@ -426,35 +533,35 @@
       "dataset": "Reservoir  Water Storage  Level (Manual - Daily) Centre Water Commission - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir-water-level-manual-daily-centre-water-commission_cwc",
       "resources_found": 4,
-      "records_loaded": 402,
+      "records_loaded": 385,
       "errors": ""
     },
     {
       "dataset": "Reservoir  Storage (Manual - Daily), Andhra Pradesh Surface Water  Department - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir-water-level-manual-daily-andhra-pradesh-surface-water-department",
       "resources_found": 4,
-      "records_loaded": 227327,
+      "records_loaded": 224221,
       "errors": ""
     },
     {
       "dataset": "Reservoir  Water Level (Manual - Daily) Bhakra Beas Management Board, Chandigarh - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir-water-level-manual-daily-bhakra-beas-management-board-chandigarh",
       "resources_found": 2,
-      "records_loaded": 6,
+      "records_loaded": 1,
       "errors": ""
     },
     {
       "dataset": "Reservoir Water Level, Pench Reservoir , Maharashtra (Telemetry - Hourly) (2019-2026) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir-water-level-pench-reservoir-maharashtra-telemetry-hourly-2023-2026",
       "resources_found": 1,
-      "records_loaded": 2706,
+      "records_loaded": 2390,
       "errors": ""
     },
     {
       "dataset": "Reservoir Water Level, Totladoh Reservoir , Maharashtra (Telemetry - Hourly) (2023-2026) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir-water-level-totladoh-reservoir-maharashtra-telemetry-hourly-2023-2026",
       "resources_found": 1,
-      "records_loaded": 19316,
+      "records_loaded": 1144,
       "errors": ""
     },
     {
