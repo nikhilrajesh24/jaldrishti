@@ -1,0 +1,40 @@
+name: Validate JalDrishti app
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app.py'
+      - 'pipeline/**'
+      - 'requirements.txt'
+      - '.github/workflows/validate-app.yml'
+  workflow_dispatch:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check Python syntax
+        run: |
+          python -m py_compile app.py pipeline/*.py
+      - name: Validate national data snapshot
+        run: |
+          python - <<'PY'
+          import gzip, json
+          from pathlib import Path
+          import pandas as pd
+          data = Path("data/india_reservoir_observations.csv.gz")
+          status = Path("data/nwdp_refresh_status.json")
+          assert data.exists(), "National reservoir snapshot is missing"
+          assert status.exists(), "Refresh status file is missing"
+          with gzip.open(data, "rt", encoding="utf-8") as f:
+              frame = pd.read_csv(f, nrows=10)
+          required = {"date", "reservoir", "state", "value", "metric", "unit"}
+          missing = required - set(frame.columns)
+          assert not missing, f"Snapshot is missing columns: {sorted(missing)}"
+          report = json.loads(status.read_text(encoding="utf-8"))
+          assert report.get("status") == "success", "Latest national refresh is not successful"
+          print(f"Snapshot schema OK; sample rows={len(frame)}")
+          PY
