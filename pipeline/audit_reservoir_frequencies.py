@@ -79,8 +79,10 @@ def summarise(group: pd.DataFrame) -> dict:
     calendar_days = max((end - start).days + 1, 1)
     gap_days = daily.index.to_series().diff().dt.days.max()
     largest_gap_days = 0 if pd.isna(gap_days) else int(gap_days)
+    age_days = int((pd.Timestamp.now().normalize() - end.normalize()).days)
     row = {
         "observations": int(len(daily)),
+        "latest_observation_age_days": age_days,
         "first_date": start.date().isoformat(),
         "last_date": end.date().isoformat(),
         "calendar_span_days": int(calendar_days),
@@ -93,9 +95,18 @@ def summarise(group: pd.DataFrame) -> dict:
     for label, (freq, minimum) in FREQUENCIES.items():
         # Resampling stock data: take the last genuine observation in each bin.
         binned = s.resample(freq).last().dropna()
+        period_freq = {"daily": "D", "weekly": "W-SUN", "monthly": "M", "yearly": "Y"}[label]
+        period_numbers = binned.index.to_period(period_freq).asi8 if len(binned) else []
+        missing_periods = 0
+        if len(period_numbers) > 1:
+            missing_periods = int(max(period_numbers[i] - period_numbers[i - 1] - 1 for i in range(1, len(period_numbers))))
+        max_allowed_gap = {"daily": 14, "weekly": 3, "monthly": 2, "yearly": 1}[label]
         row["frequencies"][label] = {
             "nonempty_periods": int(len(binned)),
             "eligible_for_baseline_models": bool(len(binned) >= minimum),
+            "coverage_quality_pass": bool(len(binned) >= minimum and missing_periods <= max_allowed_gap),
+            "max_missing_periods_between_observations": missing_periods,
+            "max_allowed_missing_periods": max_allowed_gap,
             "minimum_periods_for_baseline": minimum,
             "first_period": binned.index.min().date().isoformat() if len(binned) else None,
             "last_period": binned.index.max().date().isoformat() if len(binned) else None,
