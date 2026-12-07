@@ -470,7 +470,8 @@ with st.expander("View excluded series and reasons"):
     st.dataframe(quality[~quality["Eligible"]].sort_values(["State","Reservoir"]),hide_index=True,use_container_width=True)
 
 eligible_keys=set(zip(eligible_quality["State"],eligible_quality["Reservoir"]))
-series_data=series_data[series_data.apply(lambda r:(str(r["state"]),str(r["reservoir"])) in eligible_keys,axis=1)].copy()
+series_index=pd.MultiIndex.from_frame(series_data[["state","reservoir"]].astype(str))
+series_data=series_data.loc[series_index.isin(eligible_keys)].copy()
 frequency_labels={"weekly":"Weekly","monthly":"Monthly"}
 frequency_config={
  "weekly":{"freq":"W-SUN","seasonal":52,"lags":[1,2,3,4,8,13],"windows":[4,8,13],"horizons":[4,8,12],"interpolate":1,"unit":"weeks"},
