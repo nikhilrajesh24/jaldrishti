@@ -249,10 +249,9 @@ def model_minimums(frequency):
 
 
 def run_backtest(y,horizon,n_splits=3,frequency="daily"):
+    """Evaluate eligible models on common chronological test windows."""
     rows=[]
     minimums=model_minimums(frequency)
-    min_train=max(8,max(ACTIVE_LAGS)+20,int(len(y)*0.55),horizon+8)
-    last_origin=len(y)-horizon
     category_for={name:group for group,names in MODEL_GROUPS.items() for name in names}
     for model_name,fn in MODEL_FUNCTIONS.items():
         category=category_for.get(model_name,"Other")
@@ -261,6 +260,14 @@ def run_backtest(y,horizon,n_splits=3,frequency="daily"):
             rows.append({"Approach":category,"Model":model_name,"Status":f"Not eligible: needs {required} periods",
                          "Test windows":0,"Failed windows":0,"Test points":0,"MAE":np.nan,"RMSE":np.nan,"sMAPE (%)":np.nan})
             continue
+        if category=="Statistical":
+            min_train=max(8,horizon+5)
+        elif category=="Machine learning":
+            min_train=max(max(ACTIVE_LAGS)+20,horizon+8)
+        else:
+            lookback=min(21,max(4,len(y)//5))
+            min_train=max(lookback+20,horizon+8)
+        last_origin=len(y)-horizon
         if last_origin<=min_train:
             rows.append({"Approach":category,"Model":model_name,"Status":"Insufficient holdout history",
                          "Test windows":0,"Failed windows":0,"Test points":0,"MAE":np.nan,"RMSE":np.nan,"sMAPE (%)":np.nan})
