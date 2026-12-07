@@ -333,6 +333,117 @@ frequency_config={
  "monthly":{"freq":pd.offsets.MonthEnd(),"seasonal":12,"lags":[1,2,3,6,12],"windows":[3,6,12],"horizons":[3,6,12],"interpolate":1,"unit":"months"},
  "yearly":{"freq":pd.offsets.YearEnd(),"seasonal":None,"lags":[1,2,3],"windows":[2,3],"horizons":[1,2,3],"interpolate":0,"unit":"years"},
 }
+
+# NATIONAL / STATE STORAGE FORECAST
+st.subheader("India-wide and state-wise storage forecasting")
+st.caption("This panel forecasts the sum of a fixed group of reservoirs with overlapping observations. It is a common-panel estimate, not a claim that every Indian reservoir is covered. Storage is additive; water levels are not.")
+agg_data = data[data["metric"].eq("storage")].copy()
+known_states = sorted(s for s in agg_data["state"].dropna().astype(str).unique()
+                      if s not in {"Reservoir", "Not specified", "", "nan", "Unknown"})
+geo_options = ["India"] + known_states
+geo = st.selectbox("Forecast geography", geo_options, key="aggregate_geography")
+agg_freq = st.selectbox("Aggregate forecast frequency", list(frequency_labels),
+                        index=2, format_func=lambda v: frequency_labels[v],
+                        key="aggregate_frequency")
+agg_cfg = frequency_config[agg_freq]
+agg_minimum = model_minimums(agg_freq)["Statistical"]
+ACTIVE_FREQ = agg_cfg["freq"]
+ACTIVE_SEASONAL_PERIOD = agg_cfg["seasonal"]
+ACTIVE_LAGS = agg_cfg["lags"]
+ACTIVE_WINDOWS = agg_cfg["windows"]
+
+if geo != "India":
+    agg_data = agg_data[agg_data["state"].astype(str).eq(geo)]
+
+candidate_series = []
+for (st_name, res_name), grp in agg_data.groupby(["state", "reservoir"]):
+    series, _, _, _ = prepare_frequency_series(grp, agg_freq)
+    if len(series) >= agg_minimum:
+        candidate_series.append((str(st_name), str(res_name), series))
+
+# Greedily retain a fixed reservoir panel with a common time window.
+# A reservoir is added only if the shared window still meets the statistical minimum.
+candidate_series.sort(key=lambda item: (item[2].index.max(), len(item[2])), reverse=True)
+panel = []
+common_dates = None
+for st_name, res_name, series in candidate_series:
+    proposed = series.index if common_dates is None else common_dates.intersection(series.index)
+    if len(proposed) >= agg_minimum:
+        panel.append((st_name, res_name, series))
+        common_dates = proposed
+if panel and len(panel) >= 2:
+    common_dates = common_dates.sort_values()
+    aggregate = pd.Series(0.0, index=common_dates)
+    for _, _, series in panel:
+        aggregate = aggregate.add(series.reindex(common_dates), fill_value=0.0)
+    aggregate.name = "Common-panel storage (MCM)"
+    p1, p2, p3 = st.columns(3)
+    p1.metric("Reservoirs in fixed panel", len(panel))
+    p2.metric("Common historical periods", len(aggregate))
+    p3.metric("Latest common period", aggregate.index.max().strftime("%d %b %Y"))
+    st.caption("Included reservoirs: " + ", ".join(f"{s} — {r}" for s, r, _ in panel))
+    if len(candidate_series) > len(panel):
+        st.info(f"{len(candidate_series) - len(panel)} otherwise eligible reservoir series were excluded because they did not share enough dates with this fixed panel.")
+    agg_horizon = st.radio("Aggregate forecast horizon", agg_cfg["horizons"],
+                           horizontal=True,
+                           format_func=lambda v: f"{v} {agg_cfg['unit']}",
+                           key="aggregate_horizon")
+    agg_results_key = (geo, agg_freq, int(agg_horizon), len(aggregate), str(aggregate.index.max()))
+    if st.button("Compare models for this geography", key="aggregate_compare", type="primary"):
+        with st.spinner("Evaluating statistical, ML and DL models on common chronological test windows..."):
+            st.session_state["aggregate_results"] = run_backtest(
+                aggregate, int(agg_horizon), n_splits=3, frequency=agg_freq)
+            st.session_state["aggregate_results_key"] = agg_results_key
+    agg_results = st.session_state.get("aggregate_results")
+    if agg_results is not None and st.session_state.get("aggregate_results_key") == agg_results_key:
+        agg_evaluated = agg_results[agg_results["Status"].eq("Evaluated")]
+        if not agg_evaluated.empty:
+            agg_family = (agg_evaluated.groupby("Approach", as_index=False)
+                          .agg(**{"Mean RMSE": ("RMSE", "mean"),
+                                  "Models evaluated": ("Model", "count")})
+                          .sort_values("Mean RMSE"))
+            st.dataframe(agg_family.round(3), hide_index=True, use_container_width=True)
+            st.dataframe(agg_results.round(3), hide_index=True, use_container_width=True)
+        else:
+            st.warning("No model completed the common test windows. See eligibility and failure statuses below.")
+            st.dataframe(agg_results.round(3), hide_index=True, use_container_width=True)
+    eligible_agg_models = []
+    for model_name in MODEL_FUNCTIONS:
+        family_name = next((g for g, names in MODEL_GROUPS.items() if model_name in names), "Other")
+        if len(aggregate) >= model_minimums(agg_freq)[family_name]:
+            eligible_agg_models.append(model_name)
+    if eligible_agg_models:
+        agg_model = st.selectbox("Model for aggregate forecast", eligible_agg_models,
+                                 key="aggregate_forecast_model")
+        if st.button("Generate geographic forecast", key="aggregate_generate"):
+            try:
+                pred = run_forecast(aggregate, int(agg_horizon), agg_model)
+                offset = pd.tseries.frequencies.to_offset(agg_cfg["freq"])
+                future = pd.date_range(aggregate.index.max() + offset,
+                                       periods=int(agg_horizon), freq=agg_cfg["freq"])
+                fig = go.Figure()
+                fig.add_trace(go.Scatter(x=aggregate.index, y=aggregate.values,
+                                         name="Historical common-panel total",
+                                         line=dict(color="#123047", width=2)))
+                fig.add_trace(go.Scatter(x=future, y=pred, name=f"{agg_model} forecast",
+                                         line=dict(color="#078A83", width=3)))
+                fig.update_layout(height=350, xaxis_title="Date",
+                                  yaxis_title="Storage (MCM)",
+                                  margin=dict(l=10, r=10, t=10, b=10))
+                st.plotly_chart(fig, use_container_width=True)
+                st.dataframe(pd.DataFrame({"Date": future,
+                                           "Forecast storage (MCM)": pred}).round(3),
+                             hide_index=True, use_container_width=True)
+            except Exception as exc:
+                st.error(f"Geographic forecast failed: {exc}")
+else:
+    st.warning(
+        f"{geo}: fewer than two reservoir series share at least {agg_minimum} "
+        f"{agg_freq} periods. A defensible aggregate forecast cannot be produced "
+        "from the currently loaded observations. Individual reservoir forecasts remain available below."
+    )
+st.divider()
+
 st.subheader("1. Select reservoir and observation frequency")
 frequency=st.selectbox("Observation frequency",list(frequency_labels),index=2,format_func=lambda v:frequency_labels[v])
 ACTIVE_FREQ=frequency_config[frequency]["freq"]
