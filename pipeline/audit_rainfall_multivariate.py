@@ -154,13 +154,17 @@ def evaluate_series(group, rainfall_monthly):
         return None
     rain = rainfall_monthly.reindex(target.index)
     data = feature_frame(target, rain)
+    rainfall_overlap_months = int(rain.notna().sum())
+    complete_rainfall_feature_months = int(data[["rain_lag_1", "rain_sum_previous_3m"]].notna().all(axis=1).sum())
     feature_cols = [c for c in data.columns if c != "y"]
     # Paired rows are restricted to the rainfall/target overlap.
     paired = data.dropna(subset=feature_cols + ["y"])
     if len(paired) < 36:
         return {"state": group["state"].iloc[0], "reservoir": group["reservoir"].iloc[0],
-                "metric": group["metric"].iloc[0], "paired_months": len(paired),
-                "status": "insufficient paired history (minimum 36 months)"}
+                "metric": group["metric"].iloc[0], "paired_months": len(paired), "target_months": int(len(target)),
+                "months_with_rainfall_observation": rainfall_overlap_months,
+                "months_with_complete_lagged_rainfall_features": complete_rainfall_feature_months,
+                "status": "insufficient paired history (minimum 36 months); missing rainfall months were not imputed"}
     # Monthly one-step-ahead expanding-window evaluation. At each origin,
     # target and rainfall lags are available; the current month's rainfall is not.
     first_test = max(24, int(len(paired) * 0.65))
@@ -181,12 +185,16 @@ def evaluate_series(group, rainfall_monthly):
         pred_multi.append(float(model_multi.predict(test[feature_cols])[0]))
     if len(y_true) < 6:
         return {"state": group["state"].iloc[0], "reservoir": group["reservoir"].iloc[0],
-                "metric": group["metric"].iloc[0], "paired_months": len(paired),
+                "metric": group["metric"].iloc[0], "paired_months": len(paired), "target_months": int(len(target)),
+                "months_with_rainfall_observation": rainfall_overlap_months,
+                "months_with_complete_lagged_rainfall_features": complete_rainfall_feature_months,
                 "status": "insufficient test observations"}
     base, augmented = score(y_true, pred_uni), score(y_true, pred_multi)
     return {
         "state": group["state"].iloc[0], "reservoir": group["reservoir"].iloc[0],
-        "metric": group["metric"].iloc[0], "paired_months": len(paired),
+        "metric": group["metric"].iloc[0], "paired_months": len(paired), "target_months": int(len(target)),
+        "months_with_rainfall_observation": rainfall_overlap_months,
+        "months_with_complete_lagged_rainfall_features": complete_rainfall_feature_months,
         "test_months": len(y_true), "status": "evaluated",
         "univariate_random_forest": base, "rainfall_augmented_random_forest": augmented,
         "rmse_change_pct": round(100 * (augmented["RMSE"] - base["RMSE"]) / max(base["RMSE"], 1e-8), 2),
