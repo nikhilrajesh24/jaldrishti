@@ -389,6 +389,40 @@ if not all_data.empty:
             all_data[column] = fallback
         all_data[column] = all_data[column].fillna(fallback).astype(str).str.strip()
     all_data["metric"] = all_data["metric"].str.lower()
+    # Normalize inconsistent state labels from federated datasets (blank, abbreviations,
+    # one-word regex matches, and state names embedded in dataset titles).
+    indian_states = [
+        "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh",
+        "Goa", "Gujarat", "Haryana", "Himachal Pradesh", "Jharkhand", "Karnataka",
+        "Kerala", "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya", "Mizoram",
+        "Nagaland", "Odisha", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu",
+        "Telangana", "Tripura", "Uttar Pradesh", "Uttarakhand", "West Bengal",
+        "Andaman and Nicobar Islands", "Chandigarh", "Dadra and Nagar Haveli and Daman and Diu",
+        "Delhi", "Jammu and Kashmir", "Ladakh", "Lakshadweep", "Puducherry"
+    ]
+    state_aliases = {"orissa": "Odisha", "uttaranchal": "Uttarakhand",
+                     "jammu & kashmir": "Jammu and Kashmir", "nct of delhi": "Delhi"}
+    def canonical_state(value, dataset=""):
+        raw = str(value or "").strip()
+        candidates = [raw, str(dataset or "")]
+        for candidate in candidates:
+            key = candidate.lower().strip()
+            if key in state_aliases:
+                return state_aliases[key]
+            for state_name in indian_states:
+                if key == state_name.lower():
+                    return state_name
+            padded = " " + re.sub(r"[^a-z]+", " ", key).strip() + " "
+            for state_name in sorted(indian_states, key=len, reverse=True):
+                state_key = " " + re.sub(r"[^a-z]+", " ", state_name.lower()).strip() + " "
+                if state_key in padded:
+                    return state_name
+        return "Not specified"
+    dataset_col = "source_dataset" if "source_dataset" in all_data.columns else None
+    all_data["state"] = [
+        canonical_state(row.state, getattr(row, "source_dataset", ""))
+        for row in all_data.itertuples(index=False)
+    ]
     # Prefer newly fetched NWDP rows where the same reservoir/date is present in bundled history.
     all_data["_priority"] = all_data["source"].str.contains("NWDP live refresh", case=False, na=False).astype(int)
     all_data = (all_data.sort_values("_priority")
@@ -474,11 +508,9 @@ with tabs[1]:
         Use this screen to inspect one reservoir measurement series in detail. Select a state, reservoir and measure, then review its historical line chart, observation count, first and latest dates, and the underlying source rows.
         **Why it matters:** before forecasting, check whether the series has enough history, whether observations are frequent and regular, and whether there are long gaps or abrupt changes. The table retains the source label so that individual observations can be traced back to their published dataset.
         """)
-    states = ["All states"] + sorted(all_data["state"].fillna("Not specified").astype(str).unique().tolist())
-    state_sel = st.selectbox("1. State", states)
-    filtered = all_data.copy()
-    if state_sel != "All states":
-        filtered = filtered[filtered["state"].fillna("Not specified").astype(str) == state_sel]
+    states = ["All India"] + sorted(all_data["state"].unique().tolist())
+    state_sel = st.selectbox("State / Union Territory", states, help="Choose a state to narrow the reservoir list. Select All India to see every loaded reservoir.")
+    filtered = all_data if state_sel == "All India" else all_data[all_data["state"] == state_sel]
     reservoirs = sorted(filtered["reservoir"].fillna("Unknown").astype(str).unique().tolist())
     reservoir_sel = st.selectbox("2. Reservoir", reservoirs)
     filtered = filtered[filtered["reservoir"].astype(str) == reservoir_sel]
