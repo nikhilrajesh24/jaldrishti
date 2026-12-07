@@ -404,8 +404,9 @@ if not all_data.empty:
     state_aliases = {"orissa": "Odisha", "uttaranchal": "Uttarakhand",
                      "jammu & kashmir": "Jammu and Kashmir", "nct of delhi": "Delhi"}
     def canonical_state(value, dataset=""):
-        raw = str(value or "").strip()
-        candidates = [raw, str(dataset or "")]
+        raw = "" if pd.isna(value) else str(value).strip()
+        dataset_text = "" if pd.isna(dataset) else str(dataset).strip()
+        candidates = [raw, dataset_text]
         for candidate in candidates:
             key = candidate.lower().strip()
             if key in state_aliases:
