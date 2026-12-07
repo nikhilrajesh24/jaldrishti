@@ -1,6 +1,9 @@
 """Create a per-reservoir quality/freshness audit from the checked-in NWDP snapshot."""
 from __future__ import annotations
+import sys
 import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from pipeline.fetch_nwdp_reservoirs import OUT, AUDIT, build_quality_audit, canonical_state, state_from_title
 
 def main():
