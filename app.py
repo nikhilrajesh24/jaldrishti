@@ -67,23 +67,27 @@ def standardise_cwc(df, source_name="Uploaded dataset"):
         raise ValueError("Could not identify date, station and measurement columns. Expected CWC-style columns such as 'Data Acquisition Time', 'Station' and a storage/level field.")
 
     raw_value_col = str(value_col).lower()
-    metric = "storage" if ("storage" in raw_value_col or "mcm" in raw_value_col) else "level"
+    metric = "storage" if ("storage" in raw_value_col or "mcm" in raw_value_col or "bcm" in raw_value_col) else "level"
     unit = "MCM" if metric == "storage" else "metres"
+    timestamps = pd.to_datetime(df[date_col], dayfirst=True, errors="coerce")
+    values = pd.to_numeric(df[value_col].astype(str).str.replace(",", "", regex=False), errors="coerce")
+    if metric == "storage" and "bcm" in raw_value_col:
+        values = values * 1000.0
     out = pd.DataFrame({
-        "date": pd.to_datetime(df[date_col], dayfirst=True, errors="coerce"),
+        "timestamp": timestamps,
+        "date": timestamps.dt.floor("D"),
         "reservoir": df[station_col].astype(str).str.strip(),
         "state": df[state_col].astype(str).str.strip() if state_col else "Not specified",
-        "value": pd.to_numeric(df[value_col], errors="coerce"),
+        "value": values,
         "metric": metric,
         "unit": unit,
         "source": source_name
-    }).dropna(subset=["date", "value"])
+    }).dropna(subset=["timestamp", "value"])
     out = out[out["reservoir"].ne("") & out["reservoir"].ne("nan")]
-    # Preserve daily reservoir series; hourly readings are reduced to the final valid reading per day.
-    out["date"] = out["date"].dt.floor("D")
-    out = (out.sort_values("date")
-              .groupby(["reservoir", "state", "date", "metric", "unit", "source"], as_index=False)["value"]
-              .last())
+    # For multiple readings on one day, keep the last chronologically reported value.
+    out = (out.sort_values("timestamp")
+              .groupby(["reservoir", "state", "date", "metric", "unit", "source"], as_index=False)
+              .tail(1).drop(columns=["timestamp"]))
     return out
 
 @st.cache_data(show_spinner=False)
@@ -284,34 +288,45 @@ MODEL_FUNCTIONS = {
 
 
 def run_backtest(y, horizon, n_splits=3):
+    """Compare models on the same chronological forecast origins and horizon."""
     rows = []
     min_train = max(90, int(len(y) * 0.55))
     possible = len(y) - min_train - horizon
     if possible < 0:
         return pd.DataFrame()
-    origins = np.linspace(min_train, len(y)-horizon, num=min(n_splits, max(1, possible+1)), dtype=int)
+    origins = sorted(set(np.linspace(
+        min_train, len(y) - horizon, num=min(n_splits, max(1, possible + 1)), dtype=int
+    )))
     for model_name, fn in MODEL_FUNCTIONS.items():
-        actual_all, pred_all = [], []
-        for origin in sorted(set(origins)):
+        actual_all, pred_all, failures = [], [], 0
+        for origin in origins:
             train = y.iloc[:origin]
-            actual = y.iloc[origin:origin+horizon].values
+            actual = y.iloc[origin:origin + horizon].values
             try:
-                pred = fn(train, horizon)
+                pred = np.asarray(fn(train, horizon), dtype=float)
                 if len(pred) != len(actual) or not np.isfinite(pred).all():
+                    failures += 1
                     continue
                 actual_all.extend(actual.tolist())
                 pred_all.extend(pred.tolist())
             except Exception:
-                continue
+                failures += 1
+        category = next((g for g, names in MODEL_GROUPS.items() if model_name in names), "Other")
         if actual_all:
             actual_arr, pred_arr = np.asarray(actual_all), np.asarray(pred_all)
             mae = mean_absolute_error(actual_arr, pred_arr)
             rmse = np.sqrt(mean_squared_error(actual_arr, pred_arr))
-            denom = np.maximum((np.abs(actual_arr)+np.abs(pred_arr))/2, 1e-6)
-            smape = np.mean(np.abs(actual_arr-pred_arr)/denom)*100
-            category = next((g for g, names in MODEL_GROUPS.items() if model_name in names), "Other")
-            rows.append({"Category": category, "Model": model_name, "MAE": mae, "RMSE": rmse, "sMAPE (%)": smape})
-    return pd.DataFrame(rows).sort_values("RMSE") if rows else pd.DataFrame()
+            denom = np.maximum((np.abs(actual_arr) + np.abs(pred_arr)) / 2, 1e-6)
+            smape = np.mean(np.abs(actual_arr - pred_arr) / denom) * 100
+            rows.append({"Category": category, "Model": model_name, "Status": "Evaluated",
+                         "Successful windows": len(actual_all) // horizon, "Failed windows": failures,
+                         "Test points": len(actual_all), "MAE (MCM)": mae, "RMSE (MCM)": rmse,
+                         "sMAPE (%)": smape})
+        else:
+            rows.append({"Category": category, "Model": model_name, "Status": "Not evaluated",
+                         "Successful windows": 0, "Failed windows": failures, "Test points": 0,
+                         "MAE (MCM)": np.nan, "RMSE (MCM)": np.nan, "sMAPE (%)": np.nan})
+    return pd.DataFrame(rows).sort_values("RMSE (MCM)", na_position="last")
 
 
 def run_forecast(y, horizon, model_name):
@@ -362,10 +377,21 @@ def load_national_snapshot():
     if not os.path.exists(path): return pd.DataFrame()
     try:
         frame = pd.read_csv(path, low_memory=False, compression='gzip')
-        frame['date'] = pd.to_datetime(frame['date'], errors='coerce')
+        frame['date'] = pd.to_datetime(frame['date'], errors='coerce').dt.floor('D')
         frame['value'] = pd.to_numeric(frame['value'], errors='coerce')
+        frame['metric'] = frame.get('metric', 'unknown').astype(str).str.lower()
+        frame['unit'] = frame.get('unit', 'not specified').astype(str)
+        # Convert storage to one common unit before combining sources.
+        bcm_mask = frame['metric'].eq('storage') & frame['unit'].str.upper().eq('BCM')
+        frame.loc[bcm_mask, 'value'] = frame.loc[bcm_mask, 'value'] * 1000.0
+        frame.loc[bcm_mask, 'unit'] = 'MCM'
         frame['source'] = frame.get('source_dataset', 'NWDP national catalogue')
-        return frame.dropna(subset=['date', 'value'])
+        frame = frame.dropna(subset=['date', 'value'])
+        # If upstream data has duplicate dates, retain the last available record for each series/day.
+        keys = [c for c in ['reservoir', 'state', 'date', 'metric', 'unit', 'source_dataset'] if c in frame.columns]
+        if keys:
+            frame = frame.sort_values('date').drop_duplicates(keys, keep='last')
+        return frame
     except Exception:
         return pd.DataFrame()
 
@@ -545,7 +571,7 @@ with tabs[2]:
     st.subheader("Forecast lab")
     with st.expander("How forecasting and model comparison work", expanded=False):
         st.markdown("""
-        This module estimates future reservoir storage from its own historical storage observations. It currently does not convert water level into storage and does not use weather as a model input.
+        This module predicts one thing only: **daily reservoir storage in MCM**. It does not predict water level, inflow or releases. A reservoir must have at least 180 usable daily observations to enable forecasting. Duplicate same-day readings are reduced to the last reading, BCM is converted to MCM, and only short gaps of up to three days are interpolated.
         - **Holt damped trend:** extends the recent level and trend, while gradually reducing the trend's influence further into the future.
         - **SARIMA:** models autocorrelation and differencing; annual seasonality is used only when at least two years of daily observations are available.
         - **Random Forest:** combines many decision trees trained on recent lags, rolling averages/variation and calendar features.
@@ -563,17 +589,33 @@ with tabs[2]:
         names = (storage_series["state"] + " · " + storage_series["reservoir"]).drop_duplicates().tolist()
         choice = st.selectbox("Reservoir for forecasting", names)
         st_name, res_name = choice.split(" · ", 1)
-        raw = storage_series[(storage_series.state == st_name) & (storage_series.reservoir == res_name)].sort_values("date")
-        y = raw.set_index("date")["value"].astype(float).asfreq("D")
-        # Fill only short gaps for model compatibility; preserve the raw observations in the explorer.
-        y = y.interpolate(limit=3, limit_area="inside").dropna()
-        horizon = st.select_slider("Forecast horizon (days)", options=[7,14,30], value=7)
+        raw = storage_series[(storage_series.state == st_name) & (storage_series.reservoir == res_name)].copy()
+        # Forecasts use one daily storage value in MCM. Hourly observations are reduced to the
+        # final reading of each day; BCM is converted to MCM; level series are excluded above.
+        raw["date"] = pd.to_datetime(raw["date"], errors="coerce").dt.floor("D")
+        raw["value"] = pd.to_numeric(raw["value"], errors="coerce")
+        raw["unit"] = raw["unit"].astype(str)
+        raw.loc[raw["unit"].str.upper().eq("BCM"), "value"] *= 1000.0
+        raw = raw.dropna(subset=["date", "value"]).sort_values("date")
+        daily = raw.groupby("date")["value"].last().sort_index()
+        if daily.empty:
+            st.warning("No valid daily storage observations are available for this reservoir.")
+            st.stop()
+        observed_daily = daily.asfreq("D")
+        missing_before_fill = int(observed_daily.isna().sum())
+        y = observed_daily.interpolate(limit=3, limit_area="inside").dropna()
+        missing_after_fill = int(observed_daily.isna().sum() - y.isna().sum())
+        horizon = st.select_slider("Forecast horizon", options=[7,14], value=7,
+                                   format_func=lambda x: f"{x} days")
         model_group = st.selectbox("Model family", list(MODEL_GROUPS.keys()))
         model_name = st.selectbox("Forecasting model", MODEL_GROUPS[model_group])
-        st.caption(f"Training series: {len(y)} daily points · {y.index.min().date()} to {y.index.max().date()} · MCM")
-        if len(y) < 120:
-            st.warning("This series has fewer than 120 usable daily observations. Forecasts are exploratory and should not be interpreted as operational guidance.")
-        if st.button("Generate forecast", type="primary"):
+        st.caption(f"Training series: {len(y):,} daily values in MCM · {y.index.min().date()} to {y.index.max().date()}")
+        st.caption(f"Daily preparation: {len(daily):,} observed dates; {missing_before_fill:,} missing calendar days before filling; only gaps of up to 3 consecutive days are interpolated.")
+        if len(y) < 180:
+            st.warning("Insufficient history for a dependable comparison. At least 180 usable daily observations are required; forecasts are disabled below this threshold.")
+        if missing_before_fill / max(len(observed_daily), 1) > 0.10:
+            st.warning("More than 10% of calendar days are missing. Treat this series as low quality; interpolation does not replace real observations.")
+        if st.button("Generate forecast", type="primary", disabled=len(y) < 180):
             try:
                 pred = run_forecast(y, horizon, model_name)
                 future_dates = pd.date_range(y.index.max()+pd.Timedelta(days=1), periods=horizon, freq="D")
@@ -608,18 +650,21 @@ with tabs[2]:
                 st.error(f"Forecast could not be generated: {exc}")
         st.markdown("#### Rolling-origin model comparison")
         st.caption("Compares two statistical, two machine-learning and two deep-learning models using identical chronological test windows. LSTM and GRU are experimental where historical coverage is short.")
-        if st.button("Run model comparison"):
+        if st.button("Run model comparison", disabled=len(y) < 180):
             with st.spinner("Backtesting models across expanding historical windows..."):
                 results = run_backtest(y, horizon)
             if results.empty:
                 st.warning("Not enough observations for the selected horizon and backtesting setup.")
             else:
                 st.dataframe(results.round(3),hide_index=True,use_container_width=True)
-                best = results.iloc[0]
-                st.success(f"Lowest RMSE in this backtest: {best['Model']} ({best['Category']}; RMSE {best['RMSE']:.3f} MCM). This is a historical test result, not a guarantee of future performance.")
-                fig = px.bar(results.sort_values("RMSE"),x="Model",y="RMSE",color="Category",title="Rolling-origin RMSE comparison")
-                fig.update_layout(height=350,margin=dict(l=10,r=10,t=45,b=10))
-                st.plotly_chart(fig,use_container_width=True)
+                evaluated = results[results["Status"] == "Evaluated"].dropna(subset=["RMSE (MCM)"])
+                if not evaluated.empty:
+                    best = evaluated.iloc[0]
+                    st.success(f"Lowest RMSE among evaluated models: {best['Model']} ({best['RMSE (MCM)']:.2f} MCM). This is a historical test result, not a guarantee.")
+                    fig = px.bar(evaluated.sort_values("RMSE (MCM)"),x="Model",y="RMSE (MCM)",color="Category",title="Same-date rolling-origin RMSE comparison")
+                    fig.update_layout(height=350,margin=dict(l=10,r=10,t=45,b=10))
+                    st.plotly_chart(fig,use_container_width=True)
+                st.caption("Every model is tested on the same forecast origins and horizon. A model marked Not evaluated failed to produce valid predictions in those windows; it is not assigned a score.")
 
 with tabs[3]:
     st.subheader("Weather intelligence")
@@ -695,15 +740,17 @@ with tabs[4]:
     - Every observation retains its source and observation date in the data explorer.
 
     **Measurement discipline**
-    - Storage is measured in million cubic metres (MCM).
-    - Water level is measured in metres.
+    - Storage is converted to million cubic metres (MCM); BCM observations are multiplied by 1,000.
+    - Hourly/multiple same-day storage readings are reduced to the last chronologically available daily reading.
+    - Water level is measured in metres and is excluded from the storage forecasting target.
     - The application does not convert water level to storage because that requires a reservoir-specific elevation–storage relationship.
 
     **Forecasting design**
     - Statistical: Holt damped-trend exponential smoothing and SARIMA. Annual seasonality is activated only when at least two years of daily history are available; otherwise SARIMA uses a non-seasonal ARIMA specification.
     - Machine learning: Random Forest and XGBoost use lagged storage, rolling statistics and calendar features.
     - Deep learning: LSTM and GRU recurrent neural networks learn from 21-day input sequences. These are experimental with short historical series.
-    - Model comparisons use expanding-window rolling-origin backtesting with MAE, RMSE and sMAPE.
+    - Model comparisons use expanding-window rolling-origin backtesting on common forecast origins and identical horizons, with MAE, RMSE and sMAPE. A failed model is explicitly labelled Not evaluated.
+    - Forecasting is enabled only with at least 180 usable daily storage observations. Gaps of up to three consecutive days may be interpolated; longer gaps remain missing and split the usable series.
 
     **Important limitations**
     - NWDP live-resource availability and observation freshness depend on the source publisher; the app reports the latest observation date and does not equate metadata refresh with a new observation.
