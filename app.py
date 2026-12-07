@@ -239,14 +239,12 @@ MODEL_FUNCTIONS = {
 
 def model_minimums(frequency):
     return {
-        "daily":{"Statistical":60,"Machine learning":90,"Deep learning":180},
         "weekly":{"Statistical":26,"Machine learning":52,"Deep learning":104},
         "monthly":{"Statistical":18,"Machine learning":36,"Deep learning":60},
-        "yearly":{"Statistical":8,"Machine learning":25,"Deep learning":40},
     }[frequency]
 
 
-def run_backtest(y,horizon,n_splits=3,frequency="daily"):
+def run_backtest(y,horizon,n_splits=3,frequency="monthly"):
     """Evaluate eligible models on identical chronological test windows."""
     rows=[]
     minimums=model_minimums(frequency)
