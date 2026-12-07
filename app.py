@@ -6,7 +6,6 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 from sklearn.ensemble import RandomForestRegressor
-from xgboost import XGBRegressor
 from sklearn.metrics import mean_absolute_error, mean_squared_error
 
 warnings.filterwarnings("ignore")
@@ -146,6 +145,10 @@ def forecast_rf(y, horizon):
 
 
 def forecast_xgboost(y, horizon):
+    try:
+        from xgboost import XGBRegressor
+    except ImportError as exc:
+        raise RuntimeError("XGBoost runtime is not installed. Install requirements.txt and restart the app.") from exc
     model = XGBRegressor(n_estimators=350, max_depth=3, learning_rate=0.035,
                          subsample=0.85, colsample_bytree=0.9, reg_lambda=2.0,
                          objective="reg:squarederror", random_state=42,
