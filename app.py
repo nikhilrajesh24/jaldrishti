@@ -382,7 +382,7 @@ def run_backtest(y,horizon,n_splits=4,frequency="monthly"):
                      "Test points":len(test_actual),"Validation RMSE":val_rmse,
                      "Test RMSE":test_rmse,"MAE":mae,"sMAPE (%)":smape})
         rows.append(base)
-    return pd.DataFrame(rows).sort_values("Test RMSE",na_position="last")
+    return pd.DataFrame(rows).sort_values("Validation RMSE",na_position="last")
 
 
 def run_forecast(y, horizon, model_name):
