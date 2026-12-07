@@ -423,8 +423,9 @@ with st.expander("Official data refresh status", expanded=False):
 tabs = st.tabs(["Overview", "Reservoir Explorer", "Forecast Lab", "Weather Intelligence", "Methodology"])
 
 with tabs[0]:
-    st.subheader("Reservoir data overview")
-    with st.expander("How to read this screen", expanded=True):
+    st.subheader("At a glance")
+    st.caption("A quick summary of the latest reservoir observations available in the dataset.")
+    with st.expander("How to read this screen", expanded=False):
         st.markdown("""
         This is the national-level summary of the observations currently available to JalDrishti.
         - **Reservoir series loaded** counts distinct reservoir-and-measurement combinations, not necessarily unique physical dams.
@@ -458,16 +459,27 @@ with tabs[0]:
 
 with tabs[1]:
     st.subheader("Reservoir explorer")
-    with st.expander("What this module does", expanded=True):
+    with st.expander("What this module does", expanded=False):
         st.markdown("""
         Use this screen to inspect one reservoir measurement series in detail. Select a state, reservoir and measure, then review its historical line chart, observation count, first and latest dates, and the underlying source rows.
         **Why it matters:** before forecasting, check whether the series has enough history, whether observations are frequent and regular, and whether there are long gaps or abrupt changes. The table retains the source label so that individual observations can be traced back to their published dataset.
         """)
-    series_options = (all_data["state"] + " · " + all_data["reservoir"] + " · " + all_data["metric"].str.title()).drop_duplicates().tolist()
-    selected_series = st.selectbox("Select a reservoir series", series_options)
-    state_sel, reservoir_sel, metric_sel = selected_series.split(" · ", 2)
-    series = all_data[(all_data.state == state_sel) & (all_data.reservoir == reservoir_sel) &
-                      (all_data.metric == metric_sel.lower())].sort_values("date")
+    states = ["All states"] + sorted(all_data["state"].fillna("Not specified").astype(str).unique().tolist())
+    state_sel = st.selectbox("1. State", states)
+    filtered = all_data.copy()
+    if state_sel != "All states":
+        filtered = filtered[filtered["state"].fillna("Not specified").astype(str) == state_sel]
+    reservoirs = sorted(filtered["reservoir"].fillna("Unknown").astype(str).unique().tolist())
+    reservoir_sel = st.selectbox("2. Reservoir", reservoirs)
+    filtered = filtered[filtered["reservoir"].astype(str) == reservoir_sel]
+    measures = sorted(filtered["metric"].dropna().astype(str).str.lower().unique().tolist())
+    metric_sel = st.selectbox("3. Measure", measures, format_func=lambda x: "Storage" if x == "storage" else "Water level")
+    series = filtered[filtered["metric"].astype(str).str.lower() == metric_sel].sort_values("date")
+    if not series.empty:
+        date_min, date_max = series["date"].min().date(), series["date"].max().date()
+        date_window = st.date_input("Date range", value=(date_min, date_max), min_value=date_min, max_value=date_max)
+        if isinstance(date_window, tuple) and len(date_window) == 2:
+            series = series[(series["date"].dt.date >= date_window[0]) & (series["date"].dt.date <= date_window[1])]
     if not series.empty:
         unit = series.unit.iloc[0]
         fig = px.line(series, x="date", y="value", markers=True,
@@ -487,7 +499,7 @@ with tabs[1]:
 
 with tabs[2]:
     st.subheader("Forecast lab")
-    with st.expander("How forecasting and model comparison work", expanded=True):
+    with st.expander("How forecasting and model comparison work", expanded=False):
         st.markdown("""
         This module estimates future reservoir storage from its own historical storage observations. It currently does not convert water level into storage and does not use weather as a model input.
         - **Holt damped trend:** extends the recent level and trend, while gradually reducing the trend's influence further into the future.
@@ -567,25 +579,49 @@ with tabs[2]:
 
 with tabs[3]:
     st.subheader("Weather intelligence")
-    with st.expander("What this module means", expanded=True):
+    with st.expander("What this module means", expanded=False):
         st.markdown("""
-        This screen retrieves short-range weather forecasts for the supported reservoir locations using Open-Meteo.
-        - **Forecast rainfall** is the sum of forecast precipitation across the selected window.
-        - **Mean temperature** is the average of hourly temperature forecasts over that window.
-        - **Rain probability** is shown as the maximum hourly precipitation probability for each day.
+        Choose any reservoir present in the loaded national dataset. JalDrishti looks up the nearest available place name through Open-Meteo and retrieves its short-range forecast.
+        - **Rainfall:** total forecast rain over the selected period.
+        - **Temperature:** average forecast temperature.
+        - **Rain chance:** highest hourly probability for each day.
 
-        Weather is provided as context only. It is not currently joined to historical reservoir observations or used by the six storage forecasting models, so this screen does not estimate rainfall-driven inflows or reservoir levels.
+        Weather is context only. It is not yet connected to historical reservoir inflows or used by the storage forecasting models. A geocoded town/state is a location proxy, not a measurement taken at the dam.
         """)
     st.write("Explore a short-range weather outlook for a reservoir location. Weather forecasts are contextual information in this prototype; they are not yet used as predictors in the storage models.")
-    locations = {
-        "Rengali Reservoir, Odisha": (21.283333,85.033333),
-        "Bargi Reservoir, Madhya Pradesh": (22.937778,79.920833)
+    weather_places = (all_data[["state", "reservoir"]].fillna("Not specified")
+                     .drop_duplicates().sort_values(["state", "reservoir"]))
+    weather_labels = {
+        f"{row.reservoir} · {row.state}": (str(row.reservoir), str(row.state))
+        for row in weather_places.itertuples(index=False)
     }
-    loc = st.selectbox("Location",list(locations.keys()))
-    lat,lon=locations[loc]
-    days=st.selectbox("Forecast window", [3,7,14], index=1)
-    if st.button("Fetch weather forecast"):
+    selected_place = st.selectbox("Reservoir location", list(weather_labels.keys()))
+    place_name, place_state = weather_labels[selected_place]
+    days = st.selectbox("Forecast period", [3, 7, 14], index=1,
+                        format_func=lambda x: f"{x} days")
+    if st.button("Show weather", type="primary"):
         try:
+            search_name = f"{place_name}, {place_state}, India"
+            geo_response = requests.get(
+                "https://geocoding-api.open-meteo.com/v1/search",
+                params={"name": search_name, "count": 5, "language": "en", "format": "json"},
+                timeout=15
+            )
+            geo_response.raise_for_status()
+            matches = geo_response.json().get("results", [])
+            if not matches:
+                # Reservoir names are not always indexed; retry using the state name.
+                geo_response = requests.get(
+                    "https://geocoding-api.open-meteo.com/v1/search",
+                    params={"name": place_state, "count": 10, "language": "en", "format": "json"},
+                    timeout=15
+                )
+                geo_response.raise_for_status()
+                matches = [x for x in geo_response.json().get("results", []) if x.get("country_code") == "IN"]
+            if not matches:
+                raise ValueError("Weather coordinates could not be found for this reservoir/state. Try another reservoir in the same state.")
+            match = next((x for x in matches if x.get("country_code") == "IN"), matches[0])
+            lat, lon = match["latitude"], match["longitude"]
             weather, timezone = get_weather(lat,lon,days)
             if weather.empty:
                 st.warning("No weather forecast returned.")
