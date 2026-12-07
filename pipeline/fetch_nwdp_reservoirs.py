@@ -84,6 +84,21 @@ def canonical_state(value: object, state_hint: str = "") -> str:
     return state_hint or raw.title()
 
 
+def canonicalise_state_column(frame: pd.DataFrame) -> pd.Series:
+    """Vectorised state canonicalisation for large historical snapshots."""
+    raw = frame.get("state", pd.Series([""] * len(frame), index=frame.index)).fillna("").astype(str).str.strip()
+    mapped = raw.map(STATE_CODE_MAP)
+    canonical = mapped.fillna(raw)
+    source = frame.get("source_dataset", pd.Series([""] * len(frame), index=frame.index)).fillna("").astype(str)
+    resource = frame.get("source_resource", pd.Series([""] * len(frame), index=frame.index)).fillna("").astype(str)
+    source_keys = (source + " " + resource).drop_duplicates()
+    hint_map = {key: state_from_title(key) for key in source_keys}
+    hints = (source + " " + resource).map(hint_map).fillna("")
+    invalid = canonical.str.lower().isin({"", "nan", "none", "null", "reservoir", "not specified", "unknown"}) | canonical.str.fullmatch(r"\\d+")
+    canonical = canonical.where(~invalid, hints.where(hints.ne(""), "Not specified"))
+    return canonical
+
+
 def discover_dataset_pages() -> dict[str, str]:
     found: dict[str, str] = {}
     for page in range(1, 31):
@@ -256,7 +271,7 @@ def load_existing_snapshot() -> pd.DataFrame:
     ]:
         if col not in old:
             old[col] = default
-    old["state"] = old.apply(lambda r: canonical_state(r.get("state", ""), state_from_title(str(r.get("source_dataset", "")))), axis=1)
+    old["state"] = canonicalise_state_column(old)
     old["state_lgd_code"] = old["state_lgd_code"].fillna("").astype(str)
     old["date"] = pd.to_datetime(old["date"], errors="coerce", dayfirst=True).dt.floor("D")
     old["value"] = pd.to_numeric(old["value"], errors="coerce")
@@ -362,10 +377,7 @@ def main():
     fresh = pd.concat(records, ignore_index=True)
     old = load_existing_snapshot()
     combined = pd.concat([old, fresh], ignore_index=True) if not old.empty else fresh.copy()
-    combined["state"] = combined.apply(
-        lambda r: canonical_state(r.get("state", ""), state_from_title(str(r.get("source_dataset", "")))),
-        axis=1,
-    )
+    combined["state"] = canonicalise_state_column(combined)
     combined["date"] = pd.to_datetime(combined["date"], errors="coerce", dayfirst=True).dt.floor("D")
     combined["value"] = pd.to_numeric(combined["value"], errors="coerce")
     combined = combined.dropna(subset=["date", "value"])
