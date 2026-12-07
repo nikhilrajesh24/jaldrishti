@@ -103,7 +103,7 @@ def summarise(group: pd.DataFrame) -> dict:
             missing_periods = int(max(period_numbers[i] - period_numbers[i - 1] - 1 for i in range(1, len(period_numbers))))
         max_allowed_gap = {"daily": 14, "weekly": 3, "monthly": 2, "yearly": 1}[label]
         interpolation_limit = {"daily": 3, "weekly": 1, "monthly": 1, "yearly": 0}[label]
-        filled = period_series.interpolate(limit=interpolation_limit, limit_area="inside")
+        filled = period_series.interpolate(limit=interpolation_limit, limit_area="inside") if interpolation_limit > 0 else period_series.copy()
         missing_positions = filled.isna().to_numpy().nonzero()[0]
         segment_start = int(missing_positions[-1] + 1) if len(missing_positions) else 0
         usable_segment = filled.iloc[segment_start:].dropna()
