@@ -145,10 +145,36 @@ def main():
         combined=pd.concat([old,fresh],ignore_index=True).drop_duplicates(["date","reservoir","state","metric","unit","source_dataset"],keep="last")
     else: combined=fresh
     combined.to_csv(OUT,index=False,compression="gzip")
+    # Quantify forecast readiness per reservoir storage series, rather than
+    # treating the national row count as evidence of usable daily history.
+    storage_rows=combined[combined["metric"].eq("storage")].copy()
+    storage_series_total=0
+    storage_series_eligible=0
+    storage_series_quality=[]
+    if not storage_rows.empty:
+        storage_rows["date"]=pd.to_datetime(storage_rows["date"],errors="coerce").dt.floor("D")
+        storage_rows=storage_rows.dropna(subset=["date","value"])
+        storage_rows=(storage_rows.sort_values("retrieved_at_utc")
+                      .drop_duplicates(["reservoir","state","date"],keep="last"))
+        for (reservoir,state),group in storage_rows.groupby(["reservoir","state"]):
+            daily=(group.groupby("date")["value"].last().sort_index().asfreq("D"))
+            filled=daily.interpolate(limit=3,limit_area="inside")
+            gaps=filled.isna().to_numpy().nonzero()[0]
+            segment_start=int(gaps[-1]+1) if len(gaps) else 0
+            usable=int(filled.iloc[segment_start:].dropna().shape[0])
+            storage_series_total+=1
+            eligible=usable>=180
+            storage_series_eligible+=int(eligible)
+            storage_series_quality.append({"reservoir":str(reservoir),"state":str(state),
+                "usable_daily_observations":usable,"eligible_180_days":bool(eligible)})
     status={"status":"success","retrieved_at_utc":datetime.now(timezone.utc).isoformat(),
       "catalogue_datasets_discovered":len(datasets),"datasets_loaded":successful,
       "records_this_run":len(fresh),"records_retained":len(combined),
       "reservoir_series":int(combined[["reservoir","state","metric"]].drop_duplicates().shape[0]),
+      "storage_series_total":storage_series_total,
+      "storage_series_eligible_180_days":storage_series_eligible,
+      "storage_series_eligible_share_pct":round(100*storage_series_eligible/storage_series_total,1) if storage_series_total else 0.0,
+      "storage_series_quality":storage_series_quality,
       "latest_observation":str(pd.to_datetime(fresh.date).max().date()),
       "source":"NWDP public dataset catalogue; individual dataset/resource provenance retained",
       "details":report}
