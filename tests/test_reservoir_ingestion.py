@@ -1,7 +1,7 @@
 import unittest
 import pandas as pd
 
-from pipeline.fetch_nwdp_reservoirs import standardise, canonical_state, state_from_title, canonicalise_state_column
+from pipeline.fetch_nwdp_reservoirs import standardise, canonical_state, state_from_title, canonicalise_state_column, build_quality_audit
 
 
 class ReservoirIngestionTests(unittest.TestCase):
@@ -74,6 +74,20 @@ class ReservoirIngestionTests(unittest.TestCase):
         states = canonicalise_state_column(frame).tolist()
         self.assertEqual(states, ["Andhra Pradesh", "Odisha", "Madhya Pradesh", "Madhya Pradesh"])
 
+
+    def test_quality_audit_excludes_future_dated_observations(self):
+        frame = pd.DataFrame({
+            "date": ["2026-12-07", "2026-12-08"],
+            "value": [100.0, 101.0],
+            "state": ["Andhra Pradesh", "Andhra Pradesh"],
+            "reservoir": ["Test Dam", "Test Dam"],
+            "metric": ["level", "level"],
+            "unit": ["metres", "metres"],
+        })
+        audit, summary = build_quality_audit(frame, as_of="2026-12-07")
+        self.assertEqual(summary["future_dated_observations_excluded"], 1)
+        self.assertEqual(int(audit.iloc[0]["observation_count"]), 1)
+        self.assertEqual(audit.iloc[0]["last_observation"], "2026-12-07")
 
 if __name__ == "__main__":
     unittest.main()
