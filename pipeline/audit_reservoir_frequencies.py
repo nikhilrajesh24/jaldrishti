@@ -24,8 +24,8 @@ SOURCES = [
 FREQUENCIES = {
     "daily": ("D", 180),
     "weekly": ("W-SUN", 52),
-    "monthly": ("ME", 24),
-    "yearly": ("YE", 8),
+    "monthly": ("M", 24),
+    "yearly": ("Y", 8),
 }
 
 
@@ -39,11 +39,17 @@ def load_source(path: Path) -> pd.DataFrame:
         for name in names:
             if name in lower:
                 return lower[name]
+        for name in names:
+            for key, original in lower.items():
+                if name in key:
+                    return original
         return None
 
     date_col = pick("date", "timestamp", "observation date", "datetime", "data acquisition time")
-    name_col = pick("reservoir", "reservoir name", "station", "station name", "dam name", "site name")
-    value_col = pick("value", "storage", "live storage", "reservoir storage", "water level", "level")
+    name_col = pick("reservoir name", "station name", "station", "reservoir", "dam name", "site name")
+    value_col = pick("value", "manual daily reservoir storage", "reservoir storage", "live storage",
+                     "storage mcm", "storage bcm", "manual daily reservoir water level",
+                     "reservoir water level", "water level", "level")
     if not (date_col and name_col and value_col):
         return pd.DataFrame()
 
