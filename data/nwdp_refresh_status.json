@@ -1,10 +1,10 @@
 {
   "status": "success",
-  "retrieved_at_utc": "2026-12-07T12:06:48.479338+00:00",
+  "retrieved_at_utc": "2026-12-07T12:13:45.231963+00:00",
   "catalogue_datasets_discovered": 72,
   "datasets_loaded": 9,
   "records_this_run": 471381,
-  "records_retained": 471381,
+  "records_retained": 795032,
   "reservoir_series": 93,
   "latest_observation": "2026-12-07",
   "source": "NWDP public dataset catalogue; individual dataset/resource provenance retained",
