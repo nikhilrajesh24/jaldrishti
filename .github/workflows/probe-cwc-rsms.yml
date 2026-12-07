@@ -1,0 +1,30 @@
+name: Probe CWC RSMS public access
+
+on:
+  pull_request:
+    paths:
+      - 'pipeline/probe_cwc_rsms.py'
+      - '.github/workflows/probe-cwc-rsms.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install probe dependencies
+        run: python -m pip install requests beautifulsoup4
+      - name: Probe public CWC RSMS portal
+        run: python pipeline/probe_cwc_rsms.py
+      - name: Upload diagnostic
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cwc-rsms-access-probe
+          path: cwc_rsms_probe.json
