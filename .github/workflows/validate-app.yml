@@ -6,21 +6,22 @@ on:
       - 'app.py'
       - 'pipeline/**'
       - 'requirements.txt'
+      - 'runtime.txt'
       - '.github/workflows/validate-app.yml'
   workflow_dispatch:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - name: Check Python syntax
-        run: |
-          python -m py_compile app.py pipeline/*.py
-      - name: Install validation dependency
-        run: python -m pip install pandas
+        run: python -m py_compile app.py pipeline/*.py
+      - name: Install app dependencies
+        run: python -m pip install -r requirements.txt
       - name: Validate national data snapshot
         run: |
           python - <<'PY'
@@ -39,4 +40,15 @@ jobs:
           report = json.loads(status.read_text(encoding="utf-8"))
           assert report.get("status") == "success", "Latest national refresh is not successful"
           print(f"Snapshot schema OK; sample rows={len(frame)}")
+          PY
+      - name: Execute Streamlit app script
+        env:
+          STREAMLIT_SERVER_HEADLESS: 'true'
+        run: |
+          python - <<'PY'
+          from streamlit.testing.v1 import AppTest
+          app = AppTest.from_file("app.py", default_timeout=150).run()
+          if app.exception:
+              raise AssertionError("\n".join(str(item.message) for item in app.exception))
+          print("Streamlit app script completed without uncaught exceptions.")
           PY
