@@ -74,6 +74,8 @@ def state_from_title(title: str) -> str:
 
 def canonical_state(value: object, state_hint: str = "") -> str:
     raw = str(value or "").strip()
+    if re.fullmatch(r"\d+\.0+", raw):
+        raw = raw.split(".", 1)[0]
     if raw.lower() in {"", "nan", "none", "null", "reservoir", "not specified", "unknown"}:
         return state_hint or "Not specified"
     if raw.isdigit():
@@ -86,7 +88,7 @@ def canonical_state(value: object, state_hint: str = "") -> str:
 
 def canonicalise_state_column(frame: pd.DataFrame) -> pd.Series:
     """Vectorised state canonicalisation for large historical snapshots."""
-    raw = frame.get("state", pd.Series([""] * len(frame), index=frame.index)).fillna("").astype(str).str.strip()
+    raw = frame.get("state", pd.Series([""] * len(frame), index=frame.index)).fillna("").astype(str).str.strip().str.replace(r"\.0+$", "", regex=True)
     mapped = raw.map(STATE_CODE_MAP)
     canonical = mapped.fillna(raw)
     source = frame.get("source_dataset", pd.Series([""] * len(frame), index=frame.index)).fillna("").astype(str)
