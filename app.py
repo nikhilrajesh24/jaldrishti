@@ -377,6 +377,13 @@ def load_national_snapshot():
 bundled = pd.DataFrame()
 live_data, live_status = load_live_cwc_data()
 national_data = load_national_snapshot()
+national_status = {}
+if os.path.exists("data/nwdp_refresh_status.json"):
+    try:
+        with open("data/nwdp_refresh_status.json", "r", encoding="utf-8") as status_file:
+            national_status = json.load(status_file)
+    except Exception:
+        national_status = {}
 parts = [x for x in [national_data, live_data] if not x.empty]
 all_data = pd.concat(parts, ignore_index=True) if parts else pd.DataFrame()
 if not all_data.empty:
@@ -420,6 +427,10 @@ m4.metric("Latest observation in files", latest_overall)
 
 st.info("Reservoir observations are refreshed from official NWDP CWC CSV resources when available, without silently substituting bundled historical samples. CWC national reservoir bulletins are published weekly; this is not a minute-by-minute telemetry feed. Storage (MCM) and water level (metres) remain separate measures.")
 with st.expander("Official data refresh status", expanded=False):
+    if national_status:
+        st.json(national_status)
+    else:
+        st.warning("No successful India-wide NWDP catalogue refresh report is present yet. Run the GitHub Actions workflow.")
     st.dataframe(live_status, hide_index=True, use_container_width=True)
     st.caption("The NWDP dataset page identifies these CWC resources as CSV/API data and records its latest metadata update. Actual observation dates are displayed separately from metadata update dates.")
 
