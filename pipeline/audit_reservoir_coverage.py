@@ -6,7 +6,7 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from pipeline.fetch_nwdp_reservoirs import OUT, AUDIT, build_quality_audit, canonical_state, state_from_title
+from pipeline.fetch_nwdp_reservoirs import OUT, AUDIT, build_quality_audit, canonicalise_state_column
 
 def main():
     if not OUT.exists():
@@ -18,10 +18,7 @@ def main():
         raise ValueError(f"Snapshot missing columns: {sorted(missing)}")
     if "source_dataset" not in frame:
         frame["source_dataset"] = "NWDP national snapshot"
-    frame["state"] = frame.apply(
-        lambda row: canonical_state(row.get("state", ""), state_from_title(str(row.get("source_dataset", "")))),
-        axis=1,
-    )
+    frame["state"] = canonicalise_state_column(frame)
     frame["date"] = pd.to_datetime(frame["date"], errors="coerce", dayfirst=True)
     frame["value"] = pd.to_numeric(frame["value"], errors="coerce")
     audit, summary = build_quality_audit(frame)
