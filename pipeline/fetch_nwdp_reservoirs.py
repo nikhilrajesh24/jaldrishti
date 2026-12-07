@@ -1,188 +1,388 @@
-"""Discover and ingest India-wide reservoir datasets from NWDP's public catalogue.
+"""Discover and ingest reservoir observations from NWDP.
 
-The portal is federated: datasets can be published by CWC and state agencies.
-This discovers all catalogue entries whose title/description identify reservoir
-observations, downloads CSV resources, and preserves dataset/resource provenance.
-It does not pretend the result is a uniform national telemetry feed.
+Storage, water level and discharge remain separate variables with explicit units.
+The output preserves source provenance and canonicalises state names before
+deduplication. Discharge is ingested for future hydrological analysis but is
+not treated as reservoir storage or used as a forecast target in the app.
 """
 from __future__ import annotations
-import io, json, re, time
+
+import io
+import json
+import re
+import time
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urljoin, urlparse, unquote
+from urllib.parse import urljoin, urlparse
 
 import pandas as pd
 import requests
 from bs4 import BeautifulSoup
 
-ROOT=Path(__file__).resolve().parents[1]
-DATA=ROOT/"data"; DATA.mkdir(exist_ok=True)
-OUT=DATA/"india_reservoir_observations.csv.gz"
-STATUS=DATA/"nwdp_refresh_status.json"
-BASE="https://nwdp.nwic.gov.in"
-HEAD={"User-Agent":"JalDrishti/1.0 (academic public-data research)"}
-S=requests.Session(); S.headers.update(HEAD)
-KEY=re.compile(r"reservoir|dam storage|reservoir storage|reservoir level",re.I)
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data"
+DATA.mkdir(exist_ok=True)
+OUT = DATA / "india_reservoir_observations.csv.gz"
+STATUS = DATA / "nwdp_refresh_status.json"
+AUDIT = DATA / "reservoir_coverage_audit.csv"
+BASE = "https://nwdp.nwic.gov.in"
+HEAD = {"User-Agent": "JalDrishti/1.0 (academic public-data research)"}
+SESSION = requests.Session()
+SESSION.headers.update(HEAD)
+KEY = re.compile(r"reservoir|dam storage|reservoir storage|reservoir level|reservoir discharge", re.I)
 
-def get(url,timeout=45):
-    r=S.get(url,timeout=timeout); r.raise_for_status(); return r
+# Local Government Directory state/UT codes used by NWDP.
+STATE_CODE_MAP = {
+    "2": "Himachal Pradesh", "3": "Punjab", "5": "Uttarakhand",
+    "6": "Haryana", "8": "Rajasthan", "9": "Uttar Pradesh",
+    "10": "Bihar", "11": "Sikkim", "12": "Arunachal Pradesh",
+    "13": "Nagaland", "14": "Manipur", "15": "Mizoram",
+    "16": "Tripura", "17": "Meghalaya", "18": "Assam",
+    "19": "West Bengal", "20": "Jharkhand", "21": "Odisha",
+    "22": "Chhattisgarh", "23": "Madhya Pradesh", "24": "Gujarat",
+    "27": "Maharashtra", "28": "Andhra Pradesh", "29": "Karnataka",
+    "30": "Goa", "32": "Kerala", "33": "Tamil Nadu", "36": "Telangana",
+}
+STATE_NAMES = sorted(set(STATE_CODE_MAP.values()), key=len, reverse=True)
 
-def discover_dataset_pages():
-    found={}
-    for page in range(1,31):
-        url=f"{BASE}/dataset/?page={page}"
-        try: soup=BeautifulSoup(get(url).text,"html.parser")
-        except Exception as e:
-            print("Catalogue page error",page,str(e)[:160]); continue
-        for a in soup.find_all("a",href=True):
-            href=urljoin(BASE,a["href"])
-            label=" ".join(a.get_text(" ",strip=True).split())
-            if "/dataset/" in urlparse(href).path and KEY.search(label) and href.rstrip("/")!=url.rstrip("/"):
-                found[href.split("?")[0]]=label
-    # Search result pages may expose direct links to relevant state datasets.
-    for term in ("reservoir","reservoir storage","reservoir level"):
+
+def normalise_header(value: object) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", str(value).lower()).strip()
+
+
+def get(url: str, timeout: int = 45):
+    response = SESSION.get(url, timeout=timeout)
+    response.raise_for_status()
+    return response
+
+
+def state_from_title(title: str) -> str:
+    for state in STATE_NAMES:
+        if re.search(r"\b" + re.escape(state) + r"\b", title, re.I):
+            return state
+    return ""
+
+
+def canonical_state(value: object, state_hint: str = "") -> str:
+    raw = str(value or "").strip()
+    if raw.lower() in {"", "nan", "none", "null", "reservoir", "not specified", "unknown"}:
+        return state_hint or "Not specified"
+    if raw.isdigit():
+        return STATE_CODE_MAP.get(raw, state_hint or "Not specified")
+    for state in STATE_NAMES:
+        if raw.casefold() == state.casefold():
+            return state
+    return state_hint or raw.title()
+
+
+def discover_dataset_pages() -> dict[str, str]:
+    found: dict[str, str] = {}
+    for page in range(1, 31):
+        url = f"{BASE}/dataset/?page={page}"
         try:
-            soup=BeautifulSoup(get(f"{BASE}/dataset/?q={requests.utils.quote(term)}").text,"html.parser")
-            for a in soup.find_all("a",href=True):
-                href=urljoin(BASE,a["href"]); label=" ".join(a.get_text(" ",strip=True).split())
+            soup = BeautifulSoup(get(url).text, "html.parser")
+        except Exception as exc:
+            print("Catalogue page error", page, str(exc)[:160])
+            continue
+        for anchor in soup.find_all("a", href=True):
+            href = urljoin(BASE, anchor["href"])
+            label = " ".join(anchor.get_text(" ", strip=True).split())
+            if "/dataset/" in urlparse(href).path and KEY.search(label) and href.rstrip("/") != url.rstrip("/"):
+                found[href.split("?")[0]] = label
+    for term in ("reservoir", "reservoir storage", "reservoir level", "reservoir discharge"):
+        try:
+            soup = BeautifulSoup(get(f"{BASE}/dataset/?q={requests.utils.quote(term)}").text, "html.parser")
+            for anchor in soup.find_all("a", href=True):
+                href = urljoin(BASE, anchor["href"])
+                label = " ".join(anchor.get_text(" ", strip=True).split())
                 if "/dataset/" in urlparse(href).path and KEY.search(label):
-                    found[href.split("?")[0]]=label
-        except Exception: pass
+                    found[href.split("?")[0]] = label
+        except Exception:
+            pass
     return found
 
-def dataset_resources(url):
-    soup=BeautifulSoup(get(url).text,"html.parser")
-    title=soup.title.get_text(" ",strip=True) if soup.title else url.rstrip("/").split("/")[-1]
-    desc=" ".join((soup.get_text(" ",strip=True) or "").split())[:1200]
-    resources=[]
-    for a in soup.find_all("a",href=True):
-        href=urljoin(url,a["href"]); label=" ".join(a.get_text(" ",strip=True).split())
-        low=(href+" "+label).lower()
-        if any(ext in low for ext in (".csv",".xlsx",".xls",".json")) or "download" in low:
+
+def dataset_resources(url: str):
+    soup = BeautifulSoup(get(url).text, "html.parser")
+    title = soup.title.get_text(" ", strip=True) if soup.title else url.rstrip("/").split("/")[-1]
+    description = " ".join((soup.get_text(" ", strip=True) or "").split())[:1600]
+    resources = []
+    for anchor in soup.find_all("a", href=True):
+        href = urljoin(url, anchor["href"])
+        label = " ".join(anchor.get_text(" ", strip=True).split())
+        low = (href + " " + label).lower()
+        if any(ext in low for ext in (".csv", ".xlsx", ".xls", ".json")) or "download" in low:
             if urlparse(href).netloc.endswith("nwic.gov.in"):
-                resources.append((href,label))
-    # Remove duplicates; keep downloadable resources.
-    return title,desc,list(dict.fromkeys(resources))
+                resources.append((href, label))
+    return title, description, list(dict.fromkeys(resources))
 
-def read_resource(url):
-    r=get(url,timeout=90)
-    ctype=r.headers.get("Content-Type","").lower()
-    if "json" in ctype or url.lower().endswith(".json"):
-        obj=r.json()
-        if isinstance(obj,list): return pd.DataFrame(obj)
-        if isinstance(obj,dict):
-            for k in ("data","records","result","results"):
-                if isinstance(obj.get(k),list): return pd.DataFrame(obj[k])
+
+def read_resource(url: str) -> pd.DataFrame:
+    response = get(url, timeout=90)
+    content_type = response.headers.get("Content-Type", "").lower()
+    if "json" in content_type or url.lower().endswith(".json"):
+        obj = response.json()
+        if isinstance(obj, list):
+            return pd.DataFrame(obj)
+        if isinstance(obj, dict):
+            for key in ("data", "records", "result", "results"):
+                if isinstance(obj.get(key), list):
+                    return pd.DataFrame(obj[key])
         raise ValueError("JSON resource did not contain a tabular record list")
-    if url.lower().endswith((".xlsx",".xls")) or "spreadsheet" in ctype:
-        return pd.read_excel(io.BytesIO(r.content))
-    try: return pd.read_csv(io.BytesIO(r.content),low_memory=False)
-    except Exception: return pd.read_csv(io.BytesIO(r.content),encoding="latin-1",low_memory=False)
+    if url.lower().endswith((".xlsx", ".xls")) or "spreadsheet" in content_type:
+        return pd.read_excel(io.BytesIO(response.content))
+    try:
+        return pd.read_csv(io.BytesIO(response.content), low_memory=False)
+    except Exception:
+        return pd.read_csv(io.BytesIO(response.content), encoding="latin-1", low_memory=False)
 
-def standardise(df,dataset,resource,state_hint=""):
-    cols={re.sub(r"[^a-z0-9]+"," ",str(c).lower()).strip():c for c in df.columns}
-    def col(patterns):
-        # Prefer exact header matches before substring matches. In particular,
-        # "State" must win over "State LGD Code".
-        for p in patterns:
-            if p in cols: return cols[p]
-        for p in patterns:
-            for k,v in cols.items():
-                if p in k: return v
-        return None
-    d=col(["data acquisition time","observation date","date time","datetime","timestamp","date"])
-    stn=col(["reservoir name","station name","station","reservoir","dam name","site name"])
-    val=col(["reservoir storage","live storage","storage mcm","storage bcm","water level","reservoir level","level m"])
-    if not d or not stn or not val: raise ValueError(f"Unrecognised schema: {list(df.columns)[:20]}")
-    name=str(val).lower()
-    metric="level" if "level" in name else "storage"
-    unit="metres" if metric=="level" else "MCM"
-    statecol=col(["state name","state"])
-    timestamp=pd.to_datetime(df[d],errors="coerce",dayfirst=True)
-    valnum=pd.to_numeric(df[val].astype(str).str.replace(",","",regex=False),errors="coerce")
-    if metric=="storage" and "bcm" in name:
-        valnum=valnum*1000.0
-    out=pd.DataFrame({"timestamp":timestamp,"date":timestamp.dt.floor("D"),
-      "reservoir":df[stn].astype(str).str.strip(),
-      "state":df[statecol].astype(str).str.strip() if statecol else state_hint,
-      "value":valnum,"metric":metric,"unit":unit,"source_dataset":dataset,
-      "source_resource":resource,"retrieved_at_utc":datetime.now(timezone.utc).isoformat()})
-    out=out.dropna(subset=["timestamp","value"])
-    out=out[out.reservoir.ne("") & out.reservoir.ne("nan")]
-    # For multiple readings per day, retain the last chronological reading.
-    out=(out.sort_values("timestamp")
-         .groupby(["date","reservoir","state","metric","unit","source_dataset","source_resource"],as_index=False)
-         .tail(1).drop(columns=["timestamp"]))
+
+def find_column(columns, exact: list[str], contains: list[str]):
+    lookup = {normalise_header(col): col for col in columns}
+    for candidate in exact:
+        if candidate in lookup:
+            return lookup[candidate]
+    for candidate in contains:
+        for key, original in lookup.items():
+            if candidate in key:
+                return original
+    return None
+
+
+def metric_and_unit(value_column: object, dataset_title: str, resource_url: str):
+    header = normalise_header(value_column)
+    context = (dataset_title + " " + resource_url).lower()
+    if "discharge" in header or "discharge" in context:
+        unit = "m3/s" if any(x in header for x in ("cumec", "m3 s", "m3 sec", "cms")) else ""
+        return "discharge", unit
+    if "level" in header or "water level" in context:
+        return "level", "metres"
+    if any(x in header for x in ("storage", "capacity")) or "storage" in context:
+        if "bcm" in header:
+            return "storage", "BCM"
+        return "storage", "MCM"
+    return "", ""
+
+
+def standardise(df: pd.DataFrame, dataset: str, resource: str, state_hint: str = "") -> pd.DataFrame:
+    # A BOM can survive in the first CSV column name.
+    df = df.copy()
+    df.columns = [str(c).replace("\ufeff", "").strip() for c in df.columns]
+    date_col = find_column(df.columns,
+        ["data acquisition time", "observation date", "date time", "datetime", "timestamp", "date"],
+        ["data acquisition time", "observation date", "datetime", "timestamp", "date"])
+    station_col = find_column(df.columns,
+        ["reservoir name", "station name", "station", "reservoir", "dam name", "site name"],
+        ["reservoir name", "station name", "station", "reservoir", "dam name", "site name"])
+    value_col = find_column(df.columns,
+        ["manual daily reservoir storage mcm", "manual daily reservoir water level m",
+         "reservoir storage mcm", "live storage mcm", "reservoir discharge cumecs",
+         "discharge cumecs", "water level m", "reservoir level m"],
+        ["reservoir discharge", "discharge", "reservoir storage", "live storage",
+         "storage mcm", "storage bcm", "water level", "reservoir level", "level m"])
+    if not date_col or not station_col or not value_col:
+        raise ValueError(f"Unrecognised observation schema: {list(df.columns)[:35]}")
+    metric, unit = metric_and_unit(value_col, dataset, resource)
+    if not metric:
+        raise ValueError(f"Could not identify metric/unit from value column: {value_col}")
+
+    state_col = find_column(df.columns, ["state", "state name"], ["state name", "state"])
+    state_code_col = find_column(df.columns, ["state lgd code", "state code"], ["state lgd code", "state code"])
+    raw_state = df[state_col] if state_col else pd.Series([""] * len(df), index=df.index)
+    raw_code = df[state_code_col] if state_code_col else pd.Series([""] * len(df), index=df.index)
+    states = []
+    codes = []
+    for value, code in zip(raw_state, raw_code):
+        state = canonical_state(value, state_hint)
+        code_text = str(code).strip()
+        if state == "Not specified" and code_text.isdigit():
+            state = canonical_state(code_text, state_hint)
+        if not code_text.isdigit() and str(value).strip().isdigit():
+            code_text = str(value).strip()
+        if not code_text.isdigit():
+            reverse = {v: k for k, v in STATE_CODE_MAP.items()}
+            code_text = reverse.get(state, "")
+        states.append(state)
+        codes.append(code_text if code_text.isdigit() else "")
+
+    timestamp = pd.to_datetime(df[date_col], errors="coerce", dayfirst=True)
+    values = pd.to_numeric(df[value_col].astype(str).str.replace(",", "", regex=False), errors="coerce")
+    if metric == "storage" and unit == "BCM":
+        values = values * 1000.0
+        unit = "MCM"
+    elif metric == "discharge" and not unit:
+        # Unit must be explicit; never assume cumecs for an ambiguous discharge column.
+        raise ValueError(f"Discharge unit is not explicit in header: {value_col}")
+
+    out = pd.DataFrame({
+        "timestamp": timestamp,
+        "date": timestamp.dt.floor("D"),
+        "reservoir": df[station_col].astype(str).str.strip().str.replace(r"\s+", " ", regex=True),
+        "state": states,
+        "state_lgd_code": codes,
+        "value": values,
+        "metric": metric,
+        "unit": unit,
+        "source_dataset": dataset,
+        "source_resource": resource,
+        "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
+    }).dropna(subset=["timestamp", "value"])
+    out = out[out["reservoir"].ne("") & out["reservoir"].str.lower().ne("nan")]
+    out = out[out["value"].map(lambda x: pd.notna(x) and abs(float(x)) < 1e12)]
+    # For multiple intraday readings from one resource, keep the last timestamp.
+    out = (out.sort_values("timestamp")
+        .groupby(["date", "reservoir", "state", "metric", "unit", "source_dataset", "source_resource"], as_index=False)
+        .tail(1).drop(columns=["timestamp"]))
     return out
 
-def main():
-    datasets=discover_dataset_pages()
-    records=[]; report=[]; successful=0
-    for url,label in datasets.items():
-        try:
-            title,desc,resources=dataset_resources(url)
-            relevant=KEY.search(title+" "+desc)
-            if not relevant: continue
-            csvs=[x for x in resources if any(ext in x[0].lower() for ext in (".csv",".xlsx",".xls",".json")) or "download" in x[1].lower()]
-            ds_count=0; errors=[]
-            for resource,rlabel in csvs[:8]:
-                try:
-                    frame=read_resource(resource)
-                    state_match=re.search(r"\b(Arunachal Pradesh|Himachal Pradesh|Andhra Pradesh|Madhya Pradesh|Uttar Pradesh|Chhattisgarh|Maharashtra|Uttarakhand|West Bengal|Tamil Nadu|Jharkhand|Karnataka|Meghalaya|Rajasthan|Telangana|Nagaland|Gujarat|Haryana|Manipur|Mizoram|Tripura|Kerala|Odisha|Punjab|Sikkim|Assam|Bihar|Goa)\b",title,re.I)
-                    clean=standardise(frame,title,resource,state_match.group(1).title() if state_match else "")
-                    if not clean.empty:
-                        records.append(clean); ds_count+=len(clean)
-                except Exception as e: errors.append(str(e)[:180])
-            if ds_count: successful+=1
-            report.append({"dataset":title,"url":url,"resources_found":len(resources),"records_loaded":ds_count,"errors":"; ".join(errors[:3])})
-            time.sleep(.15)
-        except Exception as e:
-            report.append({"dataset":label,"url":url,"records_loaded":0,"errors":str(e)[:250]})
-    if not records:
-        status={"status":"failed","retrieved_at_utc":datetime.now(timezone.utc).isoformat(),"datasets_discovered":len(datasets),
-          "datasets_loaded":0,"records_loaded":0,"message":"No reservoir dataset produced a recognised observation table. Existing snapshot was not overwritten.","details":report}
-        STATUS.write_text(json.dumps(status,indent=2),encoding="utf-8")
-        raise RuntimeError(status["message"])
-    fresh=pd.concat(records,ignore_index=True)
-    if OUT.exists():
-        old=pd.read_csv(OUT,low_memory=False,compression="gzip")
-        combined=pd.concat([old,fresh],ignore_index=True).drop_duplicates(["date","reservoir","state","metric","unit","source_dataset"],keep="last")
-    else: combined=fresh
-    combined.to_csv(OUT,index=False,compression="gzip")
-    # Quantify forecast readiness per reservoir storage series, rather than
-    # treating the national row count as evidence of usable daily history.
-    storage_rows=combined[combined["metric"].eq("storage")].copy()
-    storage_series_total=0
-    storage_series_eligible=0
-    storage_series_quality=[]
-    if not storage_rows.empty:
-        storage_rows["date"]=pd.to_datetime(storage_rows["date"],errors="coerce").dt.floor("D")
-        storage_rows=storage_rows.dropna(subset=["date","value"])
-        storage_rows=(storage_rows.sort_values("retrieved_at_utc")
-                      .drop_duplicates(["reservoir","state","date"],keep="last"))
-        for (reservoir,state),group in storage_rows.groupby(["reservoir","state"]):
-            daily=(group.groupby("date")["value"].last().sort_index().asfreq("D"))
-            filled=daily.interpolate(limit=3,limit_area="inside")
-            gaps=filled.isna().to_numpy().nonzero()[0]
-            segment_start=int(gaps[-1]+1) if len(gaps) else 0
-            usable=int(filled.iloc[segment_start:].dropna().shape[0])
-            storage_series_total+=1
-            eligible=usable>=180
-            storage_series_eligible+=int(eligible)
-            storage_series_quality.append({"reservoir":str(reservoir),"state":str(state),
-                "usable_daily_observations":usable,"eligible_180_days":bool(eligible)})
-    status={"status":"success","retrieved_at_utc":datetime.now(timezone.utc).isoformat(),
-      "catalogue_datasets_discovered":len(datasets),"datasets_loaded":successful,
-      "records_this_run":len(fresh),"records_retained":len(combined),
-      "reservoir_series":int(combined[["reservoir","state","metric"]].drop_duplicates().shape[0]),
-      "storage_series_total":storage_series_total,
-      "storage_series_eligible_180_days":storage_series_eligible,
-      "storage_series_eligible_share_pct":round(100*storage_series_eligible/storage_series_total,1) if storage_series_total else 0.0,
-      "storage_series_quality":storage_series_quality,
-      "latest_observation":str(pd.to_datetime(fresh.date).max().date()),
-      "source":"NWDP public dataset catalogue; individual dataset/resource provenance retained",
-      "details":report}
-    STATUS.write_text(json.dumps(status,indent=2),encoding="utf-8")
-    print(json.dumps(status,indent=2))
 
-if __name__=="__main__": main()
+def load_existing_snapshot() -> pd.DataFrame:
+    if not OUT.exists():
+        return pd.DataFrame()
+    old = pd.read_csv(OUT, compression="gzip", low_memory=False)
+    for col, default in [
+        ("state_lgd_code", ""), ("source_dataset", "Existing NWDP snapshot"),
+        ("source_resource", ""), ("retrieved_at_utc", ""),
+        ("unit", "not specified"), ("metric", "unknown"),
+    ]:
+        if col not in old:
+            old[col] = default
+    old["state"] = old.apply(lambda r: canonical_state(r.get("state", ""), state_from_title(str(r.get("source_dataset", "")))), axis=1)
+    old["state_lgd_code"] = old["state_lgd_code"].fillna("").astype(str)
+    old["date"] = pd.to_datetime(old["date"], errors="coerce", dayfirst=True).dt.floor("D")
+    old["value"] = pd.to_numeric(old["value"], errors="coerce")
+    old["metric"] = old["metric"].astype(str).str.lower().str.strip()
+    old["unit"] = old["unit"].astype(str).str.strip()
+    old["reservoir"] = old["reservoir"].astype(str).str.strip().str.replace(r"\s+", " ", regex=True)
+    return old
+
+
+def build_quality_audit(frame: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
+    rows = []
+    today = pd.Timestamp.now(tz="UTC").tz_localize(None).normalize()
+    valid = frame.dropna(subset=["date", "value"]).copy()
+    for (state, reservoir, metric, unit), group in valid.groupby(["state", "reservoir", "metric", "unit"]):
+        daily = group.groupby("date")["value"].last().sort_index()
+        first, last = daily.index.min(), daily.index.max()
+        age = max(0, int((today - last.normalize()).days))
+        span_days = max(1, int((last - first).days) + 1)
+        density = min(1.0, len(daily) / span_days)
+        gaps = daily.index.to_series().diff().dt.days.dropna()
+        max_gap = int(gaps.max()) if not gaps.empty else 0
+        daily_count = int(len(daily))
+        monthly = daily.resample("ME").last().dropna()
+        weekly = daily.resample("W-SUN").last().dropna()
+        rows.append({
+            "state": state, "reservoir": reservoir, "metric": metric, "unit": unit,
+            "first_observation": first.date().isoformat(),
+            "last_observation": last.date().isoformat(),
+            "observation_count": daily_count,
+            "observation_density": round(float(density), 3),
+            "max_gap_days": max_gap,
+            "latest_observation_age_days": age,
+            "fresh_within_14_days": bool(age <= 14),
+            "monthly_periods": int(len(monthly)),
+            "weekly_periods": int(len(weekly)),
+            "statistical_monthly_eligible": bool(len(monthly) >= 18),
+            "ml_monthly_eligible": bool(len(monthly) >= 36),
+            "dl_monthly_eligible": bool(len(monthly) >= 60),
+            "statistical_weekly_eligible": bool(len(weekly) >= 26),
+            "ml_weekly_eligible": bool(len(weekly) >= 52),
+            "dl_weekly_eligible": bool(len(weekly) >= 104),
+        })
+    audit = pd.DataFrame(rows).sort_values(["state", "metric", "reservoir"]) if rows else pd.DataFrame()
+    storage = audit[audit["metric"].eq("storage")] if not audit.empty else audit
+    summary = {
+        "series_total": int(len(audit)),
+        "storage_series_total": int(len(storage)),
+        "storage_series_with_180_observations": int((storage["observation_count"] >= 180).sum()) if not storage.empty else 0,
+        "storage_series_fresh_within_14_days": int(storage["fresh_within_14_days"].sum()) if not storage.empty else 0,
+        "storage_monthly_statistical_eligible": int(storage["statistical_monthly_eligible"].sum()) if not storage.empty else 0,
+        "storage_monthly_ml_eligible": int(storage["ml_monthly_eligible"].sum()) if not storage.empty else 0,
+        "storage_monthly_dl_eligible": int(storage["dl_monthly_eligible"].sum()) if not storage.empty else 0,
+        "metrics": {str(k): int(v) for k, v in valid["metric"].value_counts().to_dict().items()},
+        "states_with_storage": sorted(storage["state"].dropna().unique().tolist()) if not storage.empty else [],
+    }
+    return audit, summary
+
+
+def main():
+    datasets = discover_dataset_pages()
+    records, report = [], []
+    successful = 0
+    for url, label in datasets.items():
+        try:
+            title, description, resources = dataset_resources(url)
+            if not KEY.search(title + " " + description):
+                continue
+            state_hint = state_from_title(title + " " + label)
+            candidates = [item for item in resources if any(ext in item[0].lower() for ext in (".csv", ".xlsx", ".xls", ".json")) or "download" in item[1].lower()]
+            loaded, errors = 0, []
+            for resource, resource_label in candidates[:10]:
+                try:
+                    raw = read_resource(resource)
+                    clean = standardise(raw, title, resource, state_hint)
+                    if not clean.empty:
+                        records.append(clean)
+                        loaded += len(clean)
+                except Exception as exc:
+                    errors.append(str(exc)[:220])
+            if loaded:
+                successful += 1
+            report.append({
+                "dataset": title, "url": url, "resources_found": len(resources),
+                "records_loaded": loaded, "state_hint": state_hint,
+                "errors": "; ".join(errors[:4]),
+            })
+            time.sleep(0.15)
+        except Exception as exc:
+            report.append({"dataset": label, "url": url, "records_loaded": 0, "errors": str(exc)[:250]})
+
+    if not records:
+        status = {
+            "status": "failed", "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
+            "catalogue_datasets_discovered": len(datasets), "datasets_loaded": 0,
+            "records_loaded": 0,
+            "message": "No reservoir dataset produced a recognised observation table. Existing snapshot was not overwritten.",
+            "details": report,
+        }
+        STATUS.write_text(json.dumps(status, indent=2), encoding="utf-8")
+        raise RuntimeError(status["message"])
+
+    fresh = pd.concat(records, ignore_index=True)
+    old = load_existing_snapshot()
+    combined = pd.concat([old, fresh], ignore_index=True) if not old.empty else fresh.copy()
+    combined["state"] = combined.apply(
+        lambda r: canonical_state(r.get("state", ""), state_from_title(str(r.get("source_dataset", "")))),
+        axis=1,
+    )
+    combined["date"] = pd.to_datetime(combined["date"], errors="coerce", dayfirst=True).dt.floor("D")
+    combined["value"] = pd.to_numeric(combined["value"], errors="coerce")
+    combined = combined.dropna(subset=["date", "value"])
+    combined["reservoir_key"] = combined["reservoir"].astype(str).str.casefold().str.replace(r"[^a-z0-9]+", " ", regex=True).str.strip()
+    combined = combined.sort_values("retrieved_at_utc").drop_duplicates(
+        ["date", "reservoir_key", "state", "metric", "unit"], keep="last"
+    ).drop(columns=["reservoir_key"])
+    combined.to_csv(OUT, index=False, compression="gzip")
+
+    audit, summary = build_quality_audit(combined)
+    if not audit.empty:
+        audit.to_csv(AUDIT, index=False)
+    status = {
+        "status": "success",
+        "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
+        "catalogue_datasets_discovered": len(datasets),
+        "datasets_loaded_this_run": successful,
+        "records_this_run": int(len(fresh)),
+        "records_retained": int(len(combined)),
+        "latest_observation": str(pd.to_datetime(fresh["date"]).max().date()),
+        "source": "NWDP public dataset catalogue; CWC and state-agency resources with source provenance",
+        "quality_summary": summary,
+        "details": report,
+    }
+    STATUS.write_text(json.dumps(status, indent=2), encoding="utf-8")
+    print(json.dumps(status, indent=2))
+
+
+if __name__ == "__main__":
+    main()
