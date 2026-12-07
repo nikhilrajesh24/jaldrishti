@@ -171,16 +171,22 @@ def forecast_recurrent_nn(y, horizon, architecture="LSTM"):
     torch.manual_seed(42)
     torch.set_num_threads(1)
     values = y.astype(float).values
-    mean = float(np.mean(values))
-    scale = float(np.std(values)) or 1.0
-    z = (values - mean) / scale
-    X, target = [], []
-    for i in range(lookback, len(z)):
-        X.append(z[i-lookback:i])
+    X_raw, target_raw = [], []
+    for i in range(lookback, len(values)):
+        X_raw.append(values[i-lookback:i])
         # Predict the next-period change; adding it to the latest level makes recursive forecasts more stable.
-        target.append(z[i] - z[i-1])
-    X_t = torch.tensor(np.asarray(X), dtype=torch.float32).unsqueeze(-1)
-    y_t = torch.tensor(np.asarray(target), dtype=torch.float32).unsqueeze(-1)
+        target_raw.append(values[i] - values[i-1])
+    split=max(1,int(len(X_raw)*0.85))
+    # Fit scaling only on the inner training segment; do not let the early-stopping
+    # validation tail influence preprocessing statistics.
+    scale_cutoff=min(len(values),lookback+split)
+    mean=float(np.mean(values[:scale_cutoff]))
+    scale=float(np.std(values[:scale_cutoff])) or 1.0
+    z=(values-mean)/scale
+    X=np.asarray([(window-mean)/scale for window in X_raw],dtype=float)
+    target=np.asarray(target_raw,dtype=float)/scale
+    X_t = torch.tensor(X, dtype=torch.float32).unsqueeze(-1)
+    y_t = torch.tensor(target, dtype=torch.float32).unsqueeze(-1)
 
     class SequenceNet(nn.Module):
         def __init__(self, kind):
@@ -195,7 +201,6 @@ def forecast_recurrent_nn(y, horizon, architecture="LSTM"):
     net = SequenceNet(architecture)
     optimizer = torch.optim.Adam(net.parameters(), lr=0.008, weight_decay=1e-4)
     loss_fn = nn.MSELoss()
-    split=max(1,int(len(X_t)*0.85))
     X_train,y_train=X_t[:split],y_t[:split]
     X_val,y_val=X_t[split:],y_t[split:]
     if len(X_val)==0:
@@ -305,15 +310,15 @@ def run_backtest(y,horizon,n_splits=4,frequency="monthly"):
     minimums=model_minimums(frequency)
     category_for={name:group for group,names in MODEL_GROUPS.items() for name in names}
     lookback=min(21,max(4,len(y)//5))
+    test_size=max(int(np.ceil(len(y)*0.20)),int(horizon))
+    development=y.iloc[:-test_size]
+    final_test=y.iloc[-test_size:]
     train_min={
         "Baseline":max((2*ACTIVE_SEASONAL_PERIOD if len(development)>=2*ACTIVE_SEASONAL_PERIOD else 2),horizon+2),
         "Statistical":max(12,horizon+8),
         "Machine learning":max(max(ACTIVE_LAGS)+25,horizon+12),
         "Deep learning":max(lookback+25,horizon+12),
     }
-    test_size=max(int(np.ceil(len(y)*0.20)),int(horizon))
-    development=y.iloc[:-test_size]
-    final_test=y.iloc[-test_size:]
     eligible_categories={c for c,n in minimums.items() if len(development)>=n}
     min_train=max([train_min[c] for c in eligible_categories],default=8)
     last_origin=len(development)-horizon
@@ -532,7 +537,7 @@ st.plotly_chart(history_fig,use_container_width=True)
 st.subheader("3. Compare forecasting approaches")
 horizon=st.radio("Forecast horizon",options=frequency_config[frequency]["horizons"],horizontal=True,
  format_func=lambda v:f"{v} {frequency_config[frequency]['unit']}")
-st.markdown("Models are compared using expanding-window validation on the first 80% of the series and a final chronological test period (the last 20%). The final test period is not used for model selection. Models are evaluated on identical validation origins and the same rolling-origin test period. Model settings are fixed in advance rather than tuned against the test set. Naïve benchmarks are included.")
+st.markdown("Models are compared using expanding-window validation on the first 80% of the series and a final chronological test period (the last 20%). Models are compared on identical expanding-window validation origins. The best approach/model is selected using validation RMSE; a separate final 20% rolling-origin test estimates generalisation. Hyperparameters are pre-specified for this project rather than tuned against the test set. Naïve benchmarks are included.")
 if st.button("Run model comparison",type="primary"):
     with st.spinner("Training eligible models on common historical test windows..."):
         results=run_backtest(y,int(horizon),n_splits=4,frequency=frequency)
@@ -545,20 +550,24 @@ if results is not None and st.session_state.get("comparison_key")==key and not r
     if evaluated.empty:
         st.warning("No model completed all common test windows. The eligibility table explains which approaches need more observations.")
     else:
-        family=evaluated.groupby("Approach",as_index=False).agg(**{"Mean Test RMSE":("Test RMSE","mean"),"Models evaluated":("Model","count")}).sort_values("Mean Test RMSE")
+        family=evaluated.groupby("Approach",as_index=False).agg(
+            **{"Mean Validation RMSE":("Validation RMSE","mean"),
+               "Mean Final-test RMSE":("Test RMSE","mean"),
+               "Models evaluated":("Model","count")}
+        ).sort_values("Mean Validation RMSE")
         best_family=family.iloc[0]
-        best_model=evaluated.sort_values("Test RMSE").iloc[0]
+        best_model=evaluated.sort_values("Validation RMSE").iloc[0]
         a,b=st.columns(2)
-        a.metric("Lowest average test RMSE",best_family["Approach"],f"{best_family['Mean Test RMSE']:.3f} {unit}")
-        b.metric("Best individual model",best_model["Model"],f"Test RMSE {best_model['Test RMSE']:.3f} {unit}")
+        a.metric("Selected approach (validation)",best_family["Approach"],f"Validation RMSE {best_family['Mean Validation RMSE']:.3f} {unit}")
+        b.metric("Selected model (validation)",best_model["Model"],f"Final-test RMSE {best_model['Test RMSE']:.3f} {unit}")
         st.dataframe(family.round(3),hide_index=True,use_container_width=True)
-        family_fig=px.bar(family,x="Approach",y="Mean Test RMSE",text_auto=".3f",title="Average final-test RMSE by approach")
+        family_fig=px.bar(family,x="Approach",y="Mean Validation RMSE",text_auto=".3f",title="Approach selection using validation RMSE")
         family_fig.update_layout(height=300,margin=dict(l=10,r=10,t=45,b=10),showlegend=False)
         st.plotly_chart(family_fig,use_container_width=True)
-        model_fig=px.bar(evaluated.sort_values("Test RMSE"),x="Model",y="Test RMSE",color="Approach",text_auto=".3f")
+        model_fig=px.bar(evaluated.sort_values("Test RMSE"),x="Model",y="Test RMSE",color="Approach",text_auto=".3f",title="Final-test performance (reported, not used for selection)")
         model_fig.update_layout(height=340,margin=dict(l=10,r=10,t=15,b=10))
         st.plotly_chart(model_fig,use_container_width=True)
-        st.info(f"For this reservoir, {best_family['Approach']} has the lowest average final-test RMSE. This is a result for the selected series and period, not proof that the approach is best for every state or reservoir.")
+        st.info(f"Validation selects {best_family['Approach']} and {best_model['Model']}. The final chronological test RMSE is reported separately as an estimate of generalisation; it is not used to select the winner.")
     st.dataframe(results.round(3),hide_index=True,use_container_width=True)
     with st.expander("How to interpret the metrics"):
         st.markdown(f"- **Validation RMSE ({unit}):** average error across expanding-window validation folds; used to assess model stability.\n- **Test RMSE ({unit}):** error on the final chronological period, kept out of model selection.\n- **MAE ({unit}):** average absolute error. **sMAPE (%):** relative error; interpret cautiously near zero.\n- The final test is evaluated in rolling-origin blocks; actual observations become available between blocks, but are never used to tune model settings.")
