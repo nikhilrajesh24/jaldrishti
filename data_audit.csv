@@ -1,0 +1,3 @@
+file,rows,reservoirs,stations,states,start,end,measure,missing_values
+reservior_water_level_manual_daily_cwc_mp_1970_2025.csv,494,1,Bargi Reservoir,Madhya Pradesh,2021-06-01 00:00:00,2021-06-21 13:00:00,Manual Daily Reservoir water level (m),0
+reservior_storage_manual_daily_cwc_od_1970_2025.csv,364,1,RENGALI,Odisha,2010-01-01 07:30:00,2010-12-30 07:30:00,Manual Daily Reservoir storage (mcm),0

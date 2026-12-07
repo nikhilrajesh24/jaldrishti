@@ -1,0 +1,1 @@
+Optional: create .streamlit/config.toml for theme settings. The app runs without it.

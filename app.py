@@ -1,0 +1,592 @@
+import io
+import os
+import warnings
+from datetime import timedelta
+
+import numpy as np
+import pandas as pd
+import plotly.express as px
+import plotly.graph_objects as go
+import requests
+import streamlit as st
+from sklearn.ensemble import RandomForestRegressor
+from xgboost import XGBRegressor
+from sklearn.metrics import mean_absolute_error, mean_squared_error
+
+warnings.filterwarnings("ignore")
+
+st.set_page_config(page_title="JalDrishti | Water Intelligence", page_icon="💧", layout="wide")
+
+NAVY = "#123047"
+TEAL = "#078A83"
+MUTED = "#667788"
+
+st.markdown("""
+<style>
+    .block-container {padding-top: 1.4rem; padding-bottom: 2rem; max-width: 1450px;}
+    [data-testid="stMetric"] {background:#F5F8FA; border:1px solid #E5EBEF; padding:14px 16px; border-radius:10px;}
+    .hero {background:linear-gradient(105deg,#123047,#176B70); padding:24px 28px; border-radius:14px; color:white; margin-bottom:18px;}
+    .hero h1 {color:white; margin:0 0 6px 0; font-size:2.1rem;}
+    .hero p {color:#D8E8EA; margin:0; font-size:1rem;}
+    .small-note {color:#667788; font-size:0.82rem;}
+    div[data-testid="stTabs"] button {font-weight:600;}
+</style>
+""", unsafe_allow_html=True)
+
+DATA_FILES = {
+    "Odisha · Rengali (storage)": ("data/reservior_storage_manual_daily_cwc_od_1970_2025.csv", "storage"),
+    "Madhya Pradesh · Bargi (water level)": ("data/reservior_water_level_manual_daily_cwc_mp_1970_2025.csv", "level"),
+}
+
+def read_csv_safely(file_or_path):
+    try:
+        return pd.read_csv(file_or_path)
+    except UnicodeDecodeError:
+        return pd.read_csv(file_or_path, encoding="latin-1")
+
+def standardise_cwc(df, source_name="Uploaded dataset"):
+    """Normalise CWC-style daily/hourly reservoir observations without conflating level and storage."""
+    cols = {str(c).strip().lower(): c for c in df.columns}
+    def find_col(candidates):
+        for candidate in candidates:
+            if candidate in cols:
+                return cols[candidate]
+        return None
+
+    date_col = find_col(["data acquisition time", "date", "observation date", "datetime", "timestamp"])
+    station_col = find_col(["station", "reservoir", "reservoir name", "station name"])
+    state_col = find_col(["state"])
+    value_col = find_col([
+        "manual daily reservoir storage (mcm)", "reservoir storage (mcm)",
+        "storage (mcm)", "storage", "manual daily reservoir water level (m)",
+        "reservoir water level (m)", "water level (m)", "water level"
+    ])
+    if not date_col or not station_col or not value_col:
+        raise ValueError("Could not identify date, station and measurement columns. Expected CWC-style columns such as 'Data Acquisition Time', 'Station' and a storage/level field.")
+
+    raw_value_col = str(value_col).lower()
+    metric = "storage" if ("storage" in raw_value_col or "mcm" in raw_value_col) else "level"
+    unit = "MCM" if metric == "storage" else "metres"
+    out = pd.DataFrame({
+        "date": pd.to_datetime(df[date_col], dayfirst=True, errors="coerce"),
+        "reservoir": df[station_col].astype(str).str.strip(),
+        "state": df[state_col].astype(str).str.strip() if state_col else "Not specified",
+        "value": pd.to_numeric(df[value_col], errors="coerce"),
+        "metric": metric,
+        "unit": unit,
+        "source": source_name
+    }).dropna(subset=["date", "value"])
+    out = out[out["reservoir"].ne("") & out["reservoir"].ne("nan")]
+    # Preserve daily reservoir series; hourly readings are reduced to the final valid reading per day.
+    out["date"] = out["date"].dt.floor("D")
+    out = (out.sort_values("date")
+              .groupby(["reservoir", "state", "date", "metric", "unit", "source"], as_index=False)["value"]
+              .last())
+    return out
+
+@st.cache_data(show_spinner=False)
+def load_bundled_data():
+    frames = []
+    for label, (path, _) in DATA_FILES.items():
+        if os.path.exists(path):
+            try:
+                frames.append(standardise_cwc(read_csv_safely(path), label))
+            except Exception:
+                pass
+    return pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+
+def get_weather(lat, lon, days=7):
+    url = "https://api.open-meteo.com/v1/forecast"
+    params = {
+        "latitude": lat, "longitude": lon,
+        "hourly": "temperature_2m,precipitation,precipitation_probability",
+        "forecast_days": min(days, 16), "timezone": "auto"
+    }
+    response = requests.get(url, params=params, timeout=20)
+    response.raise_for_status()
+    payload = response.json()
+    hourly = payload.get("hourly", {})
+    weather = pd.DataFrame({
+        "datetime": pd.to_datetime(hourly.get("time", [])),
+        "temperature_c": hourly.get("temperature_2m", []),
+        "precipitation_mm": hourly.get("precipitation", []),
+        "precipitation_probability": hourly.get("precipitation_probability", [])
+    })
+    if not weather.empty:
+        weather["date"] = weather["datetime"].dt.date
+    return weather, payload.get("timezone", "Local time")
+
+def lag_features(series, max_lag=14):
+    frame = pd.DataFrame({"y": series})
+    for lag in [1, 2, 3, 7, 14]:
+        frame[f"lag_{lag}"] = frame["y"].shift(lag)
+    frame["roll_mean_7"] = frame["y"].shift(1).rolling(7).mean()
+    frame["roll_std_7"] = frame["y"].shift(1).rolling(7).std()
+    frame["dayofyear"] = frame.index.dayofyear
+    frame["month"] = frame.index.month
+    return frame.dropna()
+
+def forecast_ets(y, horizon):
+    """Holt damped-trend exponential smoothing."""
+    from statsmodels.tsa.holtwinters import ExponentialSmoothing
+    model = ExponentialSmoothing(y, trend="add", damped_trend=True, seasonal=None,
+                                 initialization_method="estimated").fit(optimized=True)
+    return np.asarray(model.forecast(horizon), dtype=float)
+
+
+def forecast_sarima(y, horizon):
+    """SARIMA with annual seasonality when enough history exists; ARIMA fallback otherwise."""
+    from statsmodels.tsa.statespace.sarimax import SARIMAX
+    if len(y) >= 730:
+        model = SARIMAX(y, order=(1, 1, 1), seasonal_order=(1, 1, 1, 365),
+                        enforce_stationarity=False, enforce_invertibility=False).fit(disp=False, maxiter=80)
+    else:
+        # One year or less cannot identify a robust annual seasonal cycle.
+        model = SARIMAX(y, order=(1, 1, 1), seasonal_order=(0, 0, 0, 0),
+                        enforce_stationarity=False, enforce_invertibility=False).fit(disp=False, maxiter=80)
+    return np.asarray(model.forecast(horizon), dtype=float)
+
+
+def lag_features(series):
+    frame = pd.DataFrame({"y": series})
+    for lag in [1, 2, 3, 7, 14, 21, 30]:
+        frame[f"lag_{lag}"] = frame["y"].shift(lag)
+    for window in [7, 14, 30]:
+        frame[f"roll_mean_{window}"] = frame["y"].shift(1).rolling(window).mean()
+        frame[f"roll_std_{window}"] = frame["y"].shift(1).rolling(window).std()
+    frame["dayofyear"] = frame.index.dayofyear
+    frame["month"] = frame.index.month
+    frame["dayofweek"] = frame.index.dayofweek
+    return frame.replace([np.inf, -np.inf], np.nan).dropna()
+
+
+def recursive_tree_forecast(y, horizon, model):
+    train = lag_features(y)
+    if len(train) < 45:
+        raise ValueError("Insufficient history for lag-based machine learning. At least 75 daily observations are recommended.")
+    features = [c for c in train.columns if c != "y"]
+    model.fit(train[features], train["y"])
+    history = list(y.astype(float).values)
+    predictions = []
+    for step in range(horizon):
+        idx = y.index[-1] + pd.Timedelta(days=step + 1)
+        row = {}
+        for lag in [1, 2, 3, 7, 14, 21, 30]:
+            row[f"lag_{lag}"] = history[-lag]
+        for window in [7, 14, 30]:
+            row[f"roll_mean_{window}"] = float(np.mean(history[-window:]))
+            row[f"roll_std_{window}"] = float(np.std(history[-window:], ddof=1))
+        row.update({"dayofyear": idx.dayofyear, "month": idx.month, "dayofweek": idx.dayofweek})
+        pred = float(model.predict(pd.DataFrame([row])[features])[0])
+        predictions.append(pred)
+        history.append(pred)
+    return np.asarray(predictions)
+
+
+def forecast_rf(y, horizon):
+    model = RandomForestRegressor(n_estimators=300, max_depth=8, min_samples_leaf=2,
+                                  random_state=42, n_jobs=-1)
+    return recursive_tree_forecast(y, horizon, model)
+
+
+def forecast_xgboost(y, horizon):
+    model = XGBRegressor(n_estimators=350, max_depth=3, learning_rate=0.035,
+                         subsample=0.85, colsample_bytree=0.9, reg_lambda=2.0,
+                         objective="reg:squarederror", random_state=42,
+                         n_jobs=2, verbosity=0)
+    return recursive_tree_forecast(y, horizon, model)
+
+
+def forecast_recurrent_nn(y, horizon, architecture="LSTM"):
+    """Small PyTorch LSTM/GRU for univariate sequence forecasting."""
+    try:
+        import torch
+        from torch import nn
+    except ImportError as exc:
+        raise RuntimeError("The deep-learning runtime (PyTorch) is not installed. Install requirements.txt and restart the app.") from exc
+
+    if len(y) < 90:
+        raise ValueError("Deep-learning forecasts require at least 90 daily observations; substantially more data is recommended.")
+
+    torch.manual_seed(42)
+    torch.set_num_threads(1)
+    values = y.astype(float).values
+    mean = float(np.mean(values))
+    scale = float(np.std(values)) or 1.0
+    z = (values - mean) / scale
+    lookback = 21
+    X, target = [], []
+    for i in range(lookback, len(z)):
+        X.append(z[i-lookback:i])
+        # Predict the next-day change; adding it to the latest level makes recursive forecasts more stable.
+        target.append(z[i] - z[i-1])
+    X_t = torch.tensor(np.asarray(X), dtype=torch.float32).unsqueeze(-1)
+    y_t = torch.tensor(np.asarray(target), dtype=torch.float32).unsqueeze(-1)
+
+    class SequenceNet(nn.Module):
+        def __init__(self, kind):
+            super().__init__()
+            self.rnn = nn.LSTM(input_size=1, hidden_size=24, batch_first=True) if kind == "LSTM" else nn.GRU(input_size=1, hidden_size=24, batch_first=True)
+            self.dropout = nn.Dropout(0.10)
+            self.output = nn.Linear(24, 1)
+        def forward(self, x):
+            seq, _ = self.rnn(x)
+            return self.output(self.dropout(seq[:, -1, :]))
+
+    net = SequenceNet(architecture)
+    optimizer = torch.optim.Adam(net.parameters(), lr=0.008, weight_decay=1e-5)
+    loss_fn = nn.MSELoss()
+    net.train()
+    epochs = 35
+    for _ in range(epochs):
+        optimizer.zero_grad()
+        loss = loss_fn(net(X_t), y_t)
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0)
+        optimizer.step()
+
+    net.eval()
+    history = list(z.astype(float))
+    out = []
+    with torch.no_grad():
+        for _ in range(horizon):
+            seq = torch.tensor(history[-lookback:], dtype=torch.float32).view(1, lookback, 1)
+            predicted_change = float(net(seq).item())
+            next_level_z = history[-1] + predicted_change
+            out.append(next_level_z * scale + mean)
+            history.append(next_level_z)
+    return np.asarray(out, dtype=float)
+
+
+def forecast_lstm(y, horizon):
+    return forecast_recurrent_nn(y, horizon, "LSTM")
+
+
+def forecast_gru(y, horizon):
+    return forecast_recurrent_nn(y, horizon, "GRU")
+
+
+MODEL_GROUPS = {
+    "Statistical": ["Holt damped trend", "SARIMA (annual seasonality when supported)"],
+    "Machine learning": ["Random Forest", "XGBoost"],
+    "Deep learning": ["LSTM", "GRU"],
+}
+MODEL_FUNCTIONS = {
+    "Holt damped trend": forecast_ets,
+    "SARIMA (annual seasonality when supported)": forecast_sarima,
+    "Random Forest": forecast_rf,
+    "XGBoost": forecast_xgboost,
+    "LSTM": forecast_lstm,
+    "GRU": forecast_gru,
+}
+
+
+def run_backtest(y, horizon, n_splits=3):
+    rows = []
+    min_train = max(90, int(len(y) * 0.55))
+    possible = len(y) - min_train - horizon
+    if possible < 0:
+        return pd.DataFrame()
+    origins = np.linspace(min_train, len(y)-horizon, num=min(n_splits, max(1, possible+1)), dtype=int)
+    for model_name, fn in MODEL_FUNCTIONS.items():
+        actual_all, pred_all = [], []
+        for origin in sorted(set(origins)):
+            train = y.iloc[:origin]
+            actual = y.iloc[origin:origin+horizon].values
+            try:
+                pred = fn(train, horizon)
+                if len(pred) != len(actual) or not np.isfinite(pred).all():
+                    continue
+                actual_all.extend(actual.tolist())
+                pred_all.extend(pred.tolist())
+            except Exception:
+                continue
+        if actual_all:
+            actual_arr, pred_arr = np.asarray(actual_all), np.asarray(pred_all)
+            mae = mean_absolute_error(actual_arr, pred_arr)
+            rmse = np.sqrt(mean_squared_error(actual_arr, pred_arr))
+            denom = np.maximum((np.abs(actual_arr)+np.abs(pred_arr))/2, 1e-6)
+            smape = np.mean(np.abs(actual_arr-pred_arr)/denom)*100
+            category = next((g for g, names in MODEL_GROUPS.items() if model_name in names), "Other")
+            rows.append({"Category": category, "Model": model_name, "MAE": mae, "RMSE": rmse, "sMAPE (%)": smape})
+    return pd.DataFrame(rows).sort_values("RMSE") if rows else pd.DataFrame()
+
+
+def run_forecast(y, horizon, model_name):
+    return MODEL_FUNCTIONS[model_name](y, horizon)
+
+
+# Official NWDP resource downloads. These are refreshed by NWIC and are not minute-by-minute feeds.
+LIVE_RESOURCES = {
+    "CWC Odisha reservoir storage": "https://nwdp.nwic.gov.in/dataset/48b101e1-f642-4730-9150-bfbccc3e34af/resource/63c879d9-e4e0-4773-bfe7-5acf4c31b258/download/reservior_storage_manual_daily_cwc_od_2026_2030.csv",
+    "CWC Madhya Pradesh reservoir water level": "https://nwdp.nwic.gov.in/dataset/48b101e1-f642-4730-9150-bfbccc3e34af/resource/082e2abf-e96a-49cc-be0d-172043e6aec4/download/reservior_water_level_manual_daily_cwc_mp_2026_2030.csv",
+}
+
+@st.cache_data(ttl=21600, show_spinner=False)
+def load_live_cwc_data():
+    frames, statuses = [], []
+    today = pd.Timestamp.now(tz="Asia/Kolkata").tz_localize(None).normalize()
+    for label, url in LIVE_RESOURCES.items():
+        try:
+            response = requests.get(url, timeout=35, headers={"User-Agent": "JalDrishti/1.0 academic research"})
+            response.raise_for_status()
+            raw = pd.read_csv(io.BytesIO(response.content))
+            clean = standardise_cwc(raw, f"NWDP live refresh · {label}")
+            clean = clean[clean["date"] <= today]
+            if clean.empty:
+                raise ValueError("The downloaded file contained no valid observations dated up to today.")
+            frames.append(clean)
+            statuses.append({"Source": label, "Status": "Updated", "Latest observation": clean.date.max().strftime("%d %b %Y"), "Records": len(clean), "Details": "Official NWDP CSV fetched during this session"})
+        except Exception as exc:
+            statuses.append({"Source": label, "Status": "Unavailable — using bundled history", "Latest observation": "—", "Records": 0, "Details": str(exc)[:180]})
+    combined = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+    return combined, pd.DataFrame(statuses)
+
+# Sidebar
+st.sidebar.markdown("## 💧 JalDrishti")
+st.sidebar.caption("Predictive Water Intelligence for India")
+st.sidebar.markdown("---")
+st.sidebar.markdown("### Data controls")
+uploaded = st.sidebar.file_uploader("Add another CWC CSV", type=["csv"])
+st.sidebar.caption("CWC-style CSVs with date, station and storage/level columns are supported.")
+st.sidebar.markdown("---")
+st.sidebar.markdown("**Data sources**")
+st.sidebar.markdown("- Central Water Commission (uploaded datasets)")
+st.sidebar.markdown("- Open-Meteo (weather API)")
+st.sidebar.caption("Official NWDP CSVs are fetched on app load (6-hour cache). CWC national RSMS bulletins are weekly, not minute-by-minute.")
+
+if st.sidebar.button("Refresh official CWC / NWDP data"):
+    load_live_cwc_data.clear()
+    st.rerun()
+
+bundled = load_bundled_data()
+live_data, live_status = load_live_cwc_data()
+all_data = pd.concat([bundled, live_data], ignore_index=True) if not live_data.empty else bundled.copy()
+if not all_data.empty:
+    # Prefer newly fetched NWDP rows where the same reservoir/date is present in bundled history.
+    all_data["_priority"] = all_data["source"].str.contains("NWDP live refresh", case=False, na=False).astype(int)
+    all_data = (all_data.sort_values("_priority")
+                .drop_duplicates(["reservoir", "state", "date", "metric", "unit"], keep="last")
+                .drop(columns="_priority"))
+if uploaded is not None:
+    try:
+        extra = standardise_cwc(read_csv_safely(uploaded), uploaded.name)
+        all_data = pd.concat([all_data, extra], ignore_index=True)
+        st.sidebar.success(f"Loaded {extra['reservoir'].nunique()} additional reservoir(s).")
+    except Exception as exc:
+        st.sidebar.error(str(exc))
+
+st.markdown(f"""
+<div class="hero">
+  <h1>JalDrishti</h1>
+  <p>Predictive water intelligence · Reservoir monitoring, forecasting and risk analysis for India</p>
+</div>
+""", unsafe_allow_html=True)
+
+if all_data.empty:
+    st.error("No reservoir data could be loaded. Check the bundled CSV files or upload a CWC-format CSV.")
+    st.stop()
+
+# Overview metrics based on actual source rows
+latest_dates = all_data.groupby(["reservoir", "metric"])["date"].max()
+latest_records = all_data.merge(latest_dates.rename("latest_date"), on=["reservoir", "metric"])
+latest_records = latest_records[latest_records["date"] == latest_records["latest_date"]]
+storage_count = all_data.loc[all_data.metric == "storage", "reservoir"].nunique()
+level_count = all_data.loc[all_data.metric == "level", "reservoir"].nunique()
+latest_overall = all_data["date"].max().strftime("%d %b %Y")
+
+m1, m2, m3, m4 = st.columns(4)
+m1.metric("Reservoir series loaded", int(all_data[["reservoir","metric"]].drop_duplicates().shape[0]))
+m2.metric("Storage series", int(storage_count))
+m3.metric("Water-level series", int(level_count))
+m4.metric("Latest observation in files", latest_overall)
+
+st.info("Reservoir observations are refreshed from official NWDP CWC CSV resources when available, with bundled historical files retained as fallback. CWC national reservoir bulletins are published weekly; this is not a minute-by-minute telemetry feed. Storage (MCM) and water level (metres) remain separate measures.")
+with st.expander("Official data refresh status", expanded=False):
+    st.dataframe(live_status, hide_index=True, use_container_width=True)
+    st.caption("The NWDP dataset page identifies these CWC resources as CSV/API data and records its latest metadata update. Actual observation dates are displayed separately from metadata update dates.")
+
+tabs = st.tabs(["Overview", "Reservoir Explorer", "Forecast Lab", "Weather Intelligence", "Methodology"])
+
+with tabs[0]:
+    st.subheader("Reservoir data overview")
+    left, right = st.columns([1.6, 1])
+    with left:
+        chart_data = all_data.copy()
+        chart_data["series"] = chart_data["reservoir"] + " · " + chart_data["metric"].str.title()
+        fig = px.line(chart_data, x="date", y="value", color="series",
+                      labels={"date":"Observation date","value":"Observed value","series":"Reservoir series"})
+        fig.update_layout(height=390, margin=dict(l=10,r=10,t=20,b=10), legend_title_text="")
+        st.plotly_chart(fig, use_container_width=True)
+    with right:
+        st.markdown("#### Latest observation by series")
+        summary = (all_data.sort_values("date").groupby(["state","reservoir","metric","unit"], as_index=False).tail(1)
+                   [["state","reservoir","date","value","unit"]].sort_values("state"))
+        summary["Latest value"] = summary["value"].map(lambda x: f"{x:,.2f}")
+        summary["Observation date"] = summary["date"].dt.strftime("%d %b %Y")
+        st.dataframe(summary[["state","reservoir","Observation date","Latest value","unit"]].rename(columns={"unit":"Unit"}),
+                     hide_index=True, use_container_width=True)
+    st.markdown("#### Coverage and data quality")
+    coverage = (all_data.groupby(["state","reservoir","metric"], as_index=False)
+                .agg(Observations=("value","count"), Start=("date","min"), End=("date","max")))
+    coverage["Start"] = coverage["Start"].dt.strftime("%d %b %Y")
+    coverage["End"] = coverage["End"].dt.strftime("%d %b %Y")
+    st.dataframe(coverage, hide_index=True, use_container_width=True)
+
+with tabs[1]:
+    st.subheader("Reservoir explorer")
+    series_options = (all_data["state"] + " · " + all_data["reservoir"] + " · " + all_data["metric"].str.title()).drop_duplicates().tolist()
+    selected_series = st.selectbox("Select a reservoir series", series_options)
+    state_sel, reservoir_sel, metric_sel = selected_series.split(" · ", 2)
+    series = all_data[(all_data.state == state_sel) & (all_data.reservoir == reservoir_sel) &
+                      (all_data.metric == metric_sel.lower())].sort_values("date")
+    if not series.empty:
+        unit = series.unit.iloc[0]
+        fig = px.line(series, x="date", y="value", markers=True,
+                      labels={"date":"Date","value":f"Observed {metric_sel.lower()} ({unit})"})
+        fig.update_traces(line=dict(color=TEAL, width=2))
+        fig.update_layout(height=400, margin=dict(l=10,r=10,t=20,b=10))
+        st.plotly_chart(fig, use_container_width=True)
+        c1,c2,c3 = st.columns(3)
+        c1.metric("Observations", f"{len(series):,}")
+        c2.metric("First observation", series.date.min().strftime("%d %b %Y"))
+        c3.metric("Latest observation", series.date.max().strftime("%d %b %Y"))
+        st.caption(f"Measurement: {metric_sel}. Unit: {unit}. Source: {', '.join(series.source.unique())}.")
+        st.dataframe(series[["date","value","unit","source"]].rename(columns={"date":"Date","value":"Observed value","unit":"Unit","source":"Source"}),
+                     hide_index=True, use_container_width=True)
+    else:
+        st.warning("No observations found for this selection.")
+
+with tabs[2]:
+    st.subheader("Forecast lab")
+    storage_series = all_data[all_data.metric == "storage"].copy()
+    if storage_series.empty:
+        st.warning("Forecasting is currently enabled for storage series only. Water-level observations are kept separate because converting levels into storage requires reservoir-specific elevation–storage curves.")
+    else:
+        names = (storage_series["state"] + " · " + storage_series["reservoir"]).drop_duplicates().tolist()
+        choice = st.selectbox("Reservoir for forecasting", names)
+        st_name, res_name = choice.split(" · ", 1)
+        raw = storage_series[(storage_series.state == st_name) & (storage_series.reservoir == res_name)].sort_values("date")
+        y = raw.set_index("date")["value"].astype(float).asfreq("D")
+        # Fill only short gaps for model compatibility; preserve the raw observations in the explorer.
+        y = y.interpolate(limit=3, limit_area="inside").dropna()
+        horizon = st.select_slider("Forecast horizon (days)", options=[7,14,30], value=7)
+        model_group = st.selectbox("Model family", list(MODEL_GROUPS.keys()))
+        model_name = st.selectbox("Forecasting model", MODEL_GROUPS[model_group])
+        st.caption(f"Training series: {len(y)} daily points · {y.index.min().date()} to {y.index.max().date()} · MCM")
+        if len(y) < 120:
+            st.warning("This series has fewer than 120 usable daily observations. Forecasts are exploratory and should not be interpreted as operational guidance.")
+        if st.button("Generate forecast", type="primary"):
+            try:
+                pred = run_forecast(y, horizon, model_name)
+                future_dates = pd.date_range(y.index.max()+pd.Timedelta(days=1), periods=horizon, freq="D")
+                # Residual-bootstrap interval from one-step in-sample fitted residuals is approximated via rolling errors.
+                residuals = []
+                for i in range(max(90, len(y)-10), len(y)-1):
+                    hist = y.iloc[:i]
+                    try:
+                        p = MODEL_FUNCTIONS[model_name](hist, 1)[0]
+                        residuals.append(float(y.iloc[i]-p))
+                    except Exception:
+                        pass
+                spread = float(np.std(residuals, ddof=1)) if len(residuals)>3 else float(y.diff().dropna().std())
+                z = 1.96 * spread * np.sqrt(np.arange(1,horizon+1))
+                forecast_df = pd.DataFrame({"date":future_dates,"Forecast":pred,"Lower 95%":pred-z,"Upper 95%":pred+z})
+                fig = go.Figure()
+                fig.add_trace(go.Scatter(x=y.index,y=y.values,name="Historical storage",line=dict(color=NAVY,width=2)))
+                fig.add_trace(go.Scatter(x=forecast_df.date,y=forecast_df.Forecast,name=f"{model_name} forecast",line=dict(color=TEAL,width=3)))
+                fig.add_trace(go.Scatter(x=list(forecast_df.date)+list(forecast_df.date[::-1]),
+                                         y=list(forecast_df["Upper 95%"])+list(forecast_df["Lower 95%"][::-1]),
+                                         fill="toself",fillcolor="rgba(7,138,131,0.15)",line=dict(color="rgba(0,0,0,0)"),
+                                         name="Approx. 95% interval"))
+                fig.update_layout(height=430, xaxis_title="Date", yaxis_title="Storage (MCM)",
+                                  margin=dict(l=10,r=10,t=25,b=10), legend_title_text="")
+                st.plotly_chart(fig,use_container_width=True)
+                st.dataframe(forecast_df.round(2),hide_index=True,use_container_width=True)
+                st.caption("Intervals are approximate residual-based ranges, not calibrated probabilistic guarantees.")
+                st.download_button("Download forecast CSV", forecast_df.to_csv(index=False).encode(),
+                                   file_name=f"jaldrishti_{res_name.lower().replace(' ','_')}_forecast.csv",
+                                   mime="text/csv")
+            except Exception as exc:
+                st.error(f"Forecast could not be generated: {exc}")
+        st.markdown("#### Rolling-origin model comparison")
+        st.caption("Compares two statistical, two machine-learning and two deep-learning models using identical chronological test windows. LSTM and GRU are experimental where historical coverage is short.")
+        if st.button("Run model comparison"):
+            with st.spinner("Backtesting models across expanding historical windows..."):
+                results = run_backtest(y, horizon)
+            if results.empty:
+                st.warning("Not enough observations for the selected horizon and backtesting setup.")
+            else:
+                st.dataframe(results.round(3),hide_index=True,use_container_width=True)
+                best = results.iloc[0]
+                st.success(f"Lowest RMSE in this backtest: {best['Model']} ({best['Category']}; RMSE {best['RMSE']:.3f} MCM). This is a historical test result, not a guarantee of future performance.")
+                fig = px.bar(results.sort_values("RMSE"),x="Model",y="RMSE",color="Category",title="Rolling-origin RMSE comparison")
+                fig.update_layout(height=350,margin=dict(l=10,r=10,t=45,b=10))
+                st.plotly_chart(fig,use_container_width=True)
+
+with tabs[3]:
+    st.subheader("Weather intelligence")
+    st.write("Explore a short-range weather outlook for a reservoir location. Weather forecasts are contextual information in this prototype; they are not yet used as predictors in the storage models.")
+    locations = {
+        "Rengali Reservoir, Odisha": (21.283333,85.033333),
+        "Bargi Reservoir, Madhya Pradesh": (22.937778,79.920833)
+    }
+    loc = st.selectbox("Location",list(locations.keys()))
+    lat,lon=locations[loc]
+    days=st.selectbox("Forecast window", [3,7,14], index=1)
+    if st.button("Fetch weather forecast"):
+        try:
+            weather, timezone = get_weather(lat,lon,days)
+            if weather.empty:
+                st.warning("No weather forecast returned.")
+            else:
+                daily = weather.groupby("date",as_index=False).agg(
+                    Mean_temperature_C=("temperature_c","mean"),
+                    Rainfall_mm=("precipitation_mm","sum"),
+                    Max_rain_probability_pct=("precipitation_probability","max"))
+                c1,c2,c3=st.columns(3)
+                c1.metric("Forecast rainfall",f"{daily.Rainfall_mm.sum():.1f} mm")
+                c2.metric("Mean temperature",f"{daily.Mean_temperature_C.mean():.1f} °C")
+                c3.metric("Timezone",timezone)
+                fig=px.bar(daily,x="date",y="Rainfall_mm",labels={"date":"Date","Rainfall_mm":"Forecast rainfall (mm)"})
+                fig.update_layout(height=330,margin=dict(l=10,r=10,t=20,b=10))
+                st.plotly_chart(fig,use_container_width=True)
+                st.dataframe(daily.round(1),hide_index=True,use_container_width=True)
+        except Exception as exc:
+            st.error(f"Weather API request failed: {exc}")
+
+with tabs[4]:
+    st.subheader("Methodology, data and limitations")
+    st.markdown("""
+    **Data provenance**
+    - Reservoir observations: Central Water Commission (CWC) datasets distributed through the National Water Data Portal (NWDP); the application attempts a live CSV refresh on load and falls back to bundled historical files if the source is unavailable.
+    - Weather outlook: Open-Meteo forecast API.
+    - Every observation retains its source and observation date in the data explorer.
+
+    **Measurement discipline**
+    - Storage is measured in million cubic metres (MCM).
+    - Water level is measured in metres.
+    - The application does not convert water level to storage because that requires a reservoir-specific elevation–storage relationship.
+
+    **Forecasting design**
+    - Statistical: Holt damped-trend exponential smoothing and SARIMA. Annual seasonality is activated only when at least two years of daily history are available; otherwise SARIMA uses a non-seasonal ARIMA specification.
+    - Machine learning: Random Forest and XGBoost use lagged storage, rolling statistics and calendar features.
+    - Deep learning: LSTM and GRU recurrent neural networks learn from 21-day input sequences. These are experimental with short historical series.
+    - Model comparisons use expanding-window rolling-origin backtesting with MAE, RMSE and sMAPE.
+
+    **Important limitations**
+    - NWDP live-resource availability and observation freshness depend on the source publisher; the app reports the latest observation date and does not equate metadata refresh with a new observation.
+    - CWC's national RSMS bulletin is published weekly. This app's direct NWDP refresh is limited to the available resource files and must not be presented as complete national telemetry.
+    - A forecast from one year of daily storage cannot robustly learn multi-year monsoon seasonality; deep-learning outputs should be treated as experimental until multi-year data are available.
+    - Weather is displayed separately until a date-aligned historical weather dataset is built for model training.
+    - Risk thresholds must be configured using reservoir-specific operating rules; generic thresholds are not presented as official alerts.
+    - This prototype is for academic and planning exploration, not operational water-release decisions.
+    """)
+    st.markdown("**Source links**")
+    st.markdown("- [NWDP CWC Reservoir Storage / Water-Level dataset](https://nwdp.nwic.gov.in/en/dataset/reservoir-water-level-manual-daily-centre-water-commission_cwc)")
+    st.markdown("- [National Water Data Portal](https://nwdp.nwic.gov.in/)")
+    st.markdown("- [Central Water Commission Reservoir Storage Monitoring System](https://rsms.cwc.gov.in/frameWork/web/public-dashboard)")
+    st.markdown("- [Open-Meteo API documentation](https://open-meteo.com/en/docs)")
+
+st.markdown("---")
+st.markdown("<div class='small-note'>JalDrishti · Academic prototype · Data freshness is shown from source observations · Not an official CWC product</div>", unsafe_allow_html=True)
