@@ -381,6 +381,14 @@ if os.path.exists("data/nwdp_refresh_status.json"):
 parts = [x for x in [national_data, live_data] if not x.empty]
 all_data = pd.concat(parts, ignore_index=True) if parts else pd.DataFrame()
 if not all_data.empty:
+    # Keep labels usable even when a source omits state or reservoir metadata.
+    for column, fallback in [("state", "Not specified"), ("reservoir", "Unknown"),
+                             ("metric", "unknown"), ("unit", "not specified"),
+                             ("source", "NWDP dataset")]:
+        if column not in all_data.columns:
+            all_data[column] = fallback
+        all_data[column] = all_data[column].fillna(fallback).astype(str).str.strip()
+    all_data["metric"] = all_data["metric"].str.lower()
     # Prefer newly fetched NWDP rows where the same reservoir/date is present in bundled history.
     all_data["_priority"] = all_data["source"].str.contains("NWDP live refresh", case=False, na=False).astype(int)
     all_data = (all_data.sort_values("_priority")
@@ -414,9 +422,11 @@ m4.metric("Latest observation in files", latest_overall)
 st.info("Reservoir observations are loaded automatically from the NWDP national snapshot and available official NWDP feeds. CWC national reservoir bulletins are published weekly; this is not a minute-by-minute telemetry feed. Storage (MCM) and water level (metres) remain separate measures. No manual CSV upload is needed.")
 with st.expander("Official data refresh status", expanded=False):
     if national_status:
-        st.json(national_status)
+        st.write(f"Last automatic refresh: {national_status.get('retrieved_at_utc', 'Date not recorded')}")
+        st.write(f"Datasets loaded: {national_status.get('datasets_loaded', 'Not reported')} · Reservoir series: {national_status.get('reservoir_series', 'Not reported')} · Observations retained: {national_status.get('records_retained', 'Not reported'):,}" if isinstance(national_status.get('records_retained'), (int, float)) else "Refresh summary is available in the repository workflow log.")
+        st.caption("Coverage reflects the datasets that could be read successfully, not every reservoir in India.")
     else:
-        st.warning("No successful India-wide NWDP catalogue refresh report is present yet. Run the GitHub Actions workflow.")
+        st.warning("Automatic refresh information is not available in this app build.")
     st.dataframe(live_status, hide_index=True, use_container_width=True)
     st.caption("The NWDP dataset page identifies these CWC resources as CSV/API data and records its latest metadata update. Actual observation dates are displayed separately from metadata update dates.")
 
