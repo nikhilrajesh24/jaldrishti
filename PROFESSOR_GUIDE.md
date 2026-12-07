@@ -2,84 +2,111 @@
 
 ## 1. Project objective
 
-JalDrishti is a reservoir water-intelligence prototype. Its purpose is to combine reservoir observations, forecasting models and weather context in one application. Instead of only showing how much water a reservoir held in the past, it explores whether historical patterns can help estimate future storage or water levels.
+JalDrishti is an academic reservoir-forecasting prototype. It examines whether historical observations can be used to forecast two distinct variables:
 
-The intended users include water-resource planners, irrigation stakeholders, hydropower operators, water-intensive industries and analysts. The current prototype is a research demonstration, not an operational control system.
+1. Reservoir storage, measured in million cubic metres (MCM).
+2. Reservoir water level, measured in metres.
 
-## 2. Data used
+The academic contribution is a comparative evaluation of statistical, machine-learning and deep-learning methods under different data frequencies and data-availability conditions. The application is a research demonstration, not an operational control system.
 
-The application uses Central Water Commission (CWC) reservoir datasets made available through the National Water Data Portal (NWDP). It bundles two historical files and attempts to download the corresponding newer 2026–2030 CSV resources when the application starts.
+## 2. Data coverage and the reason for changing the approach
 
-- Rengali Reservoir, Odisha: reservoir storage, measured in million cubic metres (MCM).
-- Bargi Reservoir, Madhya Pradesh: reservoir water level, measured in metres.
+The first version of the app selected a reservoir, filtered to storage only, converted the series to daily frequency and required at least 180 usable daily observations after gap handling. This created two avoidable restrictions:
 
-The app preserves the distinction between these measurements. Water level cannot be converted into storage without a reservoir-specific elevation–storage relationship.
+- It excluded all water-level series, even when those series had useful historical coverage.
+- It rejected series reported weekly or monthly, even when their lower-frequency histories were adequate for forecasting.
 
-When a live NWDP download succeeds, the app combines those observations with the bundled historical file and prefers the downloaded value where the same reservoir and date occur in both. The download is cached for six hours, with a manual refresh control. If a download fails, the app falls back to the bundled file and shows the failure in the data-refresh status panel.
+The December 7, 2026 audit examined the national NWDP observation snapshot and the two bundled historical CWC files. It identified 95 reservoir/measurement series: 18 storage series and 77 water-level series.
 
-The CWC national Reservoir Storage Monitoring System publishes a weekly reservoir bulletin. Therefore, “live” in this prototype means that the app attempts to fetch the latest available official NWDP CSV when opened or manually refreshed; it does not mean continuous or minute-by-minute telemetry. The resources currently wired into the prototype are limited to the Odisha storage and Madhya Pradesh water-level resources, not all reservoirs in India.
+After frequency aggregation and short-gap handling, the app's initial statistical eligibility counts were:
+
+| Frequency | Storage | Water level | Total |
+|---|---:|---:|---:|
+| Daily | 1 | 0 | 1 |
+| Weekly | 1 | 0 | 1 |
+| Monthly | 14 | 63 | 77 |
+| Yearly | 15 | 50 | 65 |
+
+Monthly is therefore the default forecasting frequency. These figures describe data readiness, not model accuracy. The app displays the last actual observation date and warns when the data is more than 90 days old.
 
 ## 3. Data preparation
 
-1. Read the CWC CSV file.
-2. Identify the observation date, station, state and measurement column.
-3. Convert the observation timestamp into a standard date and the measurement into a numeric value.
-4. Retain the measurement type and unit so storage and water level are never mixed.
-5. Where multiple readings exist on the same date, retain the final valid reading for that day.
-6. Combine bundled and refreshed records, preferring the refreshed source for duplicate reservoir/date records.
-7. For forecasting, convert the selected storage series to daily frequency and interpolate only short internal gaps (up to three days). Longer gaps are not filled.
+1. Load the refreshed national NWDP observation snapshot.
+2. Load the bundled CWC historical storage and water-level files so that historical series are not silently omitted.
+3. Standardise dates, reservoir names, state names, measurement types and units.
+4. Resolve known state-code values and prefer exact `State` headers over `State LGD Code` headers.
+5. Convert storage recorded in BCM to MCM. Keep water level in metres.
+6. Reduce multiple observations on one calendar date to the last valid reading.
+7. For weekly, monthly and yearly series, select the last genuine observation in each period. Do not sum storage or water-level readings.
+8. Interpolate only short internal gaps: up to three daily periods, one weekly period or one monthly period. Yearly values are not interpolated.
+9. Use the latest continuous usable segment after any unfilled gap. Report the number of usable observations and interpolated periods.
 
-## 4. Forecasting models
+Storage and water level are never combined. Water level cannot be converted into storage without a reservoir-specific elevation-storage curve.
 
-The Forecast Lab compares six models across three families.
+## 4. Forecasting frequencies and horizons
+
+| Frequency | Forecast horizons |
+|---|---|
+| Daily | 7, 14 and 30 days |
+| Weekly | 4, 8 and 12 weeks |
+| Monthly | 3, 6 and 12 months |
+| Yearly | 1, 2 and 3 years |
+
+Aggregation changes the temporal resolution of the target. It does not create additional independent observations. A monthly forecast is interpreted as a monthly estimate, not as a daily prediction.
+
+## 5. Forecasting models
 
 ### Statistical models
 
-**Holt damped-trend exponential smoothing** estimates the current underlying storage level and its direction of movement. It gradually reduces the influence of the trend as the forecast extends, avoiding an assumption that the recent rate of change will continue indefinitely.
+**Holt damped-trend exponential smoothing** estimates the current level and trend, gradually reducing the influence of the trend as the forecast extends.
 
-**SARIMA** stands for Seasonal AutoRegressive Integrated Moving Average. It models relationships between observations, changes over time and seasonal behaviour. A full annual seasonal component is enabled only when at least two years of daily observations are available. With shorter records, the implementation uses a non-seasonal ARIMA specification because one annual cycle is not enough to estimate a reliable repeating annual pattern.
+**SARIMA** models autocorrelation, differencing and seasonal behaviour. A seasonal component is used only when enough observations exist for the selected frequency; otherwise the model uses a non-seasonal specification.
 
 ### Machine-learning models
 
-**Random Forest** trains multiple decision trees and averages their outputs. The inputs include recent storage values (lags), rolling averages, rolling variation and calendar features. This lets the model learn non-linear relationships without requiring a fixed linear equation.
+**Random Forest** averages predictions from multiple decision trees. Inputs include lagged values, rolling means, rolling standard deviations and calendar features.
 
-**XGBoost** builds decision trees sequentially. Each new tree attempts to correct errors made by the existing ensemble. It uses the same lagged and calendar-based inputs as Random Forest, allowing a more comparable machine-learning evaluation.
+**XGBoost** builds trees sequentially, with each new tree attempting to correct errors from the existing ensemble. It uses the same frequency-specific lag and calendar inputs as Random Forest.
 
 ### Deep-learning models
 
-**LSTM (Long Short-Term Memory)** is a recurrent neural network designed for sequential data. It processes a 21-day window of previous observations and learns how the sequence relates to the next day's change. Its memory gates help it retain useful information from earlier observations.
+**LSTM (Long Short-Term Memory)** learns sequential patterns from a lookback window of prior observations and predicts the next change.
 
-**GRU (Gated Recurrent Unit)** is another recurrent neural network. It has a simpler gating structure than LSTM and can learn sequential dependencies with fewer parameters. Comparing both helps test whether the more compact recurrent architecture is sufficient for this dataset.
+**GRU (Gated Recurrent Unit)** uses a simpler recurrent gating structure and provides a second deep-learning architecture for comparison.
 
-The LSTM and GRU are deliberately treated as experimental. A short historical record may not contain enough examples for deep learning to generalise, particularly for monsoon-driven annual patterns.
+Deep-learning models are not forced onto short series. They are marked not eligible until the selected frequency has sufficient training history.
 
-## 5. Forecast generation and evaluation
+### Minimum observations by model family
 
-The user selects a reservoir storage series, a forecast horizon (7, 14 or 30 days) and a model. Tree-based models use recursive forecasts: after predicting the next day, the prediction is added to the input history to create the next day's lag features. LSTM and GRU similarly predict the next-day change and add it to the latest level.
+| Frequency | Statistical | Machine learning | Deep learning |
+|---|---:|---:|---:|
+| Daily | 60 | 90 | 180 |
+| Weekly | 26 | 52 | 104 |
+| Monthly | 18 | 36 | 60 |
+| Yearly | 8 | 25 | 40 |
 
-Model comparison uses expanding-window rolling-origin backtesting. The model is trained on an earlier portion of the series, forecasts a later unseen window, and the process is repeated with progressively more historical data. This is more realistic than randomly splitting time-series observations because it preserves chronology.
+The thresholds are eligibility gates, not claims that every series above the threshold is automatically reliable. Actual performance is assessed through backtesting.
 
-The evaluation metrics are:
+## 6. Forecast evaluation
 
-- **MAE:** the average absolute difference between predicted and observed values. It is expressed in the same unit as the target.
-- **RMSE:** similar to MAE but penalises large errors more heavily.
-- **sMAPE:** expresses the size of the error relative to the scale of actual and predicted values, as a percentage.
+Model comparison uses expanding-window rolling-origin evaluation. Each model is trained on an earlier portion of the series and tested on later unseen observations. Eligible models use the same forecast horizon and chronological test windows.
 
-The model with the lowest RMSE is highlighted for that particular backtest and horizon. It is not a guarantee that the model will perform best in the future. Metrics must be interpreted alongside MAE, sMAPE, data coverage and model stability.
+Metrics:
 
-## 6. Weather information
+- **MAE:** average absolute forecast error, in the target's unit.
+- **RMSE:** penalises large errors more heavily and is the primary ranking metric.
+- **sMAPE:** expresses error relative to the scale of actual and predicted values; interpret cautiously when values approach zero.
 
-The app retrieves short-range forecast weather variables from Open-Meteo for the selected reservoir coordinates, including temperature and precipitation. At this stage, weather is displayed as context only. It is not fed into the reservoir models because a consistent historical weather dataset aligned to each reservoir's observation dates has not yet been built.
+A model is scored only if it completes all assigned test windows. Models with insufficient observations are marked not eligible rather than being forced into the comparison.
 
-A future extension would align historical rainfall with reservoir observations and create lagged rainfall features (for example, cumulative rainfall over the previous 7, 14 and 30 days). That would allow a fair experiment to test whether weather variables improve storage forecasts.
+## 7. Weather information
 
-## 7. Limitations and next steps
+Weather remains contextual only. Historical rainfall has not yet been aligned consistently to each reservoir's observation dates, so it is not included as a predictor. A future extension could test lagged rainfall totals over the preceding 7, 14 and 30 days.
 
-1. Expand the historical reservoir panel to multiple years and more states/reservoirs.
-2. Validate the live NWDP download process in the deployed cloud environment and monitor the actual observation date, not only the file's metadata update date.
-3. Add date-aligned historical rainfall and other relevant hydrological predictors.
-4. Compare models separately by reservoir and forecast horizon.
-5. Evaluate deep-learning models only after enough historical observations are available; avoid claiming they are superior based only on model complexity.
-6. Add reservoir-specific capacity and operating thresholds before generating any risk alerts.
+## 8. Data limitations and interpretation
 
-The key academic contribution is a transparent comparison of statistical, machine-learning and deep-learning approaches using chronological evaluation, while clearly disclosing the limitations of the underlying data.
+- The national NWDP snapshot is a collection of successfully ingested resources, not a complete census of all Indian reservoirs.
+- CWC's RSMS national bulletin is weekly, not continuous telemetry. The current release does not claim to have ingested its PDF history because the public index returns HTTP 401 to the GitHub Actions runner.
+- Some NWDP observations are stale. A forecast is anchored to the last actual observation, and the app warns when it is more than 90 days old.
+- Lower-frequency aggregation increases the number of usable series but reduces temporal resolution.
+- Forecasts are academic estimates and must not be used for operational dam-release decisions.
