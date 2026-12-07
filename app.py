@@ -58,6 +58,21 @@ def load_national_snapshot():
             "state":legacy[state_col].astype(str).str.strip() if state_col else state_name,
             "metric":metric,"unit":unit,"source_dataset":"Bundled CWC historical observations"
         }))
+    weekly_path = "data/national_reservoir_weekly.csv"
+    if os.path.exists(weekly_path):
+        weekly = pd.read_csv(weekly_path, low_memory=False)
+        if {"report_date", "reservoir"}.issubset(weekly.columns):
+            for value_col, metric, unit in [("storage_mcm", "storage", "MCM"), ("water_level_m", "level", "metres")]:
+                if value_col not in weekly.columns:
+                    continue
+                parts.append(pd.DataFrame({
+                    "date": pd.to_datetime(weekly["report_date"], errors="coerce", dayfirst=True),
+                    "value": pd.to_numeric(weekly[value_col], errors="coerce"),
+                    "reservoir": weekly["reservoir"].astype(str).str.strip(),
+                    "state": weekly["state"].fillna("Not specified").astype(str) if "state" in weekly.columns else "Not specified",
+                    "metric": metric, "unit": unit,
+                    "source_dataset": "CWC RSMS weekly bulletin",
+                }))
     if not parts: return pd.DataFrame()
     frame = pd.concat(parts,ignore_index=True)
     frame["date"] = pd.to_datetime(frame["date"],errors="coerce",dayfirst=True).dt.floor("D")
@@ -80,7 +95,7 @@ def load_national_snapshot():
     frame = frame.dropna(subset=["date","value"])
     frame = frame[frame["metric"].isin(["storage","level"])]
     frame = frame[frame["reservoir"].ne("") & frame["reservoir"].ne("nan")]
-    frame["_priority"] = frame["source_dataset"].str.contains("NWDP",case=False).astype(int)
+    frame["_priority"] = frame["source_dataset"].str.contains("NWDP",case=False).astype(int) + 2 * frame["source_dataset"].str.contains("CWC RSMS",case=False).astype(int)
     frame = frame.sort_values(["date","_priority"])
     frame = frame.drop_duplicates(["reservoir","state","date","metric","unit"],keep="last")
     return frame.drop(columns="_priority")
