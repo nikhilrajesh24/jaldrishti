@@ -94,17 +94,27 @@ def summarise(group: pd.DataFrame) -> dict:
     s.index = pd.DatetimeIndex(s.index)
     for label, (freq, minimum) in FREQUENCIES.items():
         # Resampling stock data: take the last genuine observation in each bin.
-        binned = s.resample(freq).last().dropna()
+        period_series = s.resample(freq).last()
+        binned = period_series.dropna()
         period_freq = {"daily": "D", "weekly": "W-SUN", "monthly": "M", "yearly": "Y"}[label]
         period_numbers = binned.index.to_period(period_freq).asi8 if len(binned) else []
         missing_periods = 0
         if len(period_numbers) > 1:
             missing_periods = int(max(period_numbers[i] - period_numbers[i - 1] - 1 for i in range(1, len(period_numbers))))
         max_allowed_gap = {"daily": 14, "weekly": 3, "monthly": 2, "yearly": 1}[label]
+        interpolation_limit = {"daily": 3, "weekly": 1, "monthly": 1, "yearly": 0}[label]
+        filled = period_series.interpolate(limit=interpolation_limit, limit_area="inside")
+        missing_positions = filled.isna().to_numpy().nonzero()[0]
+        segment_start = int(missing_positions[-1] + 1) if len(missing_positions) else 0
+        usable_segment = filled.iloc[segment_start:].dropna()
+        app_minimum = {"daily": 60, "weekly": 26, "monthly": 18, "yearly": 8}[label]
         row["frequencies"][label] = {
             "nonempty_periods": int(len(binned)),
             "eligible_for_baseline_models": bool(len(binned) >= minimum),
             "coverage_quality_pass": bool(len(binned) >= minimum and missing_periods <= max_allowed_gap),
+            "latest_contiguous_usable_periods": int(len(usable_segment)),
+            "app_statistical_eligible": bool(len(usable_segment) >= app_minimum),
+            "app_minimum_periods": app_minimum,
             "max_missing_periods_between_observations": missing_periods,
             "max_allowed_missing_periods": max_allowed_gap,
             "minimum_periods_for_baseline": minimum,
@@ -134,9 +144,13 @@ def main() -> None:
     totals = {}
     for label in FREQUENCIES:
         eligible = sum(item["frequencies"][label]["eligible_for_baseline_models"] for item in series)
+        quality = sum(item["frequencies"][label]["coverage_quality_pass"] for item in series)
+        app_eligible = sum(item["frequencies"][label]["app_statistical_eligible"] for item in series)
         totals[label] = {
             "series_total": len(series),
             "series_meeting_baseline_minimum": int(eligible),
+            "series_passing_gap_quality": int(quality),
+            "series_eligible_in_app": int(app_eligible),
             "minimum_periods": FREQUENCIES[label][1],
         }
     result = {
