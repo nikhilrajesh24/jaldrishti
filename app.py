@@ -324,6 +324,8 @@ def run_backtest(y,horizon,n_splits=4,frequency="monthly"):
     for model_name,fn in MODEL_FUNCTIONS.items():
         category=category_for[model_name]
         required=minimums[category]
+        if model_name=="Seasonal naïve":
+            required=max(required,2*ACTIVE_SEASONAL_PERIOD)
         base={"Approach":category,"Model":model_name,"Validation windows":0,
               "Test points":0,"Validation RMSE":np.nan,"Test RMSE":np.nan,
               "MAE":np.nan,"sMAPE (%)":np.nan}
@@ -528,10 +530,10 @@ st.plotly_chart(history_fig,use_container_width=True)
 st.subheader("3. Compare forecasting approaches")
 horizon=st.radio("Forecast horizon",options=frequency_config[frequency]["horizons"],horizontal=True,
  format_func=lambda v:f"{v} {frequency_config[frequency]['unit']}")
-st.markdown("Models are compared using expanding-window validation on the first 80% of the series and a final chronological test period (the last 20%). The final test period is not used for model selection. Models are evaluated on identical validation origins and the same rolling-origin test period. Naïve benchmarks are included.")
+st.markdown("Models are compared using expanding-window validation on the first 80% of the series and a final chronological test period (the last 20%). The final test period is not used for model selection. Models are evaluated on identical validation origins and the same rolling-origin test period. Model settings are fixed in advance rather than tuned against the test set. Naïve benchmarks are included.")
 if st.button("Run model comparison",type="primary"):
     with st.spinner("Training eligible models on common historical test windows..."):
-        results=run_backtest(y,int(horizon),n_splits=3,frequency=frequency)
+        results=run_backtest(y,int(horizon),n_splits=4,frequency=frequency)
     st.session_state["comparison_results"]=results
     st.session_state["comparison_key"]=(selected,metric_choice,frequency,int(horizon),len(y),str(y.index.max()))
 key=(selected,metric_choice,frequency,int(horizon),len(y),str(y.index.max()))
@@ -566,7 +568,7 @@ minimums=model_minimums(frequency)
 eligible_names=[]
 for name in MODEL_FUNCTIONS:
     category=next((group for group,names in MODEL_GROUPS.items() if name in names),"Other")
-    if len(y)>=minimums[category]: eligible_names.append(name)
+    if len(y)>=minimums[category] and (name!="Seasonal naïve" or len(y)>=2*ACTIVE_SEASONAL_PERIOD): eligible_names.append(name)
 if not eligible_names:
     st.warning("No forecasting model meets the minimum data requirement for this series and frequency.")
 else:
