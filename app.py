@@ -17,7 +17,7 @@ st.markdown("""
 .hero h1{color:white;margin:0;font-size:2rem}
 .hero p{color:#dce9ec;margin:6px 0 0}
 </style>
-<div class="hero"><h1>JalDrishti</h1><p>Monthly and weekly reservoir storage and water-level forecasting</p></div>
+<div class="hero"><h1>JalDrishti</h1><p>Weekly and monthly reservoir water-level forecasting</p></div>
 """,unsafe_allow_html=True)
 
 STATE_CODE_MAP = {"2":"Himachal Pradesh","3":"Punjab","5":"Uttarakhand","6":"Haryana","11":"Sikkim","19":"West Bengal","20":"Jharkhand","21":"Odisha","23":"Madhya Pradesh","24":"Gujarat","27":"Maharashtra","28":"Andhra Pradesh","29":"Karnataka","30":"Goa","32":"Kerala","33":"Tamil Nadu","36":"Telangana"}
@@ -171,16 +171,22 @@ def forecast_recurrent_nn(y, horizon, architecture="LSTM"):
     torch.manual_seed(42)
     torch.set_num_threads(1)
     values = y.astype(float).values
-    mean = float(np.mean(values))
-    scale = float(np.std(values)) or 1.0
-    z = (values - mean) / scale
-    X, target = [], []
-    for i in range(lookback, len(z)):
-        X.append(z[i-lookback:i])
+    X_raw, target_raw = [], []
+    for i in range(lookback, len(values)):
+        X_raw.append(values[i-lookback:i])
         # Predict the next-period change; adding it to the latest level makes recursive forecasts more stable.
-        target.append(z[i] - z[i-1])
-    X_t = torch.tensor(np.asarray(X), dtype=torch.float32).unsqueeze(-1)
-    y_t = torch.tensor(np.asarray(target), dtype=torch.float32).unsqueeze(-1)
+        target_raw.append(values[i] - values[i-1])
+    split=max(1,int(len(X_raw)*0.85))
+    # Fit scaling only on the inner training segment; do not let the early-stopping
+    # validation tail influence preprocessing statistics.
+    scale_cutoff=min(len(values),lookback+split)
+    mean=float(np.mean(values[:scale_cutoff]))
+    scale=float(np.std(values[:scale_cutoff])) or 1.0
+    z=(values-mean)/scale
+    X=np.asarray([(window-mean)/scale for window in X_raw],dtype=float)
+    target=np.asarray(target_raw,dtype=float)/scale
+    X_t = torch.tensor(X, dtype=torch.float32).unsqueeze(-1)
+    y_t = torch.tensor(target, dtype=torch.float32).unsqueeze(-1)
 
     class SequenceNet(nn.Module):
         def __init__(self, kind):
@@ -193,16 +199,36 @@ def forecast_recurrent_nn(y, horizon, architecture="LSTM"):
             return self.output(self.dropout(seq[:, -1, :]))
 
     net = SequenceNet(architecture)
-    optimizer = torch.optim.Adam(net.parameters(), lr=0.008, weight_decay=1e-5)
+    optimizer = torch.optim.Adam(net.parameters(), lr=0.008, weight_decay=1e-4)
     loss_fn = nn.MSELoss()
-    net.train()
-    epochs = 35
-    for _ in range(epochs):
+    X_train,y_train=X_t[:split],y_t[:split]
+    X_val,y_val=X_t[split:],y_t[split:]
+    if len(X_val)==0:
+        X_val,y_val=X_train[-1:],y_train[-1:]
+    best_state=None
+    best_val=float("inf")
+    patience=10
+    stale=0
+    for _ in range(100):
+        net.train()
         optimizer.zero_grad()
-        loss = loss_fn(net(X_t), y_t)
+        loss=loss_fn(net(X_train),y_train)
         loss.backward()
-        torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0)
+        torch.nn.utils.clip_grad_norm_(net.parameters(),1.0)
         optimizer.step()
+        net.eval()
+        with torch.no_grad():
+            val_loss=float(loss_fn(net(X_val),y_val).item())
+        if val_loss < best_val-1e-6:
+            best_val=val_loss
+            best_state={k:v.detach().clone() for k,v in net.state_dict().items()}
+            stale=0
+        else:
+            stale+=1
+        if stale>=patience:
+            break
+    if best_state is not None:
+        net.load_state_dict(best_state)
 
     net.eval()
     history = list(z.astype(float))
@@ -225,12 +251,27 @@ def forecast_gru(y, horizon):
     return forecast_recurrent_nn(y, horizon, "GRU")
 
 
+def forecast_naive(y, horizon):
+    return np.repeat(float(y.iloc[-1]), horizon)
+
+
+def forecast_seasonal_naive(y, horizon):
+    period = ACTIVE_SEASONAL_PERIOD
+    if len(y) < 2 * period:
+        raise ValueError(f"Seasonal naïve requires at least {2 * period} observations.")
+    pattern = np.asarray(y.iloc[-period:], dtype=float)
+    return np.resize(pattern, horizon)
+
+
 MODEL_GROUPS = {
+    "Baseline": ["Naïve", "Seasonal naïve"],
     "Statistical": ["Holt damped trend", "SARIMA (annual seasonality when supported)"],
     "Machine learning": ["Random Forest", "XGBoost"],
     "Deep learning": ["LSTM", "GRU"],
 }
 MODEL_FUNCTIONS = {
+    "Naïve": forecast_naive,
+    "Seasonal naïve": forecast_seasonal_naive,
     "Holt damped trend": forecast_ets,
     "SARIMA (annual seasonality when supported)": forecast_sarima,
     "Random Forest": forecast_rf,
@@ -242,62 +283,106 @@ MODEL_FUNCTIONS = {
 
 def model_minimums(frequency):
     return {
-        "weekly":{"Statistical":26,"Machine learning":52,"Deep learning":104},
-        "monthly":{"Statistical":18,"Machine learning":36,"Deep learning":60},
+        "weekly":{"Baseline":2,"Statistical":26,"Machine learning":52,"Deep learning":104},
+        "monthly":{"Baseline":2,"Statistical":18,"Machine learning":36,"Deep learning":60},
     }[frequency]
 
 
-def run_backtest(y,horizon,n_splits=3,frequency="monthly"):
-    """Evaluate eligible models on identical chronological test windows."""
+def _score(actual, predicted):
+    actual=np.asarray(actual,dtype=float)
+    predicted=np.asarray(predicted,dtype=float)
+    mae=float(mean_absolute_error(actual,predicted))
+    rmse=float(np.sqrt(mean_squared_error(actual,predicted)))
+    denom=np.maximum((np.abs(actual)+np.abs(predicted))/2,1e-6)
+    smape=float(np.mean(np.abs(actual-predicted)/denom)*100)
+    return mae,rmse,smape
+
+
+def run_backtest(y,horizon,n_splits=4,frequency="monthly"):
+    """Expanding-window validation plus a final 20% rolling-origin test.
+
+    The final test segment is never used to choose model settings. During the
+    final segment, observed values are revealed between forecast blocks, as in
+    a real rolling-origin evaluation.
+    """
     rows=[]
+    y=y.astype(float).sort_index()
     minimums=model_minimums(frequency)
     category_for={name:group for group,names in MODEL_GROUPS.items() for name in names}
     lookback=min(21,max(4,len(y)//5))
-    category_train_minimums={
-        "Statistical":max(8,horizon+5),
-        "Machine learning":max(max(ACTIVE_LAGS)+20,horizon+8),
-        "Deep learning":max(lookback+20,horizon+8),
+    test_size=max(int(np.ceil(len(y)*0.20)),int(horizon))
+    development=y.iloc[:-test_size]
+    final_test=y.iloc[-test_size:]
+    train_min={
+        "Baseline":max((2*ACTIVE_SEASONAL_PERIOD if len(development)>=2*ACTIVE_SEASONAL_PERIOD else 2),horizon+2),
+        "Statistical":max(12,horizon+8),
+        "Machine learning":max(max(ACTIVE_LAGS)+25,horizon+12),
+        "Deep learning":max(lookback+25,horizon+12),
     }
-    eligible_categories={category for category,required in minimums.items() if len(y)>=required}
-    # Use one shared set of forecast origins for every eligible model family.
-    min_train=max([category_train_minimums[c] for c in eligible_categories],default=8)
-    last_origin=len(y)-horizon
+    eligible_categories={c for c,n in minimums.items() if len(development)>=n}
+    min_train=max([train_min[c] for c in eligible_categories],default=8)
+    last_origin=len(development)-horizon
     origins=(sorted(set(np.linspace(min_train,last_origin,
-             num=min(n_splits,last_origin-min_train+1),dtype=int)))
-             if last_origin>min_train else [])
+             num=min(n_splits,max(0,last_origin-min_train+1)),dtype=int)))
+             if last_origin>=min_train else [])
+
     for model_name,fn in MODEL_FUNCTIONS.items():
-        category=category_for.get(model_name,"Other")
+        category=category_for[model_name]
         required=minimums[category]
-        if len(y)<required:
-            rows.append({"Approach":category,"Model":model_name,"Status":f"Not eligible: needs {required} periods",
-                         "Test windows":0,"Failed windows":0,"Test points":0,"MAE":np.nan,"RMSE":np.nan,"sMAPE (%)":np.nan})
-            continue
+        if model_name=="Seasonal naïve":
+            required=max(required,2*ACTIVE_SEASONAL_PERIOD)
+        base={"Approach":category,"Model":model_name,"Validation windows":0,
+              "Test points":0,"Validation RMSE":np.nan,"Test RMSE":np.nan,
+              "MAE":np.nan,"sMAPE (%)":np.nan}
+        if len(development)<required:
+            base["Status"]=f"Not eligible: development period needs {required} observations"
+            rows.append(base); continue
         if not origins:
-            rows.append({"Approach":category,"Model":model_name,"Status":"Insufficient holdout history",
-                         "Test windows":0,"Failed windows":0,"Test points":0,"MAE":np.nan,"RMSE":np.nan,"sMAPE (%)":np.nan})
-            continue
-        actual_all,pred_all,failures=[],[],0
+            base["Status"]="Insufficient history for separate validation and test periods"
+            rows.append(base); continue
+
+        val_actual,val_pred=[],[]
+        val_failed=False
         for origin in origins:
             train=y.iloc[:origin]
-            actual=y.iloc[origin:origin+horizon].to_numpy(dtype=float)
+            actual=development.iloc[origin:origin+horizon].to_numpy(dtype=float)
             try:
                 pred=np.asarray(fn(train,horizon),dtype=float)
-                if len(pred)!=horizon or not np.isfinite(pred).all(): raise ValueError("Invalid model predictions")
-                actual_all.extend(actual.tolist()); pred_all.extend(pred.tolist())
+                if len(pred)!=len(actual) or not np.isfinite(pred).all():
+                    raise ValueError("Invalid validation predictions")
+                val_actual.extend(actual.tolist()); val_pred.extend(pred.tolist())
             except Exception:
-                failures+=1
-        if failures==0 and len(actual_all)==len(origins)*horizon:
-            actual_arr,pred_arr=np.asarray(actual_all),np.asarray(pred_all)
-            mae=mean_absolute_error(actual_arr,pred_arr)
-            rmse=float(np.sqrt(mean_squared_error(actual_arr,pred_arr)))
-            denom=np.maximum((np.abs(actual_arr)+np.abs(pred_arr))/2,1e-6)
-            smape=float(np.mean(np.abs(actual_arr-pred_arr)/denom)*100)
-            rows.append({"Approach":category,"Model":model_name,"Status":"Evaluated","Test windows":len(origins),
-                         "Failed windows":0,"Test points":len(actual_all),"MAE":mae,"RMSE":rmse,"sMAPE (%)":smape})
-        else:
-            rows.append({"Approach":category,"Model":model_name,"Status":"Failed on one or more test windows",
-                         "Test windows":0,"Failed windows":failures,"Test points":0,"MAE":np.nan,"RMSE":np.nan,"sMAPE (%)":np.nan})
-    return pd.DataFrame(rows).sort_values("RMSE",na_position="last")
+                val_failed=True
+                break
+        if val_failed or not val_actual:
+            base["Status"]="Validation failed"
+            rows.append(base); continue
+
+        test_actual,test_pred=[],[]
+        history=development.copy()
+        failed=False
+        for start in range(0,len(final_test),int(horizon)):
+            actual=final_test.iloc[start:start+int(horizon)].to_numpy(dtype=float)
+            try:
+                pred=np.asarray(fn(history,len(actual)),dtype=float)
+                if len(pred)!=len(actual) or not np.isfinite(pred).all():
+                    raise ValueError("Invalid final-test predictions")
+                test_actual.extend(actual.tolist()); test_pred.extend(pred.tolist())
+                history=pd.concat([history,final_test.iloc[start:start+len(actual)]])
+            except Exception:
+                failed=True
+                break
+        if failed or not test_actual:
+            base["Status"]="Final test failed"
+            rows.append(base); continue
+
+        _,val_rmse,_=_score(val_actual,val_pred)
+        mae,test_rmse,smape=_score(test_actual,test_pred)
+        base.update({"Status":"Evaluated","Validation windows":len(origins),
+                     "Test points":len(test_actual),"Validation RMSE":val_rmse,
+                     "Test RMSE":test_rmse,"MAE":mae,"sMAPE (%)":smape})
+        rows.append(base)
+    return pd.DataFrame(rows).sort_values("Test RMSE",na_position="last")
 
 
 def run_forecast(y, horizon, model_name):
@@ -323,10 +408,17 @@ if data.empty:
     st.error("No supported reservoir observations were found in the repository data files.")
     st.stop()
 
-metric_labels={"storage":"Storage (MCM)","level":"Water level (metres)"}
-available_metrics=[m for m in ["storage","level"] if m in data["metric"].unique()]
-metric_choice=st.radio("Forecast variable",available_metrics,horizontal=True,format_func=lambda v:metric_labels[v])
-series_data=data[data["metric"].eq(metric_choice)].copy()
+metric_labels={"level":"Water level (metres)"}
+metric_choice="level"
+# Reject future-dated observations before computing coverage or training models.
+today=pd.Timestamp.now().normalize()
+data["date"]=pd.to_datetime(data["date"],errors="coerce")
+data["value"]=pd.to_numeric(data["value"],errors="coerce")
+data=data.dropna(subset=["date","value"])
+future_rows=int((data["date"].dt.normalize()>today).sum())
+data=data[data["date"].dt.normalize()<=today].copy()
+series_data=data[data["metric"].eq("level")].copy()
+series_data=series_data[~series_data["state"].astype(str).str.lower().isin(["", "nan", "unknown", "not specified", "reservoir"])]
 frequency_labels={"weekly":"Weekly","monthly":"Monthly"}
 frequency_config={
  "weekly":{"freq":"W-SUN","seasonal":52,"lags":[1,2,3,4,8,13],"windows":[4,8,13],"horizons":[4,8,12],"interpolate":1,"unit":"weeks"},
@@ -338,114 +430,63 @@ ACTIVE_SEASONAL_PERIOD=frequency_config[frequency]["seasonal"]
 ACTIVE_LAGS=frequency_config[frequency]["lags"]
 ACTIVE_WINDOWS=frequency_config[frequency]["windows"]
 
-# NATIONAL / STATE STORAGE FORECAST
-st.subheader("India-wide and state-wise storage forecasting")
-st.caption("This panel forecasts the sum of a fixed group of reservoirs with overlapping observations. It is a common-panel estimate, not an official national/state total. Storage is additive; water levels are not. The same weekly/monthly frequency is used in both panels.")
-agg_data = data[data["metric"].eq("storage")].copy()
-known_states = sorted(s for s in agg_data["state"].dropna().astype(str).unique()
-                      if s not in {"Reservoir", "Not specified", "", "nan", "Unknown"})
-# Include only states with actual storage observations in the loaded dataset.
-geo_options = ["India"] + known_states
-geo = st.selectbox("Forecast geography", geo_options, key="aggregate_geography")
-agg_freq = frequency
-agg_cfg = frequency_config[agg_freq]
-agg_minimum = model_minimums(agg_freq)["Statistical"]
-ACTIVE_FREQ = agg_cfg["freq"]
-ACTIVE_SEASONAL_PERIOD = agg_cfg["seasonal"]
-ACTIVE_LAGS = agg_cfg["lags"]
-ACTIVE_WINDOWS = agg_cfg["windows"]
+# Data-quality gate: only current, reasonably dense series with no very long gaps.
+def assess_series_quality(frame):
+    rows=[]
+    for (state,reservoir),group in frame.groupby(["state","reservoir"]):
+        daily=group.groupby("date")["value"].last().sort_index()
+        if daily.empty:
+            continue
+        first,last=daily.index.min(),daily.index.max()
+        age=int((today-last.normalize()).days)
+        span=max(1,(last-first).days+1)
+        density=len(daily)/span
+        gaps=daily.index.to_series().diff().dt.days.dropna()
+        max_gap=int(gaps.max()) if not gaps.empty else 0
+        rows.append({"State":str(state),"Reservoir":str(reservoir),
+                     "First observation":first.strftime("%Y-%m-%d"),
+                     "Latest observation":last.strftime("%Y-%m-%d"),
+                     "Observations":int(len(daily)),
+                     "Daily density":round(float(density),3),
+                     "Maximum gap (days)":max_gap,
+                     "Latest age (days)":age,
+                     "Eligible":bool(age<=14 and density>=0.60 and max_gap<=90)})
+    return pd.DataFrame(rows)
 
-if geo != "India":
-    agg_data = agg_data[agg_data["state"].astype(str).eq(geo)]
+quality=assess_series_quality(series_data)
+if quality.empty:
+    st.error("No water-level series are available in the current snapshot.")
+    st.stop()
+eligible_quality=quality[quality["Eligible"]].copy()
+eligible_states=sorted(eligible_quality["State"].unique().tolist())
+st.subheader("1. Data coverage and eligibility")
+m1,m2,m3=st.columns(3)
+m1.metric("States passing data-quality checks",len(eligible_states))
+m2.metric("Eligible reservoir series",len(eligible_quality))
+m3.metric("Future-dated rows excluded",future_rows)
+st.caption("Eligibility requires a latest observation within 14 days, at least 60% daily observation density, and no gap longer than 90 days. Future-dated observations are excluded. These are project screening rules, not official CWC quality ratings.")
+if len(eligible_states)<2:
+    st.error(f"Only {len(eligible_states)} state(s) pass the data-quality gate: {', '.join(eligible_states) or 'none'}. The project does not currently meet the multi-state requirement. Do not present this as a multi-state forecasting application.")
+    st.dataframe(quality.sort_values(["Eligible","State","Reservoir"],ascending=[False,True,True]),hide_index=True,use_container_width=True)
+    st.stop()
+st.success("Multi-state water-level coverage is available in: "+", ".join(eligible_states))
+st.dataframe(eligible_quality.sort_values(["State","Reservoir"]),hide_index=True,use_container_width=True)
+with st.expander("View excluded series and reasons"):
+    st.dataframe(quality[~quality["Eligible"]].sort_values(["State","Reservoir"]),hide_index=True,use_container_width=True)
 
-candidate_series = []
-for (st_name, res_name), grp in agg_data.groupby(["state", "reservoir"]):
-    series, _, _, _ = prepare_frequency_series(grp, agg_freq)
-    if len(series) >= agg_minimum:
-        candidate_series.append((str(st_name), str(res_name), series))
-
-# Greedily retain a fixed reservoir panel with a common time window.
-# A reservoir is added only if the shared window still meets the statistical minimum.
-candidate_series.sort(key=lambda item: (item[2].index.max(), len(item[2])), reverse=True)
-panel = []
-common_dates = None
-for st_name, res_name, series in candidate_series:
-    proposed = series.index if common_dates is None else common_dates.intersection(series.index)
-    if len(proposed) >= agg_minimum:
-        panel.append((st_name, res_name, series))
-        common_dates = proposed
-if panel and len(panel) >= 2:
-    common_dates = common_dates.sort_values()
-    aggregate = pd.Series(0.0, index=common_dates)
-    for _, _, series in panel:
-        aggregate = aggregate.add(series.reindex(common_dates), fill_value=0.0)
-    aggregate.name = "Common-panel storage (MCM)"
-    p1, p2, p3 = st.columns(3)
-    p1.metric("Reservoirs in fixed panel", len(panel))
-    p2.metric("Common historical periods", len(aggregate))
-    p3.metric("Latest common period", aggregate.index.max().strftime("%d %b %Y"))
-    st.caption("Included reservoirs: " + ", ".join(f"{s} — {r}" for s, r, _ in panel))
-    if len(candidate_series) > len(panel):
-        st.info(f"{len(candidate_series) - len(panel)} otherwise eligible reservoir series were excluded because they did not share enough dates with this fixed panel.")
-    agg_horizon = st.radio("Aggregate forecast horizon", agg_cfg["horizons"],
-                           horizontal=True,
-                           format_func=lambda v: f"{v} {agg_cfg['unit']}",
-                           key="aggregate_horizon")
-    agg_results_key = (geo, agg_freq, int(agg_horizon), len(aggregate), str(aggregate.index.max()))
-    if st.button("Compare models for this geography", key="aggregate_compare", type="primary"):
-        with st.spinner("Evaluating statistical, ML and DL models on common chronological test windows..."):
-            st.session_state["aggregate_results"] = run_backtest(
-                aggregate, int(agg_horizon), n_splits=3, frequency=agg_freq)
-            st.session_state["aggregate_results_key"] = agg_results_key
-    agg_results = st.session_state.get("aggregate_results")
-    if agg_results is not None and st.session_state.get("aggregate_results_key") == agg_results_key:
-        agg_evaluated = agg_results[agg_results["Status"].eq("Evaluated")]
-        if not agg_evaluated.empty:
-            agg_family = (agg_evaluated.groupby("Approach", as_index=False)
-                          .agg(**{"Mean RMSE": ("RMSE", "mean"),
-                                  "Models evaluated": ("Model", "count")})
-                          .sort_values("Mean RMSE"))
-            st.dataframe(agg_family.round(3), hide_index=True, use_container_width=True)
-            st.dataframe(agg_results.round(3), hide_index=True, use_container_width=True)
-        else:
-            st.warning("No model completed the common test windows. See eligibility and failure statuses below.")
-            st.dataframe(agg_results.round(3), hide_index=True, use_container_width=True)
-    eligible_agg_models = []
-    for model_name in MODEL_FUNCTIONS:
-        family_name = next((g for g, names in MODEL_GROUPS.items() if model_name in names), "Other")
-        if len(aggregate) >= model_minimums(agg_freq)[family_name]:
-            eligible_agg_models.append(model_name)
-    if eligible_agg_models:
-        agg_model = st.selectbox("Model for aggregate forecast", eligible_agg_models,
-                                 key="aggregate_forecast_model")
-        if st.button("Generate geographic forecast", key="aggregate_generate"):
-            try:
-                pred = run_forecast(aggregate, int(agg_horizon), agg_model)
-                offset = pd.tseries.frequencies.to_offset(agg_cfg["freq"])
-                future = pd.date_range(aggregate.index.max() + offset,
-                                       periods=int(agg_horizon), freq=agg_cfg["freq"])
-                fig = go.Figure()
-                fig.add_trace(go.Scatter(x=aggregate.index, y=aggregate.values,
-                                         name="Historical common-panel total",
-                                         line=dict(color="#123047", width=2)))
-                fig.add_trace(go.Scatter(x=future, y=pred, name=f"{agg_model} forecast",
-                                         line=dict(color="#078A83", width=3)))
-                fig.update_layout(height=350, xaxis_title="Date",
-                                  yaxis_title="Storage (MCM)",
-                                  margin=dict(l=10, r=10, t=10, b=10))
-                st.plotly_chart(fig, use_container_width=True)
-                st.dataframe(pd.DataFrame({"Date": future,
-                                           "Forecast storage (MCM)": pred}).round(3),
-                             hide_index=True, use_container_width=True)
-            except Exception as exc:
-                st.error(f"Geographic forecast failed: {exc}")
-else:
-    st.warning(
-        f"{geo}: fewer than two reservoir series share at least {agg_minimum} "
-        f"{agg_freq} periods. A defensible aggregate forecast cannot be produced "
-        "from the currently loaded observations. Individual reservoir forecasts remain available below."
-    )
-st.divider()
+eligible_keys=set(zip(eligible_quality["State"],eligible_quality["Reservoir"]))
+series_index=pd.MultiIndex.from_frame(series_data[["state","reservoir"]].astype(str))
+series_data=series_data.loc[series_index.isin(eligible_keys)].copy()
+frequency_labels={"weekly":"Weekly","monthly":"Monthly"}
+frequency_config={
+ "weekly":{"freq":"W-SUN","seasonal":52,"lags":[1,2,3,4,8,13],"windows":[4,8,13],"horizons":[4,8,12],"interpolate":1,"unit":"weeks"},
+ "monthly":{"freq":pd.offsets.MonthEnd(),"seasonal":12,"lags":[1,2,3,6,12],"windows":[3,6,12],"horizons":[3,6,12],"interpolate":1,"unit":"months"},
+}
+frequency=st.selectbox("Forecast frequency",list(frequency_labels),index=1,format_func=lambda v:frequency_labels[v],key="shared_forecast_frequency")
+ACTIVE_FREQ=frequency_config[frequency]["freq"]
+ACTIVE_SEASONAL_PERIOD=frequency_config[frequency]["seasonal"]
+ACTIVE_LAGS=frequency_config[frequency]["lags"]
+ACTIVE_WINDOWS=frequency_config[frequency]["windows"]
 
 st.subheader("1. Select reservoir")
 minimum=model_minimums(frequency)["Statistical"]
@@ -470,7 +511,7 @@ selected=st.selectbox("Reservoir",sorted(eligible_choices))
 state_name,reservoir_name=selected.split(" · ",1)
 raw=series_data[(series_data["state"]==state_name)&(series_data["reservoir"]==reservoir_name)].copy().sort_values("date")
 y,observed,missing_periods,interpolated=prepare_frequency_series(raw,frequency)
-unit="MCM" if metric_choice=="storage" else "metres"
+unit="metres"
 minimum=model_minimums(frequency)["Statistical"]
 c1,c2,c3,c4=st.columns(4)
 c1.metric(f"{frequency_labels[frequency]} observations",f"{len(y):,}")
@@ -478,7 +519,7 @@ c2.metric("First usable period",y.index.min().strftime("%d %b %Y") if len(y) els
 c3.metric("Latest actual observation",observed.index.max().strftime("%d %b %Y") if len(observed) else "—")
 age_days = int((pd.Timestamp.now().normalize() - observed.index.max().normalize()).days) if len(observed) else None
 c4.metric("Short gaps interpolated",f"{interpolated:,}")
-st.caption(f"Target: {metric_labels[metric_choice]}. Weekly/monthly/yearly values are the last genuine observation in each period. Empty periods are not forward-filled; only short internal gaps are interpolated.")
+st.caption(f"Target: water level in metres. Weekly/monthly values are the last genuine observation in each period. Empty periods are not forward-filled; only one-period internal gaps are interpolated.")
 if age_days is not None and age_days > 90:
     st.warning(f"The latest source observation is {age_days} days old. This is a historical forecast from the last reported date, not a live estimate of current reservoir conditions.")
 if missing_periods/max(len(observed.resample(ACTIVE_FREQ)),1)>0.25:
@@ -496,10 +537,10 @@ st.plotly_chart(history_fig,use_container_width=True)
 st.subheader("3. Compare forecasting approaches")
 horizon=st.radio("Forecast horizon",options=frequency_config[frequency]["horizons"],horizontal=True,
  format_func=lambda v:f"{v} {frequency_config[frequency]['unit']}")
-st.markdown("The six candidate models are Holt damped trend, SARIMA, Random Forest, XGBoost, LSTM and GRU. A model is evaluated only when the series has enough observations for that model family. All evaluated models use identical chronological test windows.")
+st.markdown("Models are compared using expanding-window validation on the first 80% of the series and a final chronological test period (the last 20%). Models are compared on identical expanding-window validation origins. The best approach/model is selected using validation RMSE; a separate final 20% rolling-origin test estimates generalisation. Hyperparameters are pre-specified for this project rather than tuned against the test set. Naïve benchmarks are included.")
 if st.button("Run model comparison",type="primary"):
     with st.spinner("Training eligible models on common historical test windows..."):
-        results=run_backtest(y,int(horizon),n_splits=3,frequency=frequency)
+        results=run_backtest(y,int(horizon),n_splits=4,frequency=frequency)
     st.session_state["comparison_results"]=results
     st.session_state["comparison_key"]=(selected,metric_choice,frequency,int(horizon),len(y),str(y.index.max()))
 key=(selected,metric_choice,frequency,int(horizon),len(y),str(y.index.max()))
@@ -509,23 +550,27 @@ if results is not None and st.session_state.get("comparison_key")==key and not r
     if evaluated.empty:
         st.warning("No model completed all common test windows. The eligibility table explains which approaches need more observations.")
     else:
-        family=evaluated.groupby("Approach",as_index=False).agg(**{"Mean RMSE":("RMSE","mean"),"Models evaluated":("Model","count")}).sort_values("Mean RMSE")
+        family=evaluated.groupby("Approach",as_index=False).agg(
+            **{"Mean Validation RMSE":("Validation RMSE","mean"),
+               "Mean Final-test RMSE":("Test RMSE","mean"),
+               "Models evaluated":("Model","count")}
+        ).sort_values("Mean Validation RMSE")
         best_family=family.iloc[0]
-        best_model=evaluated.sort_values("RMSE").iloc[0]
+        best_model=evaluated.sort_values("Validation RMSE").iloc[0]
         a,b=st.columns(2)
-        a.metric("Lowest average family RMSE",best_family["Approach"],f"{best_family['Mean RMSE']:.3f} {unit}")
-        b.metric("Best individual model",best_model["Model"],f"RMSE {best_model['RMSE']:.3f} {unit}")
+        a.metric("Selected approach (validation)",best_family["Approach"],f"Validation RMSE {best_family['Mean Validation RMSE']:.3f} {unit}")
+        b.metric("Selected model (validation)",best_model["Model"],f"Final-test RMSE {best_model['Test RMSE']:.3f} {unit}")
         st.dataframe(family.round(3),hide_index=True,use_container_width=True)
-        family_fig=px.bar(family,x="Approach",y="Mean RMSE",text_auto=".3f",title="Average RMSE by approach")
+        family_fig=px.bar(family,x="Approach",y="Mean Validation RMSE",text_auto=".3f",title="Approach selection using validation RMSE")
         family_fig.update_layout(height=300,margin=dict(l=10,r=10,t=45,b=10),showlegend=False)
         st.plotly_chart(family_fig,use_container_width=True)
-        model_fig=px.bar(evaluated.sort_values("RMSE"),x="Model",y="RMSE",color="Approach",text_auto=".3f")
+        model_fig=px.bar(evaluated.sort_values("Test RMSE"),x="Model",y="Test RMSE",color="Approach",text_auto=".3f",title="Final-test performance (reported, not used for selection)")
         model_fig.update_layout(height=340,margin=dict(l=10,r=10,t=15,b=10))
         st.plotly_chart(model_fig,use_container_width=True)
-        st.info(f"For this reservoir, variable, frequency and horizon, {best_family['Approach']} has the lowest average RMSE. This result is limited to the selected series and test period.")
+        st.info(f"Validation selects {best_family['Approach']} and {best_model['Model']}. The final chronological test RMSE is reported separately as an estimate of generalisation; it is not used to select the winner.")
     st.dataframe(results.round(3),hide_index=True,use_container_width=True)
     with st.expander("How to interpret the metrics"):
-        st.markdown(f"- **MAE ({unit}):** average absolute forecast error.\n- **RMSE ({unit}):** penalises large errors; used for ranking.\n- **sMAPE (%):** relative error; interpret cautiously near zero.\n- **Not eligible:** insufficient observations for that model family.")
+        st.markdown(f"- **Validation RMSE ({unit}):** average error across expanding-window validation folds; used to assess model stability.\n- **Test RMSE ({unit}):** error on the final chronological period, kept out of model selection.\n- **MAE ({unit}):** average absolute error. **sMAPE (%):** relative error; interpret cautiously near zero.\n- The final test is evaluated in rolling-origin blocks; actual observations become available between blocks, but are never used to tune model settings.")
 elif results is None:
     st.caption("Run the comparison to populate model and approach rankings.")
 
@@ -534,7 +579,7 @@ minimums=model_minimums(frequency)
 eligible_names=[]
 for name in MODEL_FUNCTIONS:
     category=next((group for group,names in MODEL_GROUPS.items() if name in names),"Other")
-    if len(y)>=minimums[category]: eligible_names.append(name)
+    if len(y)>=minimums[category] and (name!="Seasonal naïve" or len(y)>=2*ACTIVE_SEASONAL_PERIOD): eligible_names.append(name)
 if not eligible_names:
     st.warning("No forecasting model meets the minimum data requirement for this series and frequency.")
 else:
@@ -555,4 +600,4 @@ else:
             st.error(f"Forecast failed: {exc}")
 
 st.divider()
-st.caption("Sources: CWC and state-agency reservoir observations distributed through NWDP. Storage (MCM) and water level (metres) are forecast separately; discharge records are retained for future analysis but are not treated as storage or forecast targets. Weekly/monthly values are genuine period-end observations, not synthetic daily data. Forecasts are academic estimates, not operational dam-release advice.")
+st.caption("Sources: CWC and state-agency reservoir observations distributed through NWDP. This application forecasts water level only; storage and discharge are excluded. Weekly/monthly values are last observed levels within each period. Forecasts are academic estimates, not operational dam-release advice.")

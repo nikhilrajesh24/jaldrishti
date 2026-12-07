@@ -283,10 +283,16 @@ def load_existing_snapshot() -> pd.DataFrame:
     return old
 
 
-def build_quality_audit(frame: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
+def build_quality_audit(frame: pd.DataFrame, as_of: object | None = None) -> tuple[pd.DataFrame, dict]:
     rows = []
-    today = pd.Timestamp.now(tz="UTC").tz_localize(None).normalize()
+    today = (pd.Timestamp(as_of).normalize() if as_of is not None
+             else pd.Timestamp.now(tz="UTC").tz_localize(None).normalize())
     valid = frame.dropna(subset=["date", "value"]).copy()
+    valid["date"] = pd.to_datetime(valid["date"], errors="coerce").dt.floor("D")
+    valid = valid.dropna(subset=["date"])
+    future_mask = valid["date"] > today
+    future_dated_excluded = int(future_mask.sum())
+    valid = valid.loc[~future_mask].copy()
     for (state, reservoir, metric, unit), group in valid.groupby(["state", "reservoir", "metric", "unit"]):
         daily = group.groupby("date")["value"].last().sort_index()
         first, last = daily.index.min(), daily.index.max()
@@ -320,6 +326,7 @@ def build_quality_audit(frame: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     storage = audit[audit["metric"].eq("storage")] if not audit.empty else audit
     summary = {
         "series_total": int(len(audit)),
+        "future_dated_observations_excluded": future_dated_excluded,
         "storage_series_total": int(len(storage)),
         "storage_series_with_180_observations": int((storage["observation_count"] >= 180).sum()) if not storage.empty else 0,
         "storage_series_fresh_within_14_days": int(storage["fresh_within_14_days"].sum()) if not storage.empty else 0,
