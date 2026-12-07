@@ -1,7 +1,7 @@
 import unittest
 import pandas as pd
 
-from pipeline.fetch_nwdp_reservoirs import standardise, canonical_state, state_from_title
+from pipeline.fetch_nwdp_reservoirs import standardise, canonical_state, state_from_title, canonicalise_state_column
 
 
 class ReservoirIngestionTests(unittest.TestCase):
@@ -63,6 +63,15 @@ class ReservoirIngestionTests(unittest.TestCase):
     def test_cwc_resource_filename_state_tokens_are_mapped(self):
         self.assertEqual(state_from_title("reservior_storage_manual_daily_cwc_od_1970_2025.csv"), "Odisha")
         self.assertEqual(state_from_title("reservior_water_level_manual_daily_cwc_mp_1970_2025.csv"), "Madhya Pradesh")
+
+    def test_vectorised_state_canonicalisation_handles_codes_and_resource_hints(self):
+        frame = pd.DataFrame({
+            "state": ["28", "21", "Reservoir", "Madhya Pradesh"],
+            "source_dataset": ["AP Reservoir", "CWC daily", "CWC daily", "CWC MP"],
+            "source_resource": ["", "storage_cwc_od_1970.csv", "level_cwc_mp_1970.csv", ""],
+        })
+        states = canonicalise_state_column(frame).tolist()
+        self.assertEqual(states, ["Andhra Pradesh", "Odisha", "Madhya Pradesh", "Madhya Pradesh"])
 
 
 if __name__ == "__main__":
