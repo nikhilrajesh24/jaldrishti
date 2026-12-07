@@ -340,7 +340,7 @@ st.caption("This panel forecasts the sum of a fixed group of reservoirs with ove
 agg_data = data[data["metric"].eq("storage")].copy()
 known_states = sorted(s for s in agg_data["state"].dropna().astype(str).unique()
                       if s not in {"Reservoir", "Not specified", "", "nan", "Unknown"})
-geo_options = ["India"] + known_states
+geo_options = ["India"] + sorted(set(STATE_NAMES).union(known_states))
 geo = st.selectbox("Forecast geography", geo_options, key="aggregate_geography")
 agg_freq = st.selectbox("Aggregate forecast frequency", list(frequency_labels),
                         index=2, format_func=lambda v: frequency_labels[v],
