@@ -98,11 +98,34 @@ def read_rainfall():
 
 
 def load_reservoir_targets():
+    parts = []
+    # Include the national NWDP snapshot as well as the bundled long-history
+    # files. The earlier experiment only loaded the two bundled files, which
+    # reduced the target sample to two reservoir series.
+    snapshot = DATA / "india_reservoir_observations.csv.gz"
+    if snapshot.exists():
+        national = pd.read_csv(snapshot, low_memory=False, compression="gzip")
+        required = {"date", "value", "reservoir"}
+        if required.issubset(national.columns):
+            for col, default in [("metric", "unknown"), ("state", "Not specified")]:
+                if col not in national:
+                    national[col] = default
+            national["date"] = pd.to_datetime(national["date"], errors="coerce", dayfirst=True)
+            national["value"] = pd.to_numeric(national["value"], errors="coerce")
+            national["state"] = national["state"].astype(str).str.strip()
+            national["metric"] = national["metric"].astype(str).str.lower().str.strip()
+            national = national[
+                national["state"].isin(["Madhya Pradesh", "Odisha"])
+                & national["metric"].isin(["storage", "level", "water level"])
+            ].dropna(subset=["date", "value"])
+            if not national.empty:
+                national["metric"] = national["metric"].replace({"water level": "level"})
+                parts.append(national[["date", "reservoir", "value", "metric", "state"]])
+
     files = [
         (DATA / "reservior_storage_manual_daily_cwc_od_1970_2025.csv", "storage", "Odisha"),
         (DATA / "reservior_water_level_manual_daily_cwc_mp_1970_2025.csv", "level", "Madhya Pradesh"),
     ]
-    parts = []
     for path, metric, state in files:
         if not path.exists():
             continue
@@ -120,8 +143,10 @@ def load_reservoir_targets():
         }).dropna(subset=["date", "value"])
         parts.append(clean)
     if not parts:
-        raise RuntimeError("Bundled CWC reservoir history files were not found or could not be parsed.")
-    return pd.concat(parts, ignore_index=True)
+        raise RuntimeError("No national or bundled CWC reservoir observations could be parsed.")
+    targets = pd.concat(parts, ignore_index=True)
+    # Prefer bundled historical rows where the national snapshot repeats them.
+    return targets.drop_duplicates(["date", "reservoir", "metric", "state"], keep="last")
 
 
 def feature_frame(target, monthly_rain):
