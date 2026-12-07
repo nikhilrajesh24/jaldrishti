@@ -1,6 +1,12 @@
 name: Refresh India-wide reservoir data
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'pipeline/**'
+      - 'app.py'
+      - '.github/workflows/refresh-india-reservoirs.yml'
   workflow_dispatch:
   schedule:
     - cron: "15 2 * * *" # daily discovery; source publication cadence varies
