@@ -306,7 +306,7 @@ def run_backtest(y,horizon,n_splits=4,frequency="monthly"):
     category_for={name:group for group,names in MODEL_GROUPS.items() for name in names}
     lookback=min(21,max(4,len(y)//5))
     train_min={
-        "Baseline":max(2,horizon+2),
+        "Baseline":max((2*ACTIVE_SEASONAL_PERIOD if len(development)>=2*ACTIVE_SEASONAL_PERIOD else 2),horizon+2),
         "Statistical":max(12,horizon+8),
         "Machine learning":max(max(ACTIVE_LAGS)+25,horizon+12),
         "Deep learning":max(lookback+25,horizon+12),
@@ -413,6 +413,7 @@ data=data.dropna(subset=["date","value"])
 future_rows=int((data["date"].dt.normalize()>today).sum())
 data=data[data["date"].dt.normalize()<=today].copy()
 series_data=data[data["metric"].eq("level")].copy()
+series_data=series_data[~series_data["state"].astype(str).str.lower().isin(["", "nan", "unknown", "not specified", "reservoir"])]
 frequency_labels={"weekly":"Weekly","monthly":"Monthly"}
 frequency_config={
  "weekly":{"freq":"W-SUN","seasonal":52,"lags":[1,2,3,4,8,13],"windows":[4,8,13],"horizons":[4,8,12],"interpolate":1,"unit":"weeks"},
