@@ -5,7 +5,6 @@ on:
     branches: [main]
     paths:
       - 'pipeline/**'
-      - 'app.py'
       - '.github/workflows/refresh-india-reservoirs.yml'
   workflow_dispatch:
   schedule:
