@@ -92,17 +92,24 @@ def standardise(df,dataset,resource,state_hint=""):
     if not d or not stn or not val: raise ValueError(f"Unrecognised schema: {list(df.columns)[:20]}")
     name=str(val).lower()
     metric="level" if "level" in name else "storage"
-    unit="metres" if metric=="level" else ("BCM" if "bcm" in name else "MCM")
+    unit="metres" if metric=="level" else "MCM"
     statecol=col(["state","state name"])
-    date=pd.to_datetime(df[d],errors="coerce",dayfirst=True)
+    timestamp=pd.to_datetime(df[d],errors="coerce",dayfirst=True)
     valnum=pd.to_numeric(df[val].astype(str).str.replace(",","",regex=False),errors="coerce")
-    out=pd.DataFrame({"date":date.dt.floor("D"),"reservoir":df[stn].astype(str).str.strip(),
+    if metric=="storage" and "bcm" in name:
+        valnum=valnum*1000.0
+    out=pd.DataFrame({"timestamp":timestamp,"date":timestamp.dt.floor("D"),
+      "reservoir":df[stn].astype(str).str.strip(),
       "state":df[statecol].astype(str).str.strip() if statecol else state_hint,
       "value":valnum,"metric":metric,"unit":unit,"source_dataset":dataset,
       "source_resource":resource,"retrieved_at_utc":datetime.now(timezone.utc).isoformat()})
-    out=out.dropna(subset=["date","value"])
+    out=out.dropna(subset=["timestamp","value"])
     out=out[out.reservoir.ne("") & out.reservoir.ne("nan")]
-    return out.drop_duplicates(["date","reservoir","state","metric","value"])
+    # For multiple readings per day, retain the last chronological reading.
+    out=(out.sort_values("timestamp")
+         .groupby(["date","reservoir","state","metric","unit","source_dataset","source_resource"],as_index=False)
+         .tail(1).drop(columns=["timestamp"]))
+    return out
 
 def main():
     datasets=discover_dataset_pages()
