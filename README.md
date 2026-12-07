@@ -93,6 +93,18 @@ streamlit run app.py
 3. Select the repository, branch `main`, and main file `app.py`.
 4. Deploy.
 
+## Experimental multivariate extension: rainfall
+
+The branch includes `pipeline/audit_rainfall_multivariate.py` and a dedicated GitHub Actions workflow. The audit downloads CWC rainfall resources distributed through NWDP for Madhya Pradesh and Odisha, then tests whether lagged rainfall adds predictive value for the bundled CWC reservoir series in the overlapping monthly period.
+
+- Rainfall is aggregated from station daily totals to a state-level station-average monthly total. This is a proxy, not catchment-average rainfall.
+- The model uses only previous-month rainfall and the previous three months' rainfall total. It does not use rainfall from the month being forecast or any future rainfall.
+- A Random Forest with rainfall features is compared with the same Random Forest using target-history and seasonal features only.
+- Evaluation is monthly, one-step-ahead, expanding-window backtesting on identical paired observations. A smaller overlapping sample is used rather than pretending rainfall exists across the full reservoir history.
+- The rainfall-augmented model is not part of the user-facing app unless the audit demonstrates a defensible improvement. A negative RMSE change indicates improvement.
+
+The workflow is included on the audit branch; its execution and actual paired-series results must be checked before the rainfall model is promoted into the app.
+
 ## Limitations
 
 - Reservoir coverage depends on which CWC/NWDP resources can be discovered, downloaded and parsed; this is not a census of every Indian reservoir.
