@@ -59,6 +59,7 @@ class ReservoirIngestionTests(unittest.TestCase):
     def test_state_codes_are_mapped(self):
         self.assertEqual(canonical_state("21"), "Odisha")
         self.assertEqual(canonical_state("29"), "Karnataka")
+        self.assertEqual(canonical_state("21.0"), "Odisha")
 
     def test_cwc_resource_filename_state_tokens_are_mapped(self):
         self.assertEqual(state_from_title("reservior_storage_manual_daily_cwc_od_1970_2025.csv"), "Odisha")
@@ -66,7 +67,7 @@ class ReservoirIngestionTests(unittest.TestCase):
 
     def test_vectorised_state_canonicalisation_handles_codes_and_resource_hints(self):
         frame = pd.DataFrame({
-            "state": ["28", "21", "Reservoir", "Madhya Pradesh"],
+            "state": ["28", "21.0", "Reservoir", "Madhya Pradesh"],
             "source_dataset": ["AP Reservoir", "CWC daily", "CWC daily", "CWC MP"],
             "source_resource": ["", "storage_cwc_od_1970.csv", "level_cwc_mp_1970.csv", ""],
         })
