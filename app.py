@@ -263,10 +263,23 @@ def model_minimums(frequency):
 
 
 def run_backtest(y,horizon,n_splits=3,frequency="daily"):
-    """Evaluate eligible models on common chronological test windows."""
+    """Evaluate eligible models on identical chronological test windows."""
     rows=[]
     minimums=model_minimums(frequency)
     category_for={name:group for group,names in MODEL_GROUPS.items() for name in names}
+    lookback=min(21,max(4,len(y)//5))
+    category_train_minimums={
+        "Statistical":max(8,horizon+5),
+        "Machine learning":max(max(ACTIVE_LAGS)+20,horizon+8),
+        "Deep learning":max(lookback+20,horizon+8),
+    }
+    eligible_categories={category for category,required in minimums.items() if len(y)>=required}
+    # Use one shared set of forecast origins for every eligible model family.
+    min_train=max([category_train_minimums[c] for c in eligible_categories],default=8)
+    last_origin=len(y)-horizon
+    origins=(sorted(set(np.linspace(min_train,last_origin,
+             num=min(n_splits,last_origin-min_train+1),dtype=int)))
+             if last_origin>min_train else [])
     for model_name,fn in MODEL_FUNCTIONS.items():
         category=category_for.get(model_name,"Other")
         required=minimums[category]
@@ -274,19 +287,10 @@ def run_backtest(y,horizon,n_splits=3,frequency="daily"):
             rows.append({"Approach":category,"Model":model_name,"Status":f"Not eligible: needs {required} periods",
                          "Test windows":0,"Failed windows":0,"Test points":0,"MAE":np.nan,"RMSE":np.nan,"sMAPE (%)":np.nan})
             continue
-        if category=="Statistical":
-            min_train=max(8,horizon+5)
-        elif category=="Machine learning":
-            min_train=max(max(ACTIVE_LAGS)+20,horizon+8)
-        else:
-            lookback=min(21,max(4,len(y)//5))
-            min_train=max(lookback+20,horizon+8)
-        last_origin=len(y)-horizon
-        if last_origin<=min_train:
+        if not origins:
             rows.append({"Approach":category,"Model":model_name,"Status":"Insufficient holdout history",
                          "Test windows":0,"Failed windows":0,"Test points":0,"MAE":np.nan,"RMSE":np.nan,"sMAPE (%)":np.nan})
             continue
-        origins=sorted(set(np.linspace(min_train,last_origin,num=min(n_splits,last_origin-min_train+1),dtype=int)))
         actual_all,pred_all,failures=[],[],0
         for origin in origins:
             train=y.iloc[:origin]
