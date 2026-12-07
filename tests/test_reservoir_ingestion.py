@@ -1,0 +1,65 @@
+import unittest
+import pandas as pd
+
+from pipeline.fetch_nwdp_reservoirs import standardise, canonical_state
+
+
+class ReservoirIngestionTests(unittest.TestCase):
+    def test_daily_storage_state_lgd_code_is_canonicalised(self):
+        raw = pd.DataFrame({
+            "Station": ["Srisailam"],
+            "State LGD Code": [28],
+            "State": ["28"],
+            "Data Acquisition Time": ["2026-12-01"],
+            "Manual Daily Reservoir storage (mcm)": [1250.5],
+        })
+        out = standardise(raw, "Reservoir Storage Andhra Pradesh", "storage.csv", "Andhra Pradesh")
+        self.assertEqual(len(out), 1)
+        self.assertEqual(out.iloc[0]["state"], "Andhra Pradesh")
+        self.assertEqual(out.iloc[0]["state_lgd_code"], "28")
+        self.assertEqual(out.iloc[0]["metric"], "storage")
+        self.assertEqual(out.iloc[0]["unit"], "MCM")
+        self.assertAlmostEqual(float(out.iloc[0]["value"]), 1250.5)
+
+    def test_water_level_remains_separate_from_storage(self):
+        raw = pd.DataFrame({
+            "Station": ["Bargi"],
+            "State": ["Madhya Pradesh"],
+            "Data Acquisition Time": ["2026-12-01"],
+            "Manual Daily Reservoir water level (m)": [412.3],
+        })
+        out = standardise(raw, "Reservoir Water Level Madhya Pradesh", "level.csv", "Madhya Pradesh")
+        self.assertEqual(out.iloc[0]["metric"], "level")
+        self.assertEqual(out.iloc[0]["unit"], "metres")
+        self.assertAlmostEqual(float(out.iloc[0]["value"]), 412.3)
+
+    def test_discharge_is_ingested_with_its_own_unit(self):
+        raw = pd.DataFrame({
+            "Station": ["Bargi Dam_1"],
+            "State LGD Code": [23],
+            "State": ["Madhya Pradesh"],
+            "Data Acquisition Time": ["2026-12-01 10:00:00"],
+            "Reservoir Discharge (m3/s)": [85.2],
+        })
+        out = standardise(raw, "Reservoir Discharge Bargi Madhya Pradesh", "discharge.csv", "Madhya Pradesh")
+        self.assertEqual(out.iloc[0]["metric"], "discharge")
+        self.assertEqual(out.iloc[0]["unit"], "m3/s")
+        self.assertAlmostEqual(float(out.iloc[0]["value"]), 85.2)
+
+    def test_discharge_without_explicit_unit_is_rejected(self):
+        raw = pd.DataFrame({
+            "Station": ["Bargi Dam_1"],
+            "State": ["Madhya Pradesh"],
+            "Data Acquisition Time": ["2026-12-01"],
+            "Reservoir Discharge": [85.2],
+        })
+        with self.assertRaises(ValueError):
+            standardise(raw, "Reservoir Discharge Bargi Madhya Pradesh", "discharge.csv", "Madhya Pradesh")
+
+    def test_state_codes_are_mapped(self):
+        self.assertEqual(canonical_state("21"), "Odisha")
+        self.assertEqual(canonical_state("29"), "Karnataka")
+
+
+if __name__ == "__main__":
+    unittest.main()
