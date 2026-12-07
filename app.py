@@ -244,7 +244,7 @@ def model_minimums(frequency):
         "daily":{"Statistical":60,"Machine learning":90,"Deep learning":180},
         "weekly":{"Statistical":26,"Machine learning":52,"Deep learning":104},
         "monthly":{"Statistical":18,"Machine learning":36,"Deep learning":60},
-        "yearly":{"Statistical":8,"Machine learning":18,"Deep learning":40},
+        "yearly":{"Statistical":8,"Machine learning":25,"Deep learning":40},
     }[frequency]
 
 
@@ -367,7 +367,7 @@ c2.metric("First usable period",y.index.min().strftime("%d %b %Y") if len(y) els
 c3.metric("Latest actual observation",observed.index.max().strftime("%d %b %Y") if len(observed) else "—")
 c4.metric("Short gaps interpolated",f"{interpolated:,}")
 st.caption(f"Target: {metric_labels[metric_choice]}. Weekly/monthly/yearly values are the last genuine observation in each period. Empty periods are not forward-filled; only short internal gaps are interpolated.")
-if missing_periods/max(len(period_series),1)>0.25:
+if missing_periods/max(len(observed.resample(ACTIVE_FREQ)),1)>0.25:
     st.warning("More than 25% of periods are missing. Interpret forecasts cautiously and inspect the coverage.")
 if len(y)<minimum:
     st.warning(f"This series has {len(y)} usable {frequency} periods. Statistical models require at least {minimum} at this frequency.")
