@@ -347,18 +347,11 @@ def load_live_cwc_data():
 st.sidebar.markdown("## 💧 JalDrishti")
 st.sidebar.caption("Predictive Water Intelligence for India")
 st.sidebar.markdown("---")
-st.sidebar.markdown("### Data controls")
-uploaded = st.sidebar.file_uploader("Add another CWC CSV", type=["csv"])
-st.sidebar.caption("CWC-style CSVs with date, station and storage/level columns are supported.")
-st.sidebar.markdown("---")
-st.sidebar.markdown("**Data sources**")
-st.sidebar.markdown("- Central Water Commission (uploaded datasets)")
-st.sidebar.markdown("- Open-Meteo (weather API)")
-st.sidebar.caption("Official NWDP CSVs are fetched on app load (6-hour cache). CWC national RSMS bulletins are weekly, not minute-by-minute.")
-
-if st.sidebar.button("Refresh official CWC / NWDP data"):
-    load_live_cwc_data.clear()
-    st.rerun()
+st.sidebar.markdown("### Data pipeline")
+st.sidebar.markdown("- **Reservoir observations:** NWDP catalogue snapshot, refreshed automatically by GitHub Actions")
+st.sidebar.markdown("- **Latest CWC feeds:** fetched automatically when the app cache expires")
+st.sidebar.markdown("- **Weather:** Open-Meteo forecast API")
+st.sidebar.caption("No file uploads or manual data-refresh controls are required. Source publication frequency determines how recent observations can be.")
 
 # Primary data is the India-wide NWDP snapshot refreshed by GitHub Actions.
 # Legacy bundled samples are deliberately not loaded as current observations.
@@ -393,14 +386,6 @@ if not all_data.empty:
     all_data = (all_data.sort_values("_priority")
                 .drop_duplicates(["reservoir", "state", "date", "metric", "unit"], keep="last")
                 .drop(columns="_priority"))
-if uploaded is not None:
-    try:
-        extra = standardise_cwc(read_csv_safely(uploaded), uploaded.name)
-        all_data = pd.concat([all_data, extra], ignore_index=True)
-        st.sidebar.success(f"Loaded {extra['reservoir'].nunique()} additional reservoir(s).")
-    except Exception as exc:
-        st.sidebar.error(str(exc))
-
 st.markdown(f"""
 <div class="hero">
   <h1>JalDrishti</h1>
@@ -426,7 +411,7 @@ m2.metric("Storage series", int(storage_count))
 m3.metric("Water-level series", int(level_count))
 m4.metric("Latest observation in files", latest_overall)
 
-st.info("Reservoir observations are refreshed from official NWDP CWC CSV resources when available, without silently substituting bundled historical samples. CWC national reservoir bulletins are published weekly; this is not a minute-by-minute telemetry feed. Storage (MCM) and water level (metres) remain separate measures.")
+st.info("Reservoir observations are loaded automatically from the NWDP national snapshot and available official NWDP feeds. CWC national reservoir bulletins are published weekly; this is not a minute-by-minute telemetry feed. Storage (MCM) and water level (metres) remain separate measures. No manual CSV upload is needed.")
 with st.expander("Official data refresh status", expanded=False):
     if national_status:
         st.json(national_status)
@@ -439,6 +424,15 @@ tabs = st.tabs(["Overview", "Reservoir Explorer", "Forecast Lab", "Weather Intel
 
 with tabs[0]:
     st.subheader("Reservoir data overview")
+    with st.expander("How to read this screen", expanded=True):
+        st.markdown("""
+        This is the national-level summary of the observations currently available to JalDrishti.
+        - **Reservoir series loaded** counts distinct reservoir-and-measurement combinations, not necessarily unique physical dams.
+        - **Storage series** are reported volumes, normally in million cubic metres (MCM).
+        - **Water-level series** are heights, normally in metres. They are not interchangeable with storage.
+        - The trend chart plots reported observations over time. A gap means the source did not provide an observation for that date; it does not mean the reservoir was empty or unchanged.
+        - The latest-observation table shows the newest recorded value for each series. Coverage dates show how much history is available for analysis.
+        """)
     left, right = st.columns([1.6, 1])
     with left:
         chart_data = all_data.copy()
@@ -464,6 +458,11 @@ with tabs[0]:
 
 with tabs[1]:
     st.subheader("Reservoir explorer")
+    with st.expander("What this module does", expanded=True):
+        st.markdown("""
+        Use this screen to inspect one reservoir measurement series in detail. Select a state, reservoir and measure, then review its historical line chart, observation count, first and latest dates, and the underlying source rows.
+        **Why it matters:** before forecasting, check whether the series has enough history, whether observations are frequent and regular, and whether there are long gaps or abrupt changes. The table retains the source label so that individual observations can be traced back to their published dataset.
+        """)
     series_options = (all_data["state"] + " · " + all_data["reservoir"] + " · " + all_data["metric"].str.title()).drop_duplicates().tolist()
     selected_series = st.selectbox("Select a reservoir series", series_options)
     state_sel, reservoir_sel, metric_sel = selected_series.split(" · ", 2)
@@ -488,6 +487,19 @@ with tabs[1]:
 
 with tabs[2]:
     st.subheader("Forecast lab")
+    with st.expander("How forecasting and model comparison work", expanded=True):
+        st.markdown("""
+        This module estimates future reservoir storage from its own historical storage observations. It currently does not convert water level into storage and does not use weather as a model input.
+        - **Holt damped trend:** extends the recent level and trend, while gradually reducing the trend's influence further into the future.
+        - **SARIMA:** models autocorrelation and differencing; annual seasonality is used only when at least two years of daily observations are available.
+        - **Random Forest:** combines many decision trees trained on recent lags, rolling averages/variation and calendar features.
+        - **XGBoost:** builds boosted decision trees sequentially to reduce prediction errors using the same lag-based feature family.
+        - **LSTM / GRU:** recurrent neural networks that learn patterns from sequences of the previous 21 observations. Treat these as experimental when history is limited.
+
+        **Rolling-origin comparison** repeatedly trains on earlier observations and tests on later unseen observations. MAE is the average absolute error; RMSE penalises larger misses more strongly; sMAPE expresses error as a percentage using a symmetric denominator. Lower values are better, but scores are only comparable for the same reservoir, measure, frequency and test horizon.
+
+        Forecast ranges are approximate residual-based intervals, not guaranteed 95% coverage. They should not be used for operational reservoir-release decisions.
+        """)
     storage_series = all_data[all_data.metric == "storage"].copy()
     if storage_series.empty:
         st.warning("Forecasting is currently enabled for storage series only. Water-level observations are kept separate because converting levels into storage requires reservoir-specific elevation–storage curves.")
@@ -555,6 +567,15 @@ with tabs[2]:
 
 with tabs[3]:
     st.subheader("Weather intelligence")
+    with st.expander("What this module means", expanded=True):
+        st.markdown("""
+        This screen retrieves short-range weather forecasts for the supported reservoir locations using Open-Meteo.
+        - **Forecast rainfall** is the sum of forecast precipitation across the selected window.
+        - **Mean temperature** is the average of hourly temperature forecasts over that window.
+        - **Rain probability** is shown as the maximum hourly precipitation probability for each day.
+
+        Weather is provided as context only. It is not currently joined to historical reservoir observations or used by the six storage forecasting models, so this screen does not estimate rainfall-driven inflows or reservoir levels.
+        """)
     st.write("Explore a short-range weather outlook for a reservoir location. Weather forecasts are contextual information in this prototype; they are not yet used as predictors in the storage models.")
     locations = {
         "Rengali Reservoir, Odisha": (21.283333,85.033333),
@@ -586,6 +607,7 @@ with tabs[3]:
 
 with tabs[4]:
     st.subheader("Methodology, data and limitations")
+    st.markdown("This is the technical reference for interpreting the dashboard: where observations come from, how measurements are kept distinct, how forecasts are produced and what the current data cannot support.")
     st.markdown("""
     **Data provenance**
     - Reservoir observations: Central Water Commission (CWC) datasets distributed through the National Water Data Portal (NWDP); the application attempts a live CSV refresh on load using the India-wide NWDP snapshot generated by GitHub Actions; sample CSVs are not labelled as current data.
