@@ -24,8 +24,8 @@ SOURCES = [
 FREQUENCIES = {
     "daily": ("D", 180),
     "weekly": ("W-SUN", 52),
-    "monthly": ("M", 24),
-    "yearly": ("Y", 8),
+    "monthly": (pd.offsets.MonthEnd(), 24),
+    "yearly": (pd.offsets.YearEnd(), 8),
 }
 
 
