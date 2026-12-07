@@ -1,228 +1,36 @@
 {
   "status": "success",
-  "retrieved_at_utc": "2026-12-07T14:05:01.216061+00:00",
+  "retrieved_at_utc": "2026-12-07T14:28:09.108941+00:00",
   "catalogue_datasets_discovered": 72,
-  "datasets_loaded": 9,
+  "datasets_loaded_this_run": 9,
   "records_this_run": 397516,
-  "records_retained": 1192548,
-  "reservoir_series": 184,
-  "storage_series_total": 34,
-  "storage_series_eligible_180_days": 8,
-  "storage_series_eligible_share_pct": 23.5,
-  "storage_series_quality": [
-    {
-      "reservoir": "ARNIOR",
-      "state": "28",
-      "usable_daily_observations": 92,
-      "eligible_180_days": false
-    },
-    {
-      "reservoir": "ARNIOR",
-      "state": "Andhra Pradesh",
-      "usable_daily_observations": 92,
-      "eligible_180_days": false
-    },
-    {
-      "reservoir": "BAHUDA",
-      "state": "28",
-      "usable_daily_observations": 146,
-      "eligible_180_days": false
-    },
-    {
-      "reservoir": "BAHUDA",
-      "state": "Andhra Pradesh",
-      "usable_daily_observations": 146,
-      "eligible_180_days": false
-    },
-    {
-      "reservoir": "BHAIRAVANITIPPA PROJECT",
-      "state": "28",
-      "usable_daily_observations": 16,
-      "eligible_180_days": false
-    },
-    {
-      "reservoir": "BHAIRAVANITIPPA PROJECT",
-      "state": "Andhra Pradesh",
-      "usable_daily_observations": 16,
-      "eligible_180_days": false
-    },
-    {
-      "reservoir": "CHENNARAJASWAMY GUDI",
-      "state": "28",
-      "usable_daily_observations": 4018,
-      "eligible_180_days": true
-    },
-    {
-      "reservoir": "CHENNARAJASWAMY GUDI",
-      "state": "Andhra Pradesh",
-      "usable_daily_observations": 4018,
-      "eligible_180_days": true
-    },
-    {
-      "reservoir": "KALANGI",
-      "state": "28",
-      "usable_daily_observations": 30,
-      "eligible_180_days": false
-    },
-    {
-      "reservoir": "KALANGI",
-      "state": "Andhra Pradesh",
-      "usable_daily_observations": 30,
-      "eligible_180_days": false
-    },
-    {
-      "reservoir": "KALYANI DAM",
-      "state": "28",
-      "usable_daily_observations": 44,
-      "eligible_180_days": false
-    },
-    {
-      "reservoir": "KALYANI DAM",
-      "state": "Andhra Pradesh",
-      "usable_daily_observations": 44,
-      "eligible_180_days": false
-    },
-    {
-      "reservoir": "KRISHNAPURAM.",
-      "state": "28",
-      "usable_daily_observations": 14,
-      "eligible_180_days": false
-    },
-    {
-      "reservoir": "KRISHNAPURAM.",
-      "state": "Andhra Pradesh",
-      "usable_daily_observations": 14,
-      "eligible_180_days": false
-    },
-    {
-      "reservoir": "MALLI MADUGU.",
-      "state": "28",
-      "usable_daily_observations": 59,
-      "eligible_180_days": false
-    },
-    {
-      "reservoir": "MALLI MADUGU.",
-      "state": "Andhra Pradesh",
-      "usable_daily_observations": 59,
-      "eligible_180_days": false
-    },
-    {
-      "reservoir": "MID PENNAR",
-      "state": "28",
-      "usable_daily_observations": 59,
-      "eligible_180_days": false
-    },
-    {
-      "reservoir": "MID PENNAR",
-      "state": "Andhra Pradesh",
-      "usable_daily_observations": 59,
-      "eligible_180_days": false
-    },
-    {
-      "reservoir": "PEDDERU",
-      "state": "28",
-      "usable_daily_observations": 145,
-      "eligible_180_days": false
-    },
-    {
-      "reservoir": "PEDDERU",
-      "state": "Andhra Pradesh",
-      "usable_daily_observations": 145,
-      "eligible_180_days": false
-    },
-    {
-      "reservoir": "PENNAR KUMUDVATHY",
-      "state": "28",
-      "usable_daily_observations": 32,
-      "eligible_180_days": false
-    },
-    {
-      "reservoir": "PENNAR KUMUDVATHY",
-      "state": "Andhra Pradesh",
-      "usable_daily_observations": 32,
-      "eligible_180_days": false
-    },
-    {
-      "reservoir": "RENGALI",
-      "state": "21",
-      "usable_daily_observations": 364,
-      "eligible_180_days": true
-    },
-    {
-      "reservoir": "RENGALI",
-      "state": "Odisha",
-      "usable_daily_observations": 364,
-      "eligible_180_days": true
-    },
-    {
-      "reservoir": "SRI SAILAM PROJECT",
-      "state": "28",
-      "usable_daily_observations": 183,
-      "eligible_180_days": true
-    },
-    {
-      "reservoir": "SRI SAILAM PROJECT",
-      "state": "Andhra Pradesh",
-      "usable_daily_observations": 183,
-      "eligible_180_days": true
-    },
-    {
-      "reservoir": "SUNKESULA",
-      "state": "28",
-      "usable_daily_observations": 59,
-      "eligible_180_days": false
-    },
-    {
-      "reservoir": "SUNKESULA",
-      "state": "Andhra Pradesh",
-      "usable_daily_observations": 59,
-      "eligible_180_days": false
-    },
-    {
-      "reservoir": "UPPER PENNAR PROJECT",
-      "state": "28",
-      "usable_daily_observations": 31,
-      "eligible_180_days": false
-    },
-    {
-      "reservoir": "UPPER PENNAR PROJECT",
-      "state": "Andhra Pradesh",
-      "usable_daily_observations": 31,
-      "eligible_180_days": false
-    },
-    {
-      "reservoir": "YOGIVEMANA RESERVOIR PROJECT",
-      "state": "28",
-      "usable_daily_observations": 151,
-      "eligible_180_days": false
-    },
-    {
-      "reservoir": "YOGIVEMANA RESERVOIR PROJECT",
-      "state": "Andhra Pradesh",
-      "usable_daily_observations": 151,
-      "eligible_180_days": false
-    },
-    {
-      "reservoir": "Zurreru Reservoir",
-      "state": "28",
-      "usable_daily_observations": 641,
-      "eligible_180_days": true
-    },
-    {
-      "reservoir": "Zurreru Reservoir",
-      "state": "Andhra Pradesh",
-      "usable_daily_observations": 641,
-      "eligible_180_days": true
-    }
-  ],
+  "records_retained": 407762,
   "latest_observation": "2026-12-07",
-  "source": "NWDP public dataset catalogue; individual dataset/resource provenance retained",
+  "source": "NWDP public dataset catalogue; CWC and state-agency resources with source provenance",
+  "quality_summary": {
+    "series_total": 93,
+    "storage_series_total": 17,
+    "storage_series_with_180_observations": 17,
+    "storage_series_fresh_within_14_days": 9,
+    "storage_monthly_statistical_eligible": 16,
+    "storage_monthly_ml_eligible": 16,
+    "storage_monthly_dl_eligible": 16,
+    "metrics": {
+      "level": 306086,
+      "storage": 101676
+    },
+    "states_with_storage": [
+      "Andhra Pradesh",
+      "Odisha"
+    ]
+  },
   "details": [
     {
       "dataset": "Reservoir Data (Manual - Daily) Karnataka - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir-data-karnataka",
       "resources_found": 1,
       "records_loaded": 126177,
+      "state_hint": "Karnataka",
       "errors": ""
     },
     {
@@ -230,90 +38,103 @@
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir-water-level-manual-daily-west-bengal-surface-water-department",
       "resources_found": 4,
       "records_loaded": 26309,
-      "errors": ""
+      "state_hint": "West Bengal",
+      "errors": "'timestamp'; 'timestamp'"
     },
     {
       "dataset": "Reservoir Water Level (Manual - Daily) Uttarakhand - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir-water-level-manual-daily-uttarakhand",
       "resources_found": 2,
       "records_loaded": 12545,
-      "errors": ""
+      "state_hint": "Uttarakhand",
+      "errors": "'timestamp'"
     },
     {
       "dataset": "Reservoir Discharge , Ujjani Dam_1 , Maharashtra (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_ujjani_dam_1_maharashtra_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Maharashtra",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Hatnur Head Regulator Canal , Maharashtra (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_hatnur_head_regulator_canal_maharashtra_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Maharashtra",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Hatnur Dam ARG , Maharashtra (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_hatnur_dam_arg_maharashtra_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Maharashtra",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Durgapur Barrage_2 , West Bengal (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_durgapur_barrage_2_west_bengal_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "West Bengal",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Bhima-Sina Link Canal , Maharashtra (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_bhima-sina_link_canal_maharashtra_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Maharashtra",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Hatnur Dam_2 , Maharashtra (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_hatnur_dam_2_maharashtra_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Maharashtra",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Okhla Barrage-Agra Canal - SCADA , Uttar Pradesh (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_okhla_barrage-agra_canal_-_scada_uttar_pradesh_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Uttar Pradesh",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Okhla Barrage - SCADA , Uttar Pradesh (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_okhla_barrage_-_scada_uttar_pradesh_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Uttar Pradesh",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Matatila Dam , Uttar Pradesh (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_matatila_dam_uttar_pradesh_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Uttar Pradesh",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Mukerian Hydel Channel HR , Punjab (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_mukerian_hydel_channel_hr_punjab_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Punjab",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir  Water Level (Telemetry - Hourly) Bhakra Beas Management Board, Chandigarh - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir-water-level-telemetry-hourly-bhakra-beas-management-board-chandigarh",
       "resources_found": 2,
       "records_loaded": 4344,
+      "state_hint": "",
       "errors": ""
     },
     {
@@ -321,328 +142,375 @@
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_pench_head_regulator_canal-2_maharashtra_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Maharashtra",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge, Pench Head Regulator Canal-1, Maharashtra (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_pench_head_regulator_canal-1_maharashtra_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Maharashtra",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Pench Dam , Maharashtra (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_pench_dam_maharashtra_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Maharashtra",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Ramnagar Barrage Head Regulator , Uttarakhand (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_ramnagar_barrage_head_regulator_uttarakhand_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Uttarakhand",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Ramnagar Barrage , Uttarakhand (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_ramnagar_barrage_uttarakhand_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Uttarakhand",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Gaula Head Regulator , Uttarakhand (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_gaula_head_regulator_uttarakhand_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Uttarakhand",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Gaula Barrage_1 , Uttarakhand (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_gaula_barrage_1_uttarakhand_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Uttarakhand",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Madhya Ganga Barrage-RMC , Uttar Pradesh (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_madhya_ganga_barrage-rmc_uttar_pradesh_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Uttar Pradesh",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Madhya Ganga Barrage_1 , Uttar Pradesh (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_madhya_ganga_barrage_1_uttar_pradesh_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Uttar Pradesh",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Sri Ram Sagar Dam , Telangana (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_sri_ram_sagar_dam_telangana_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Telangana",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Saraswati Canal Head Regulator , Telangana (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_saraswati_canal_head_regulator_telangana_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Telangana",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Lower Manair Dam_2 , Telangana (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_lower_manair_dam_2_telangana_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Telangana",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Lower Manair Canal Head Regulator , Telangana (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_lower_manair_canal_head_regulator_telangana_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Telangana",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Lakshmi Canal Head Regulator , Telangana (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_lakshmi_canal_head_regulator_telangana_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Telangana",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Kakatiya Canal Head Regulator , Telangana (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_kakatiya_canal_head_regulator_telangana_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Telangana",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Kaddam Narayan Reddy Head Regulator , Telangana (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_kaddam_narayan_reddy_head_regulator_telangana_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Telangana",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Kaddam Narayan Reddy Dam , Telangana (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_kaddam_narayan_reddy_dam_telangana_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Telangana",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Flood Flow Canal Head Regulator , Telangana (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_flood_flow_canal_head_regulator_telangana_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Telangana",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , RMC_Head Regulator , Rajasthan (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_rmc_head_regulator_rajasthan_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Rajasthan",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Mahi Head Regulator Canal , Rajasthan (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_mahi_head_regulator_canal_rajasthan_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Rajasthan",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Mahi Dam_1 , Rajasthan (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_mahi_dam_1_rajasthan_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Rajasthan",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Mahi Bajaj Sagar Dam_1 , Rajasthan (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_mahi_bajaj_sagar_dam_1_rajasthan_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Rajasthan",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , LMC-Head Regulator , Rajasthan (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_lmc-head_regulator_rajasthan_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Rajasthan",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Kagdi Pick up Head Regulator , Rajasthan (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_kagdi_pick_up_head_regulator_rajasthan_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Rajasthan",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Gudha Dam RMC , Rajasthan (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_gudha_dam_rmc_rajasthan_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Rajasthan",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Gudha Dam LMC , Rajasthan (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_gudha_dam_lmc_rajasthan_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Rajasthan",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Gudha Dam_1 , Rajasthan (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_gudha_dam_1_rajasthan_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Rajasthan",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Bisalpur Dam-LMC , Rajasthan (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_bisalpur_dam-lmc_rajasthan_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Rajasthan",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Bisalpur Dam_1 , Rajasthan (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_bisalpur_dam_1_rajasthan_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Rajasthan",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Shahnehar Barrage , Punjab (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_shahnehar_barrage_punjab_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Punjab",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Tawa Dam , Madhya Pradesh (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_tawa_dam_madhya_pradesh_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Madhya Pradesh",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Sanjay Sarovar Head Regulator , Madhya Pradesh (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_sanjay_sarovar_head_regulator_madhya_pradesh_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Madhya Pradesh",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Sanjay Sarovar Dam , Madhya Pradesh (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_sanjay_sarovar_dam_madhya_pradesh_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Madhya Pradesh",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , RMC Mohini Pickup Weir , Madhya Pradesh (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_rmc_mohini_pickup_weir_madhya_pradesh_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Madhya Pradesh",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Rajiv Sagar Head Regulator Canal-2 , Madhya Pradesh (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_rajiv_sagar_head_regulator_canal-2_madhya_pradesh_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Madhya Pradesh",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Rajiv Sagar Head Regulator Canal-1 , Madhya Pradesh (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_rajiv_sagar_head_regulator_canal-1_madhya_pradesh_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Madhya Pradesh",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Rajiv Sagar Dam , Madhya Pradesh (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_rajiv_sagar_dam_madhya_pradesh_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Madhya Pradesh",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Mohini Pickup Weir , Madhya Pradesh (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_mohini_pickup_weir_madhya_pradesh_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Madhya Pradesh",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , LMC Mohini Pickup Weir , Madhya Pradesh (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_lmc_mohini_pickup_weir_madhya_pradesh_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Madhya Pradesh",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Ghoghra Nala Head Regulator , Madhya Pradesh (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_ghoghra_nala_head_regulator_madhya_pradesh_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Madhya Pradesh",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Gandhi Sagar Dam_1 , Madhya Pradesh (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_gandhi_sagar_dam_1_madhya_pradesh_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Madhya Pradesh",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Bargi Dam LBC Head Regulator , Madhya Pradesh (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_bargi_dam_lbc_head_regulator_madhya_pradesh_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Madhya Pradesh",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Bargi Dam_1 , Madhya Pradesh (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_bargi_dam_1_madhya_pradesh_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Madhya Pradesh",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Bansagar Dam_2 , Madhya Pradesh (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_bansagar_dam_2_madhya_pradesh_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Madhya Pradesh",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge, Atal Sagar Dam, Madhya Pradesh (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_atal_sagar_dam_madhya_pradesh_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib; Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Madhya Pradesh",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir  Water Storage  Level (Manual - Daily) Centre Water Commission - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir-water-level-manual-daily-centre-water-commission_cwc",
       "resources_found": 4,
       "records_loaded": 385,
-      "errors": ""
+      "state_hint": "",
+      "errors": "'timestamp'; 'timestamp'"
     },
     {
       "dataset": "Reservoir  Storage (Manual - Daily), Andhra Pradesh Surface Water  Department - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir-water-level-manual-daily-andhra-pradesh-surface-water-department",
       "resources_found": 4,
       "records_loaded": 224221,
+      "state_hint": "Andhra Pradesh",
       "errors": ""
     },
     {
@@ -650,13 +518,15 @@
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir-water-level-manual-daily-bhakra-beas-management-board-chandigarh",
       "resources_found": 2,
       "records_loaded": 1,
-      "errors": ""
+      "state_hint": "",
+      "errors": "'timestamp'"
     },
     {
       "dataset": "Reservoir Water Level, Pench Reservoir , Maharashtra (Telemetry - Hourly) (2019-2026) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir-water-level-pench-reservoir-maharashtra-telemetry-hourly-2023-2026",
       "resources_found": 1,
       "records_loaded": 2390,
+      "state_hint": "Maharashtra",
       "errors": ""
     },
     {
@@ -664,6 +534,7 @@
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir-water-level-totladoh-reservoir-maharashtra-telemetry-hourly-2023-2026",
       "resources_found": 1,
       "records_loaded": 1144,
+      "state_hint": "Maharashtra",
       "errors": ""
     },
     {
@@ -671,6 +542,7 @@
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir",
       "resources_found": 3,
       "records_loaded": 0,
+      "state_hint": "",
       "errors": "Error tokenizing data. C error: Expected 1 fields in line 22, saw 27\n; JSON resource did not contain a tabular record list; Error tokenizing data. C error: Expected 1 fields in line 6, saw 2\n"
     },
     {
@@ -678,49 +550,56 @@
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_ujjani_dam_rain_gauge_maharashtra_telemetry_hourly",
       "resources_found": 1,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Maharashtra",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Ujjani Dam Head Regulator Canal , Maharashtra (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_ujjani_dam_head_regulator_canal_maharashtra_telemetry_hourly",
       "resources_found": 1,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "Maharashtra",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Durgapur Scada-Panchet Dam , West Bengal (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_durgapur_scada-panchet_dam_west_bengal_telemetry_hourly",
       "resources_found": 1,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "West Bengal",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Durgapur SCADA-Dishergarh Bridge , West Bengal (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_durgapur_scada-dishergarh_bridge_west_bengal_telemetry_hourly",
       "resources_found": 1,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "West Bengal",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Durgapur Scada-Barakar , West Bengal (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_durgapur_scada-barakar_west_bengal_telemetry_hourly",
       "resources_found": 1,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "West Bengal",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Durgapur Barrage-RBMC , West Bengal (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_durgapur_barrage-rbmc_west_bengal_telemetry_hourly",
       "resources_found": 1,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "West Bengal",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
       "dataset": "Reservoir Discharge , Durgapur Barrage-LBMC , West Bengal (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_durgapur_barrage-lbmc_west_bengal_telemetry_hourly",
       "resources_found": 1,
       "records_loaded": 0,
-      "errors": "Unrecognised schema: ['SlNo', 'Station', 'Agency', 'State LGD Code', 'State', 'District LGD Code', 'District', 'Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtrib"
+      "state_hint": "West Bengal",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     }
   ]
 }
