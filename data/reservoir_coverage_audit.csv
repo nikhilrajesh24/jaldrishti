@@ -1,94 +1,94 @@
 state,reservoir,metric,unit,first_observation,last_observation,observation_count,observation_density,max_gap_days,latest_observation_age_days,fresh_within_14_days,monthly_periods,weekly_periods,statistical_monthly_eligible,ml_monthly_eligible,dl_monthly_eligible,statistical_weekly_eligible,ml_weekly_eligible,dl_weekly_eligible
-Andhra Pradesh,ADINIMMAYA PALLI,level,metres,2006-01-01,2026-12-08,6600,0.863,367,2,True,240,977,True,True,True,True,True,True
-Andhra Pradesh,ARNIOR,level,metres,2006-01-01,2024-12-09,6533,0.944,23,731,False,228,959,True,True,True,True,True,True
-Andhra Pradesh,BAHUDA,level,metres,2006-01-01,2026-12-08,6599,0.863,377,2,True,240,969,True,True,True,True,True,True
-Andhra Pradesh,BHAIRAVANITIPPA PROJECT,level,metres,2006-01-01,2026-12-06,7054,0.923,34,4,True,252,1032,True,True,True,True,True,True
-Andhra Pradesh,CHENNARAJASWAMY GUDI,level,metres,2006-01-01,2024-12-11,6856,0.991,20,729,False,228,985,True,True,True,True,True,True
-Andhra Pradesh,KALANGI,level,metres,2006-01-01,2025-12-03,6712,0.922,31,372,False,240,987,True,True,True,True,True,True
-Andhra Pradesh,KALYANI DAM,level,metres,2006-01-01,2026-12-02,6856,0.897,224,8,True,241,1001,True,True,True,True,True,True
-Andhra Pradesh,KRISHNAPURAM.,level,metres,2006-01-01,2026-11-27,6716,0.88,342,13,True,234,989,True,True,True,True,True,True
-Andhra Pradesh,MALLI MADUGU.,level,metres,2006-01-01,2026-12-02,6885,0.901,31,8,True,252,1016,True,True,True,True,True,True
-Andhra Pradesh,MID PENNAR,level,metres,2006-01-01,2025-12-02,6934,0.953,30,373,False,240,1004,True,True,True,True,True,True
-Andhra Pradesh,PEDDERU,level,metres,2006-01-01,2026-12-08,7123,0.931,29,2,True,252,1039,True,True,True,True,True,True
-Andhra Pradesh,PENNAR KUMUDVATHY,level,metres,2006-01-01,2026-12-02,6981,0.914,31,8,True,252,1020,True,True,True,True,True,True
-Andhra Pradesh,SRI SAILAM PROJECT,level,metres,2006-01-01,2026-12-09,7076,0.925,29,1,True,252,1033,True,True,True,True,True,True
-Andhra Pradesh,SUNKESULA,level,metres,2006-01-01,2025-12-02,6843,0.94,30,373,False,240,994,True,True,True,True,True,True
-Andhra Pradesh,SURATAPALLI.,level,metres,2006-01-01,2020-12-31,5411,0.988,20,2170,False,180,779,True,True,True,True,True,True
-Andhra Pradesh,SWARNAMUKHI.,level,metres,2006-01-01,2026-12-02,6541,0.856,388,8,True,240,970,True,True,True,True,True,True
-Andhra Pradesh,TBP HLC 104.775 KM,level,metres,2007-01-07,2025-12-02,6385,0.925,30,373,False,228,934,True,True,True,True,True,True
-Andhra Pradesh,U/S of Somasila Project,level,metres,2019-03-05,2019-05-03,2,0.033,59,2778,False,2,2,False,False,False,False,False,False
-Andhra Pradesh,UPPER PENNAR PROJECT,level,metres,2006-01-01,2025-12-02,6907,0.949,30,373,False,240,1002,True,True,True,True,True,True
-Andhra Pradesh,YOGIVEMANA RESERVOIR PROJECT,level,metres,2017-01-12,2026-12-05,2480,0.686,34,5,True,120,390,True,True,True,True,True,True
-Andhra Pradesh,Zurreru Reservoir,level,metres,2016-01-04,2024-12-01,2717,0.835,31,739,False,108,408,True,True,True,True,True,True
-Andhra Pradesh,ARNIOR,storage,MCM,2006-01-01,2024-12-09,6456,0.933,27,731,False,228,949,True,True,True,True,True,True
-Andhra Pradesh,BAHUDA,storage,MCM,2006-01-01,2026-12-08,7269,0.951,29,2,True,252,1054,True,True,True,True,True,True
-Andhra Pradesh,BHAIRAVANITIPPA PROJECT,storage,MCM,2006-01-01,2026-12-06,7056,0.923,34,4,True,252,1032,True,True,True,True,True,True
-Andhra Pradesh,CHENNARAJASWAMY GUDI,storage,MCM,2006-01-01,2024-12-11,6856,0.991,20,729,False,228,985,True,True,True,True,True,True
-Andhra Pradesh,KALANGI,storage,MCM,2006-01-01,2024-12-09,6668,0.964,23,731,False,228,971,True,True,True,True,True,True
-Andhra Pradesh,KALYANI DAM,storage,MCM,2006-01-01,2026-12-02,6855,0.897,224,8,True,241,1001,True,True,True,True,True,True
-Andhra Pradesh,KRISHNAPURAM.,storage,MCM,2006-01-01,2025-12-05,6742,0.926,151,370,False,233,989,True,True,True,True,True,True
-Andhra Pradesh,MALLI MADUGU.,storage,MCM,2006-01-01,2026-12-02,6884,0.901,31,8,True,252,1016,True,True,True,True,True,True
-Andhra Pradesh,MID PENNAR,storage,MCM,2006-01-01,2025-12-02,6634,0.912,366,373,False,228,958,True,True,True,True,True,True
-Andhra Pradesh,PEDDERU,storage,MCM,2006-01-01,2026-12-08,7107,0.929,29,2,True,252,1037,True,True,True,True,True,True
-Andhra Pradesh,PENNAR KUMUDVATHY,storage,MCM,2006-01-06,2026-12-01,6843,0.896,31,9,True,252,1002,True,True,True,True,True,True
-Andhra Pradesh,SRI SAILAM PROJECT,storage,MCM,2006-01-01,2026-12-09,7061,0.923,29,1,True,252,1033,True,True,True,True,True,True
-Andhra Pradesh,SUNKESULA,storage,MCM,2006-01-01,2025-12-02,6846,0.941,30,373,False,240,994,True,True,True,True,True,True
-Andhra Pradesh,UPPER PENNAR PROJECT,storage,MCM,2006-01-01,2026-12-01,6928,0.907,31,9,True,252,1015,True,True,True,True,True,True
-Andhra Pradesh,YOGIVEMANA RESERVOIR PROJECT,storage,MCM,2017-01-12,2026-12-05,2366,0.654,339,5,True,110,368,True,True,True,True,True,True
-Andhra Pradesh,Zurreru Reservoir,storage,MCM,2016-01-04,2024-12-01,2741,0.842,31,739,False,108,415,True,True,True,True,True,True
-Himachal Pradesh,Baspa PH_BBMB,level,metres,1970-01-01,2026-12-05,1896,0.091,10826,5,True,100,351,True,True,True,True,True,True
-Himachal Pradesh,Bhakra Dam RL1700_BBMB,level,metres,2019-05-10,2019-10-05,2,0.013,148,2623,False,2,2,False,False,False,False,False,False
-Himachal Pradesh,Karcham Wangtu PH_BBMB,level,metres,1970-02-11,2026-12-05,2282,0.11,17569,5,True,100,370,True,True,True,True,True,True
-Himachal Pradesh,Larji PH_BBMB,level,metres,2019-01-09,2021-12-06,288,0.271,31,1830,False,36,83,True,True,False,True,True,False
-Himachal Pradesh,Nathpa Jhakri PH_BBMB,level,metres,2022-01-10,2022-12-11,60,0.179,30,1460,False,12,24,False,False,False,False,False,False
-Himachal Pradesh,Rampur PH_BBMB,level,metres,2019-01-12,2024-08-05,323,0.159,469,857,False,45,102,True,True,False,True,True,False
-Jharkhand,Maithon Dam,level,metres,2011-01-07,2023-12-10,2118,0.449,393,1096,False,144,384,True,True,True,True,True,True
-Jharkhand,Massanjore Dam,level,metres,2011-01-07,2023-12-10,2252,0.477,30,1096,False,156,414,True,True,True,True,True,True
-Jharkhand,Tenughat Dam,level,metres,2011-01-07,2023-12-10,2108,0.447,393,1096,False,144,383,True,True,True,True,True,True
-Karnataka,Almatti Dam,level,metres,2006-06-08,2026-12-10,6288,0.839,76,0,True,244,1007,True,True,True,True,True,True
-Karnataka,Amaravathy,level,metres,2025-01-07,2026-12-10,545,0.775,26,0,True,24,84,True,False,False,True,True,False
-Karnataka,Amarja Dam,level,metres,2018-01-12,2026-12-10,2895,0.889,31,0,True,108,434,True,True,True,True,True,True
-Karnataka,Bennithora Dam,level,metres,2018-01-12,2026-12-10,2894,0.889,31,0,True,108,434,True,True,True,True,True,True
-Karnataka,Bhadra Dam,level,metres,2006-01-06,2026-12-10,7028,0.919,29,0,True,252,1054,True,True,True,True,True,True
-Karnataka,Bhavani,level,metres,2018-01-10,2026-12-10,1324,0.407,1124,0,True,70,228,True,True,True,True,True,True
-Karnataka,Bhima Lift Dam (Sonna Barrage),level,metres,2026-01-10,2026-12-10,114,0.34,29,0,True,12,24,False,False,False,False,False,False
-Karnataka,Chandrampalli Dam,level,metres,2018-01-12,2026-12-10,2894,0.889,31,0,True,108,434,True,True,True,True,True,True
-Karnataka,Chulkinala Dam,level,metres,2018-01-12,2026-12-10,2893,0.889,31,0,True,108,434,True,True,True,True,True,True
-Karnataka,Gandorinala Dam,level,metres,2018-01-12,2026-12-10,2894,0.889,31,0,True,108,434,True,True,True,True,True,True
-Karnataka,Gayathri Reservoir,level,metres,2021-01-06,2021-12-06,38,0.113,31,1830,False,12,17,False,False,False,False,False,False
-Karnataka,Gerusoppa Dam,level,metres,2023-01-06,2026-01-31,906,0.807,52,313,False,37,140,True,True,False,True,True,True
-Karnataka,Harangi Dam,level,metres,1990-01-01,2026-12-10,13485,0.999,2,0,True,444,1928,True,True,True,True,True,True
-Karnataka,Hattikuni Dam,level,metres,2018-01-12,2026-12-10,2894,0.889,31,0,True,108,434,True,True,True,True,True,True
-Karnataka,Hemavathy Dam,level,metres,1990-01-01,2026-12-10,13491,1.0,2,0,True,444,1928,True,True,True,True,True,True
-Karnataka,Hidkal Dam,level,metres,2006-01-06,2026-12-10,7019,0.918,29,0,True,252,1055,True,True,True,True,True,True
-Karnataka,K.R.Sagara Dam,level,metres,1990-01-01,2026-12-10,13493,1.0,1,0,True,444,1928,True,True,True,True,True,True
-Karnataka,Kabini Dam,level,metres,1990-01-01,2026-12-10,13491,1.0,2,0,True,444,1928,True,True,True,True,True,True
-Karnataka,Kadra Dam,level,metres,2023-01-06,2026-01-31,906,0.807,52,313,False,37,140,True,True,False,True,True,True
-Karnataka,Karanja Dam,level,metres,2018-01-12,2026-12-10,2895,0.889,31,0,True,108,434,True,True,True,True,True,True
-Karnataka,Linganamakki Dam,level,metres,2023-01-06,2026-01-31,906,0.807,52,313,False,37,140,True,True,False,True,True,True
-Karnataka,Lower Mullamari Dam,level,metres,2018-01-12,2026-12-10,2895,0.889,31,0,True,108,434,True,True,True,True,True,True
-Karnataka,Malaprabha Dam,level,metres,2006-01-06,2026-12-10,6910,0.904,29,0,True,252,1055,True,True,True,True,True,True
-Karnataka,Mani,level,metres,2023-01-06,2026-01-31,906,0.807,52,313,False,37,140,True,True,False,True,True,True
-Karnataka,Markandeya Dam,level,metres,2026-01-06,2026-12-10,197,0.581,26,0,True,12,34,False,False,False,True,False,False
-Karnataka,Mettur,level,metres,2018-01-10,2026-12-10,1325,0.407,1124,0,True,70,229,True,True,True,True,True,True
-Karnataka,Narayanapur Dam,level,metres,2026-01-10,2026-12-10,114,0.34,29,0,True,12,24,False,False,False,False,False,False
-Karnataka,Soudagar Dam,level,metres,2018-01-12,2026-12-10,2894,0.889,31,0,True,108,434,True,True,True,True,True,True
-Karnataka,Supa Dam,level,metres,2023-01-06,2026-01-31,906,0.807,52,313,False,37,140,True,True,False,True,True,True
-Karnataka,Talakalale Dam,level,metres,2023-01-06,2026-01-31,906,0.807,52,313,False,37,140,True,True,False,True,True,True
-Karnataka,Tattihalla Dam,level,metres,2023-01-06,2026-01-31,906,0.807,52,313,False,37,140,True,True,False,True,True,True
-Karnataka,Tungabhadra Dam,level,metres,2006-01-06,2026-12-10,6943,0.908,29,0,True,252,1055,True,True,True,True,True,True
-Karnataka,Upper Mullamari Dam,level,metres,2018-01-12,2026-12-10,2895,0.889,31,0,True,108,434,True,True,True,True,True,True
-Karnataka,Vanivilasa Sagar Dam,level,metres,2021-01-08,2026-12-10,1886,0.872,27,0,True,72,293,True,True,True,True,True,True
-Madhya Pradesh,Bargi Reservoir,level,metres,2021-01-06,2021-12-06,32,0.096,31,1830,False,12,15,False,False,False,False,False,False
-Maharashtra,Pench Reservoir,level,metres,2019-01-07,2026-12-10,2472,0.854,30,0,True,96,376,True,True,True,True,True,True
-Maharashtra,Totladoh,level,metres,2023-01-04,2026-12-10,1220,0.849,24,0,True,48,187,True,True,False,True,True,True
-Odisha,RENGALI,storage,MCM,2010-01-01,2010-12-30,364,1.0,1,5824,False,12,53,False,False,False,True,True,False
-Uttarakhand,BHIMTAL,level,metres,1990-01-01,2017-12-31,6487,0.634,2196,3266,False,216,933,True,True,True,True,True,True
-Uttarakhand,NAUKUCHIATAL,level,metres,1990-01-01,2016-12-31,6122,0.621,2196,3631,False,204,881,True,True,True,True,True,True
-West Bengal,Durgapur Barrage,level,metres,2011-01-07,2023-12-10,2212,0.469,31,1096,False,156,406,True,True,True,True,True,True
-West Bengal,Hinglow Dam,level,metres,2015-01-08,2023-12-10,1468,0.45,29,1096,False,108,275,True,True,True,True,True,True
-West Bengal,Kangsabati Dam,level,metres,1986-01-01,2023-12-10,13028,0.94,29,1096,False,456,1895,True,True,True,True,True,True
-West Bengal,Mahananda Barrage,level,metres,2019-01-06,2023-12-10,926,0.514,28,1096,False,60,166,True,True,True,True,True,True
-West Bengal,Panchet Dam,level,metres,2011-01-07,2023-12-10,1924,0.408,393,1096,False,132,351,True,True,True,True,True,True
-West Bengal,Teesta Barrage,level,metres,2016-01-07,2023-12-10,1442,0.498,28,1096,False,96,261,True,True,True,True,True,True
-West Bengal,Tilpara Barrage,level,metres,2011-01-07,2023-12-10,2222,0.471,32,1096,False,156,407,True,True,True,True,True,True
+Andhra Pradesh,ADINIMMAYA PALLI,level,metres,2006-01-01,2026-12-08,6600,0.863,367,3,True,240,977,True,True,True,True,True,True
+Andhra Pradesh,ARNIOR,level,metres,2006-01-01,2024-12-09,6533,0.944,23,732,False,228,959,True,True,True,True,True,True
+Andhra Pradesh,BAHUDA,level,metres,2006-01-01,2026-12-08,6599,0.863,377,3,True,240,969,True,True,True,True,True,True
+Andhra Pradesh,BHAIRAVANITIPPA PROJECT,level,metres,2006-01-01,2026-12-06,7054,0.923,34,5,True,252,1032,True,True,True,True,True,True
+Andhra Pradesh,CHENNARAJASWAMY GUDI,level,metres,2006-01-01,2024-12-11,6856,0.991,20,730,False,228,985,True,True,True,True,True,True
+Andhra Pradesh,KALANGI,level,metres,2006-01-01,2025-12-03,6712,0.922,31,373,False,240,987,True,True,True,True,True,True
+Andhra Pradesh,KALYANI DAM,level,metres,2006-01-01,2026-12-02,6856,0.897,224,9,True,241,1001,True,True,True,True,True,True
+Andhra Pradesh,KRISHNAPURAM.,level,metres,2006-01-01,2026-12-11,6717,0.878,342,0,True,235,990,True,True,True,True,True,True
+Andhra Pradesh,MALLI MADUGU.,level,metres,2006-01-01,2026-12-02,6885,0.901,31,9,True,252,1016,True,True,True,True,True,True
+Andhra Pradesh,MID PENNAR,level,metres,2006-01-01,2025-12-02,6934,0.953,30,374,False,240,1004,True,True,True,True,True,True
+Andhra Pradesh,PEDDERU,level,metres,2006-01-01,2026-12-08,7123,0.931,29,3,True,252,1039,True,True,True,True,True,True
+Andhra Pradesh,PENNAR KUMUDVATHY,level,metres,2006-01-01,2026-12-02,6981,0.914,31,9,True,252,1020,True,True,True,True,True,True
+Andhra Pradesh,SRI SAILAM PROJECT,level,metres,2006-01-01,2026-12-09,7076,0.925,29,2,True,252,1033,True,True,True,True,True,True
+Andhra Pradesh,SUNKESULA,level,metres,2006-01-01,2025-12-02,6843,0.94,30,374,False,240,994,True,True,True,True,True,True
+Andhra Pradesh,SURATAPALLI.,level,metres,2006-01-01,2020-12-31,5411,0.988,20,2171,False,180,779,True,True,True,True,True,True
+Andhra Pradesh,SWARNAMUKHI.,level,metres,2006-01-01,2026-12-02,6541,0.856,388,9,True,240,970,True,True,True,True,True,True
+Andhra Pradesh,TBP HLC 104.775 KM,level,metres,2007-01-07,2025-12-02,6385,0.925,30,374,False,228,934,True,True,True,True,True,True
+Andhra Pradesh,U/S of Somasila Project,level,metres,2019-03-05,2019-05-03,2,0.033,59,2779,False,2,2,False,False,False,False,False,False
+Andhra Pradesh,UPPER PENNAR PROJECT,level,metres,2006-01-01,2025-12-02,6907,0.949,30,374,False,240,1002,True,True,True,True,True,True
+Andhra Pradesh,YOGIVEMANA RESERVOIR PROJECT,level,metres,2017-01-12,2026-12-05,2480,0.686,34,6,True,120,390,True,True,True,True,True,True
+Andhra Pradesh,Zurreru Reservoir,level,metres,2016-01-04,2024-12-01,2717,0.835,31,740,False,108,408,True,True,True,True,True,True
+Andhra Pradesh,ARNIOR,storage,MCM,2006-01-01,2024-12-09,6456,0.933,27,732,False,228,949,True,True,True,True,True,True
+Andhra Pradesh,BAHUDA,storage,MCM,2006-01-01,2026-12-08,7269,0.951,29,3,True,252,1054,True,True,True,True,True,True
+Andhra Pradesh,BHAIRAVANITIPPA PROJECT,storage,MCM,2006-01-01,2026-12-06,7056,0.923,34,5,True,252,1032,True,True,True,True,True,True
+Andhra Pradesh,CHENNARAJASWAMY GUDI,storage,MCM,2006-01-01,2024-12-11,6856,0.991,20,730,False,228,985,True,True,True,True,True,True
+Andhra Pradesh,KALANGI,storage,MCM,2006-01-01,2024-12-09,6668,0.964,23,732,False,228,971,True,True,True,True,True,True
+Andhra Pradesh,KALYANI DAM,storage,MCM,2006-01-01,2026-12-02,6855,0.897,224,9,True,241,1001,True,True,True,True,True,True
+Andhra Pradesh,KRISHNAPURAM.,storage,MCM,2006-01-01,2025-12-05,6742,0.926,151,371,False,233,989,True,True,True,True,True,True
+Andhra Pradesh,MALLI MADUGU.,storage,MCM,2006-01-01,2026-12-02,6884,0.901,31,9,True,252,1016,True,True,True,True,True,True
+Andhra Pradesh,MID PENNAR,storage,MCM,2006-01-01,2025-12-02,6634,0.912,366,374,False,228,958,True,True,True,True,True,True
+Andhra Pradesh,PEDDERU,storage,MCM,2006-01-01,2026-12-08,7107,0.929,29,3,True,252,1037,True,True,True,True,True,True
+Andhra Pradesh,PENNAR KUMUDVATHY,storage,MCM,2006-01-06,2026-12-01,6843,0.896,31,10,True,252,1002,True,True,True,True,True,True
+Andhra Pradesh,SRI SAILAM PROJECT,storage,MCM,2006-01-01,2026-12-09,7061,0.923,29,2,True,252,1033,True,True,True,True,True,True
+Andhra Pradesh,SUNKESULA,storage,MCM,2006-01-01,2025-12-02,6846,0.941,30,374,False,240,994,True,True,True,True,True,True
+Andhra Pradesh,UPPER PENNAR PROJECT,storage,MCM,2006-01-01,2026-12-01,6928,0.907,31,10,True,252,1015,True,True,True,True,True,True
+Andhra Pradesh,YOGIVEMANA RESERVOIR PROJECT,storage,MCM,2017-01-12,2026-12-05,2366,0.654,339,6,True,110,368,True,True,True,True,True,True
+Andhra Pradesh,Zurreru Reservoir,storage,MCM,2016-01-04,2024-12-01,2741,0.842,31,740,False,108,415,True,True,True,True,True,True
+Himachal Pradesh,Baspa PH_BBMB,level,metres,1970-01-01,2026-12-05,1896,0.091,10826,6,True,100,351,True,True,True,True,True,True
+Himachal Pradesh,Bhakra Dam RL1700_BBMB,level,metres,2019-05-10,2019-10-05,2,0.013,148,2624,False,2,2,False,False,False,False,False,False
+Himachal Pradesh,Karcham Wangtu PH_BBMB,level,metres,1970-02-11,2026-12-05,2282,0.11,17569,6,True,100,370,True,True,True,True,True,True
+Himachal Pradesh,Larji PH_BBMB,level,metres,2019-01-09,2021-12-06,288,0.271,31,1831,False,36,83,True,True,False,True,True,False
+Himachal Pradesh,Nathpa Jhakri PH_BBMB,level,metres,2022-01-10,2022-12-11,60,0.179,30,1461,False,12,24,False,False,False,False,False,False
+Himachal Pradesh,Rampur PH_BBMB,level,metres,2019-01-12,2024-08-05,323,0.159,469,858,False,45,102,True,True,False,True,True,False
+Jharkhand,Maithon Dam,level,metres,2011-01-07,2023-12-10,2118,0.449,393,1097,False,144,384,True,True,True,True,True,True
+Jharkhand,Massanjore Dam,level,metres,2011-01-07,2023-12-10,2252,0.477,30,1097,False,156,414,True,True,True,True,True,True
+Jharkhand,Tenughat Dam,level,metres,2011-01-07,2023-12-10,2108,0.447,393,1097,False,144,383,True,True,True,True,True,True
+Karnataka,Almatti Dam,level,metres,2006-06-08,2026-12-11,6289,0.839,76,0,True,244,1007,True,True,True,True,True,True
+Karnataka,Amaravathy,level,metres,2025-01-07,2026-12-10,559,0.795,26,1,True,24,86,True,False,False,True,True,False
+Karnataka,Amarja Dam,level,metres,2018-01-12,2026-12-11,2896,0.889,31,0,True,108,434,True,True,True,True,True,True
+Karnataka,Bennithora Dam,level,metres,2018-01-12,2026-12-11,2895,0.889,31,0,True,108,434,True,True,True,True,True,True
+Karnataka,Bhadra Dam,level,metres,2006-01-06,2026-12-11,7029,0.919,29,0,True,252,1054,True,True,True,True,True,True
+Karnataka,Bhavani,level,metres,2018-01-10,2026-12-10,1338,0.411,1124,1,True,70,230,True,True,True,True,True,True
+Karnataka,Bhima Lift Dam (Sonna Barrage),level,metres,2026-01-10,2026-12-11,115,0.342,29,0,True,12,24,False,False,False,False,False,False
+Karnataka,Chandrampalli Dam,level,metres,2018-01-12,2026-12-11,2895,0.889,31,0,True,108,434,True,True,True,True,True,True
+Karnataka,Chulkinala Dam,level,metres,2018-01-12,2026-12-11,2894,0.889,31,0,True,108,434,True,True,True,True,True,True
+Karnataka,Gandorinala Dam,level,metres,2018-01-12,2026-12-11,2895,0.889,31,0,True,108,434,True,True,True,True,True,True
+Karnataka,Gayathri Reservoir,level,metres,2021-01-06,2021-12-06,38,0.113,31,1831,False,12,17,False,False,False,False,False,False
+Karnataka,Gerusoppa Dam,level,metres,2023-01-06,2026-01-31,906,0.807,52,314,False,37,140,True,True,False,True,True,True
+Karnataka,Harangi Dam,level,metres,1990-01-01,2026-12-11,13486,0.999,2,0,True,444,1928,True,True,True,True,True,True
+Karnataka,Hattikuni Dam,level,metres,2018-01-12,2026-12-11,2895,0.889,31,0,True,108,434,True,True,True,True,True,True
+Karnataka,Hemavathy Dam,level,metres,1990-01-01,2026-12-11,13492,1.0,2,0,True,444,1928,True,True,True,True,True,True
+Karnataka,Hidkal Dam,level,metres,2006-01-06,2026-12-11,7020,0.918,29,0,True,252,1055,True,True,True,True,True,True
+Karnataka,K.R.Sagara Dam,level,metres,1990-01-01,2026-12-11,13494,1.0,1,0,True,444,1928,True,True,True,True,True,True
+Karnataka,Kabini Dam,level,metres,1990-01-01,2026-12-11,13492,1.0,2,0,True,444,1928,True,True,True,True,True,True
+Karnataka,Kadra Dam,level,metres,2023-01-06,2026-01-31,906,0.807,52,314,False,37,140,True,True,False,True,True,True
+Karnataka,Karanja Dam,level,metres,2018-01-12,2026-12-11,2896,0.889,31,0,True,108,434,True,True,True,True,True,True
+Karnataka,Linganamakki Dam,level,metres,2023-01-06,2026-01-31,906,0.807,52,314,False,37,140,True,True,False,True,True,True
+Karnataka,Lower Mullamari Dam,level,metres,2018-01-12,2026-12-11,2896,0.889,31,0,True,108,434,True,True,True,True,True,True
+Karnataka,Malaprabha Dam,level,metres,2006-01-06,2026-12-11,6911,0.904,29,0,True,252,1055,True,True,True,True,True,True
+Karnataka,Mani,level,metres,2023-01-06,2026-01-31,906,0.807,52,314,False,37,140,True,True,False,True,True,True
+Karnataka,Markandeya Dam,level,metres,2026-01-06,2026-12-10,197,0.581,26,1,True,12,34,False,False,False,True,False,False
+Karnataka,Mettur,level,metres,2018-01-10,2026-12-10,1339,0.411,1124,1,True,70,231,True,True,True,True,True,True
+Karnataka,Narayanapur Dam,level,metres,2026-01-10,2026-12-11,115,0.342,29,0,True,12,24,False,False,False,False,False,False
+Karnataka,Soudagar Dam,level,metres,2018-01-12,2026-12-11,2895,0.889,31,0,True,108,434,True,True,True,True,True,True
+Karnataka,Supa Dam,level,metres,2023-01-06,2026-01-31,906,0.807,52,314,False,37,140,True,True,False,True,True,True
+Karnataka,Talakalale Dam,level,metres,2023-01-06,2026-01-31,906,0.807,52,314,False,37,140,True,True,False,True,True,True
+Karnataka,Tattihalla Dam,level,metres,2023-01-06,2026-01-31,906,0.807,52,314,False,37,140,True,True,False,True,True,True
+Karnataka,Tungabhadra Dam,level,metres,2006-01-06,2026-12-11,6944,0.908,29,0,True,252,1055,True,True,True,True,True,True
+Karnataka,Upper Mullamari Dam,level,metres,2018-01-12,2026-12-11,2896,0.889,31,0,True,108,434,True,True,True,True,True,True
+Karnataka,Vanivilasa Sagar Dam,level,metres,2021-01-08,2026-12-11,1887,0.872,27,0,True,72,293,True,True,True,True,True,True
+Madhya Pradesh,Bargi Reservoir,level,metres,2021-01-06,2021-12-06,32,0.096,31,1831,False,12,15,False,False,False,False,False,False
+Maharashtra,Pench Reservoir,level,metres,2019-01-07,2026-12-10,2472,0.854,30,1,True,96,376,True,True,True,True,True,True
+Maharashtra,Totladoh,level,metres,2023-01-04,2026-12-10,1220,0.849,24,1,True,48,187,True,True,False,True,True,True
+Odisha,RENGALI,storage,MCM,2010-01-01,2010-12-30,364,1.0,1,5825,False,12,53,False,False,False,True,True,False
+Uttarakhand,BHIMTAL,level,metres,1990-01-01,2017-12-31,6487,0.634,2196,3267,False,216,933,True,True,True,True,True,True
+Uttarakhand,NAUKUCHIATAL,level,metres,1990-01-01,2016-12-31,6122,0.621,2196,3632,False,204,881,True,True,True,True,True,True
+West Bengal,Durgapur Barrage,level,metres,2011-01-07,2023-12-10,2212,0.469,31,1097,False,156,406,True,True,True,True,True,True
+West Bengal,Hinglow Dam,level,metres,2015-01-08,2023-12-10,1468,0.45,29,1097,False,108,275,True,True,True,True,True,True
+West Bengal,Kangsabati Dam,level,metres,1986-01-01,2023-12-10,13028,0.94,29,1097,False,456,1895,True,True,True,True,True,True
+West Bengal,Mahananda Barrage,level,metres,2019-01-06,2023-12-10,926,0.514,28,1097,False,60,166,True,True,True,True,True,True
+West Bengal,Panchet Dam,level,metres,2011-01-07,2023-12-10,1924,0.408,393,1097,False,132,351,True,True,True,True,True,True
+West Bengal,Teesta Barrage,level,metres,2016-01-07,2023-12-10,1442,0.498,28,1097,False,96,261,True,True,True,True,True,True
+West Bengal,Tilpara Barrage,level,metres,2011-01-07,2023-12-10,2222,0.471,32,1097,False,156,407,True,True,True,True,True,True
