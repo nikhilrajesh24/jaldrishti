@@ -1,23 +1,23 @@
 {
   "status": "success",
-  "retrieved_at_utc": "2026-12-16T13:32:50.381713+00:00",
+  "retrieved_at_utc": "2026-12-17T08:30:26.050298+00:00",
   "catalogue_datasets_discovered": 72,
   "datasets_loaded_this_run": 9,
-  "records_this_run": 397845,
-  "records_retained": 407955,
-  "latest_observation": "2026-12-16",
+  "records_this_run": 397854,
+  "records_retained": 407964,
+  "latest_observation": "2026-12-17",
   "source": "NWDP public dataset catalogue; CWC and state-agency resources with source provenance",
   "quality_summary": {
     "series_total": 93,
     "future_dated_observations_excluded": 0,
     "storage_series_total": 17,
     "storage_series_with_180_observations": 17,
-    "storage_series_fresh_within_14_days": 7,
+    "storage_series_fresh_within_14_days": 5,
     "storage_monthly_statistical_eligible": 16,
     "storage_monthly_ml_eligible": 16,
     "storage_monthly_dl_eligible": 16,
     "metrics": {
-      "level": 306279,
+      "level": 306288,
       "storage": 101676
     },
     "states_with_storage": [
@@ -30,7 +30,7 @@
       "dataset": "Reservoir Data (Manual - Daily) Karnataka - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir-data-karnataka",
       "resources_found": 1,
-      "records_loaded": 126506,
+      "records_loaded": 126515,
       "state_hint": "Karnataka",
       "errors": ""
     },
