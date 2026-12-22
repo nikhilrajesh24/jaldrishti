@@ -1,11 +1,11 @@
 {
   "status": "success",
-  "retrieved_at_utc": "2026-12-21T08:56:22.606748+00:00",
+  "retrieved_at_utc": "2026-12-22T08:56:44.237068+00:00",
   "catalogue_datasets_discovered": 72,
   "datasets_loaded_this_run": 9,
-  "records_this_run": 397972,
-  "records_retained": 408082,
-  "latest_observation": "2026-12-21",
+  "records_this_run": 397977,
+  "records_retained": 408087,
+  "latest_observation": "2026-12-22",
   "source": "NWDP public dataset catalogue; CWC and state-agency resources with source provenance",
   "quality_summary": {
     "series_total": 93,
@@ -17,7 +17,7 @@
     "storage_monthly_ml_eligible": 16,
     "storage_monthly_dl_eligible": 16,
     "metrics": {
-      "level": 306406,
+      "level": 306411,
       "storage": 101676
     },
     "states_with_storage": [
@@ -30,7 +30,7 @@
       "dataset": "Reservoir Data (Manual - Daily) Karnataka - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir-data-karnataka",
       "resources_found": 1,
-      "records_loaded": 126633,
+      "records_loaded": 126638,
       "state_hint": "Karnataka",
       "errors": ""
     },
@@ -67,8 +67,16 @@
       "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
-      "dataset": "Reservoir Discharge , Mohini Pickup Weir , Madhya Pradesh (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
-      "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_mohini_pickup_weir_madhya_pradesh_telemetry_hourly",
+      "dataset": "Reservoir Discharge , RMC Mohini Pickup Weir , Madhya Pradesh (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
+      "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_rmc_mohini_pickup_weir_madhya_pradesh_telemetry_hourly",
+      "resources_found": 2,
+      "records_loaded": 0,
+      "state_hint": "Madhya Pradesh",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
+    },
+    {
+      "dataset": "Reservoir Discharge , LMC Mohini Pickup Weir , Madhya Pradesh (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
+      "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_lmc_mohini_pickup_weir_madhya_pradesh_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
       "state_hint": "Madhya Pradesh",
@@ -411,14 +419,6 @@
       "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
-      "dataset": "Reservoir Discharge , RMC Mohini Pickup Weir , Madhya Pradesh (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
-      "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_rmc_mohini_pickup_weir_madhya_pradesh_telemetry_hourly",
-      "resources_found": 2,
-      "records_loaded": 0,
-      "state_hint": "Madhya Pradesh",
-      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
-    },
-    {
       "dataset": "Reservoir Discharge , Rajiv Sagar Head Regulator Canal-2 , Madhya Pradesh (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_rajiv_sagar_head_regulator_canal-2_madhya_pradesh_telemetry_hourly",
       "resources_found": 2,
@@ -443,8 +443,8 @@
       "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
-      "dataset": "Reservoir Discharge , LMC Mohini Pickup Weir , Madhya Pradesh (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
-      "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_lmc_mohini_pickup_weir_madhya_pradesh_telemetry_hourly",
+      "dataset": "Reservoir Discharge , Mohini Pickup Weir , Madhya Pradesh (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
+      "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_mohini_pickup_weir_madhya_pradesh_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
       "state_hint": "Madhya Pradesh",
