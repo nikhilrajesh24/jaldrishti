@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "retrieved_at_utc": "2026-12-24T08:55:25.211444+00:00",
+  "retrieved_at_utc": "2026-12-25T09:02:56.912177+00:00",
   "catalogue_datasets_discovered": 72,
   "datasets_loaded_this_run": 9,
   "records_this_run": 397997,
@@ -75,8 +75,8 @@
       "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
-      "dataset": "Reservoir Discharge , Bhima-Sina Link Canal , Maharashtra (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
-      "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_bhima-sina_link_canal_maharashtra_telemetry_hourly",
+      "dataset": "Reservoir Discharge , Hatnur Dam_2 , Maharashtra (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
+      "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_hatnur_dam_2_maharashtra_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
       "state_hint": "Maharashtra",
@@ -91,24 +91,24 @@
       "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
-      "dataset": "Reservoir Discharge , Hatnur Dam_2 , Maharashtra (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
-      "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_hatnur_dam_2_maharashtra_telemetry_hourly",
+      "dataset": "Reservoir Discharge , Bhima-Sina Link Canal , Maharashtra (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
+      "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_bhima-sina_link_canal_maharashtra_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
       "state_hint": "Maharashtra",
       "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
-      "dataset": "Reservoir Discharge , Okhla Barrage-Agra Canal - SCADA , Uttar Pradesh (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
-      "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_okhla_barrage-agra_canal_-_scada_uttar_pradesh_telemetry_hourly",
+      "dataset": "Reservoir Discharge , Okhla Barrage - SCADA , Uttar Pradesh (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
+      "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_okhla_barrage_-_scada_uttar_pradesh_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
       "state_hint": "Uttar Pradesh",
       "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
-      "dataset": "Reservoir Discharge , Okhla Barrage - SCADA , Uttar Pradesh (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
-      "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_okhla_barrage_-_scada_uttar_pradesh_telemetry_hourly",
+      "dataset": "Reservoir Discharge , Okhla Barrage-Agra Canal - SCADA , Uttar Pradesh (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
+      "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_okhla_barrage-agra_canal_-_scada_uttar_pradesh_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
       "state_hint": "Uttar Pradesh",
@@ -131,27 +131,11 @@
       "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
-      "dataset": "Reservoir Discharge , LMC Mohini Pickup Weir , Madhya Pradesh (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
-      "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_lmc_mohini_pickup_weir_madhya_pradesh_telemetry_hourly",
+      "dataset": "Reservoir Discharge , Shahnehar Barrage , Punjab (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
+      "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_shahnehar_barrage_punjab_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
-      "state_hint": "Madhya Pradesh",
-      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
-    },
-    {
-      "dataset": "Reservoir Discharge , Mohini Pickup Weir , Madhya Pradesh (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
-      "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_mohini_pickup_weir_madhya_pradesh_telemetry_hourly",
-      "resources_found": 2,
-      "records_loaded": 0,
-      "state_hint": "Madhya Pradesh",
-      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
-    },
-    {
-      "dataset": "Reservoir Discharge, Atal Sagar Dam, Madhya Pradesh (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
-      "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_atal_sagar_dam_madhya_pradesh_telemetry_hourly",
-      "resources_found": 2,
-      "records_loaded": 0,
-      "state_hint": "Madhya Pradesh",
+      "state_hint": "Punjab",
       "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
@@ -395,14 +379,6 @@
       "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
-      "dataset": "Reservoir Discharge , Shahnehar Barrage , Punjab (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
-      "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_shahnehar_barrage_punjab_telemetry_hourly",
-      "resources_found": 2,
-      "records_loaded": 0,
-      "state_hint": "Punjab",
-      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
-    },
-    {
       "dataset": "Reservoir Discharge , Tawa Dam , Madhya Pradesh (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_tawa_dam_madhya_pradesh_telemetry_hourly",
       "resources_found": 2,
@@ -459,6 +435,22 @@
       "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
+      "dataset": "Reservoir Discharge , Mohini Pickup Weir , Madhya Pradesh (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
+      "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_mohini_pickup_weir_madhya_pradesh_telemetry_hourly",
+      "resources_found": 2,
+      "records_loaded": 0,
+      "state_hint": "Madhya Pradesh",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
+    },
+    {
+      "dataset": "Reservoir Discharge , LMC Mohini Pickup Weir , Madhya Pradesh (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
+      "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_lmc_mohini_pickup_weir_madhya_pradesh_telemetry_hourly",
+      "resources_found": 2,
+      "records_loaded": 0,
+      "state_hint": "Madhya Pradesh",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
+    },
+    {
       "dataset": "Reservoir Discharge , Ghoghra Nala Head Regulator , Madhya Pradesh (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_ghoghra_nala_head_regulator_madhya_pradesh_telemetry_hourly",
       "resources_found": 2,
@@ -493,6 +485,14 @@
     {
       "dataset": "Reservoir Discharge , Bansagar Dam_2 , Madhya Pradesh (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_bansagar_dam_2_madhya_pradesh_telemetry_hourly",
+      "resources_found": 2,
+      "records_loaded": 0,
+      "state_hint": "Madhya Pradesh",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
+    },
+    {
+      "dataset": "Reservoir Discharge, Atal Sagar Dam, Madhya Pradesh (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
+      "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_atal_sagar_dam_madhya_pradesh_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
       "state_hint": "Madhya Pradesh",
