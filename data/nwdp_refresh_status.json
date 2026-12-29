@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "retrieved_at_utc": "2026-12-28T10:17:25.937274+00:00",
+  "retrieved_at_utc": "2026-12-29T09:39:37.772145+00:00",
   "catalogue_datasets_discovered": 72,
   "datasets_loaded_this_run": 9,
   "records_this_run": 397997,
@@ -67,6 +67,14 @@
       "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
+      "dataset": "Reservoir Discharge , Bhima-Sina Link Canal , Maharashtra (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
+      "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_bhima-sina_link_canal_maharashtra_telemetry_hourly",
+      "resources_found": 2,
+      "records_loaded": 0,
+      "state_hint": "Maharashtra",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
+    },
+    {
       "dataset": "Reservoir Discharge , Hatnur Dam ARG , Maharashtra (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_hatnur_dam_arg_maharashtra_telemetry_hourly",
       "resources_found": 2,
@@ -77,14 +85,6 @@
     {
       "dataset": "Reservoir Discharge , Hatnur Dam_2 , Maharashtra (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_hatnur_dam_2_maharashtra_telemetry_hourly",
-      "resources_found": 2,
-      "records_loaded": 0,
-      "state_hint": "Maharashtra",
-      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
-    },
-    {
-      "dataset": "Reservoir Discharge , Bhima-Sina Link Canal , Maharashtra (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
-      "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_bhima-sina_link_canal_maharashtra_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
       "state_hint": "Maharashtra",
