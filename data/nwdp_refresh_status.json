@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "retrieved_at_utc": "2026-12-30T09:23:23.391022+00:00",
+  "retrieved_at_utc": "2026-12-31T09:51:02.988559+00:00",
   "catalogue_datasets_discovered": 72,
   "datasets_loaded_this_run": 9,
   "records_this_run": 397997,
@@ -35,22 +35,6 @@
       "errors": ""
     },
     {
-      "dataset": "Reservoir Water Level (Manual-Daily) West Bengal  Surface Water Department - Dataset - National Water Data Portal",
-      "url": "https://nwdp.nwic.gov.in/dataset/reservoir-water-level-manual-daily-west-bengal-surface-water-department",
-      "resources_found": 4,
-      "records_loaded": 26309,
-      "state_hint": "West Bengal",
-      "errors": "'timestamp'; 'timestamp'"
-    },
-    {
-      "dataset": "Reservoir Water Level (Manual - Daily) Uttarakhand - Dataset - National Water Data Portal",
-      "url": "https://nwdp.nwic.gov.in/dataset/reservoir-water-level-manual-daily-uttarakhand",
-      "resources_found": 2,
-      "records_loaded": 12545,
-      "state_hint": "Uttarakhand",
-      "errors": "'timestamp'"
-    },
-    {
       "dataset": "Reservoir Discharge , Matatila Dam , Uttar Pradesh (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_matatila_dam_uttar_pradesh_telemetry_hourly",
       "resources_found": 2,
@@ -65,6 +49,30 @@
       "records_loaded": 0,
       "state_hint": "Punjab",
       "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
+    },
+    {
+      "dataset": "Reservoir Discharge , Shahnehar Barrage , Punjab (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
+      "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_shahnehar_barrage_punjab_telemetry_hourly",
+      "resources_found": 2,
+      "records_loaded": 0,
+      "state_hint": "Punjab",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
+    },
+    {
+      "dataset": "Reservoir Water Level (Manual-Daily) West Bengal  Surface Water Department - Dataset - National Water Data Portal",
+      "url": "https://nwdp.nwic.gov.in/dataset/reservoir-water-level-manual-daily-west-bengal-surface-water-department",
+      "resources_found": 4,
+      "records_loaded": 26309,
+      "state_hint": "West Bengal",
+      "errors": "'timestamp'; 'timestamp'"
+    },
+    {
+      "dataset": "Reservoir Water Level (Manual - Daily) Uttarakhand - Dataset - National Water Data Portal",
+      "url": "https://nwdp.nwic.gov.in/dataset/reservoir-water-level-manual-daily-uttarakhand",
+      "resources_found": 2,
+      "records_loaded": 12545,
+      "state_hint": "Uttarakhand",
+      "errors": "'timestamp'"
     },
     {
       "dataset": "Reservoir  Water Level (Telemetry - Hourly) Bhakra Beas Management Board, Chandigarh - Dataset - National Water Data Portal",
@@ -368,14 +376,6 @@
       "resources_found": 2,
       "records_loaded": 0,
       "state_hint": "Rajasthan",
-      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
-    },
-    {
-      "dataset": "Reservoir Discharge , Shahnehar Barrage , Punjab (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
-      "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_shahnehar_barrage_punjab_telemetry_hourly",
-      "resources_found": 2,
-      "records_loaded": 0,
-      "state_hint": "Punjab",
       "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
