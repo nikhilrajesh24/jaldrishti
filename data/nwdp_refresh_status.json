@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "retrieved_at_utc": "2026-12-31T09:51:02.988559+00:00",
+  "retrieved_at_utc": "2027-01-01T09:50:12.177949+00:00",
   "catalogue_datasets_discovered": 72,
   "datasets_loaded_this_run": 9,
   "records_this_run": 397997,
@@ -45,14 +45,6 @@
     {
       "dataset": "Reservoir Discharge , Mukerian Hydel Channel HR , Punjab (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
       "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_mukerian_hydel_channel_hr_punjab_telemetry_hourly",
-      "resources_found": 2,
-      "records_loaded": 0,
-      "state_hint": "Punjab",
-      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
-    },
-    {
-      "dataset": "Reservoir Discharge , Shahnehar Barrage , Punjab (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
-      "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_shahnehar_barrage_punjab_telemetry_hourly",
       "resources_found": 2,
       "records_loaded": 0,
       "state_hint": "Punjab",
@@ -376,6 +368,14 @@
       "resources_found": 2,
       "records_loaded": 0,
       "state_hint": "Rajasthan",
+      "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
+    },
+    {
+      "dataset": "Reservoir Discharge , Shahnehar Barrage , Punjab (Telemetry - Hourly) (2021-2025) - Dataset - National Water Data Portal",
+      "url": "https://nwdp.nwic.gov.in/dataset/reservoir_discharge_shahnehar_barrage_punjab_telemetry_hourly",
+      "resources_found": 2,
+      "records_loaded": 0,
+      "state_hint": "Punjab",
       "errors": "Discharge unit is not explicit in header: Gate-1 Discharge (cusec); Discharge unit is not explicit in header: Gate-1 Discharge (cusec)"
     },
     {
